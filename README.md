@@ -1256,3 +1256,197 @@ Run:
 ```bash
 PYTHONPATH=src python run_step208_v5_paper_trading_candidate_registry.py
 ```
+
+## Step209 v5 Paper Observation Queue
+Step209 converts Step208 paper-trading registry candidates into a track-only paper observation queue. It enables signal observation metadata only and still blocks paper order execution, live adapter calls, Telegram real sends, auto strategy promotion, and live trading.
+
+Generated artifacts:
+
+- `storage/latest/step209_paper_observation_queue_latest.json`
+- `data/reports/step209_paper_observation_queue.json`
+- `data/reports/step209_paper_observation_queue.csv`
+- `data/reports/step209_paper_observation_queue_report.md`
+
+Run:
+```bash
+PYTHONPATH=src python run_step209_v5_paper_observation_queue.py
+
+
+## Step210 v5 Paper Signal Replay
+
+Step210 consumes the Step209 paper observation queue and replays eligible observation candidates on local BTC price CSV data.
+
+It produces replay evidence only:
+
+- `data/reports/step210_paper_signal_replay_events.json`
+- `data/reports/step210_paper_signal_replay_summary.json`
+- `data/reports/step210_paper_signal_replay_summary.csv`
+- `data/reports/step210_paper_signal_replay_report.md`
+- `storage/latest/step210_paper_signal_replay_latest.json`
+
+Safety boundary:
+
+- no paper order execution
+- no live order execution
+- no real adapter calls
+- no Telegram real send
+- no external API calls
+- no automatic strategy promotion
+- no production cutover
+
+Run:
+
+```bash
+PYTHONPATH=src python run_step210_v5_paper_signal_replay.py
+PYTHONPATH=src python -m pytest -q tests/test_step210_v5_paper_signal_replay.py
+```
+
+PowerShell:
+
+```powershell
+$env:PYTHONPATH="src"
+python run_step210_v5_paper_signal_replay.py
+python -m pytest -q tests/test_step210_v5_paper_signal_replay.py
+```
+
+
+## Step211 v5 Paper Execution Dry-Run Bridge
+
+Step211 consumes Step210 paper signal replay evidence and creates dry-run Paper OrderIntent artifacts.
+
+It validates order-intent schema, idempotency keys, and candidate-level dry-run summaries without submitting any paper order or calling any adapter.
+
+Generated outputs:
+
+- `data/reports/step211_paper_execution_dry_run_intents.json`
+- `data/reports/step211_paper_execution_dry_run_summary.json`
+- `data/reports/step211_paper_execution_dry_run_summary.csv`
+- `data/reports/step211_paper_execution_dry_run_report.md`
+- `storage/latest/step211_paper_execution_dry_run_bridge_latest.json`
+
+Safety boundary:
+
+- no paper order submission
+- no adapter routing
+- no shadow execution
+- no order lifecycle simulation
+- no live order execution
+- no real adapter calls
+- no Telegram real send
+- no external API calls
+- no automatic strategy promotion
+- no production cutover
+
+Run:
+
+```bash
+PYTHONPATH=src python run_step211_v5_paper_execution_dry_run_bridge.py
+PYTHONPATH=src python -m pytest -q tests/test_step211_v5_paper_execution_dry_run_bridge.py
+```
+
+PowerShell:
+
+```powershell
+$env:PYTHONPATH="src"
+python run_step211_v5_paper_execution_dry_run_bridge.py
+python -m pytest -q tests/test_step211_v5_paper_execution_dry_run_bridge.py
+```
+
+
+## Step212 v5 Simulated Paper Order Lifecycle
+
+Step212 consumes Step211 dry-run Paper OrderIntent artifacts and creates local simulated lifecycle events.
+
+Lifecycle sequence:
+
+```text
+SIMULATED_SUBMIT
+??SIMULATED_ACK
+??SIMULATED_FILL
+??SIMULATED_CLOSE
+```
+
+Generated outputs:
+
+- `data/reports/step212_simulated_paper_order_lifecycle_events.json`
+- `data/events/step212_simulated_paper_order_lifecycle_events.jsonl`
+- `data/reports/step212_simulated_paper_order_lifecycle_summary.json`
+- `data/reports/step212_simulated_paper_order_lifecycle_summary.csv`
+- `data/reports/step212_simulated_paper_order_lifecycle_report.md`
+- `storage/latest/step212_simulated_paper_order_lifecycle_latest.json`
+
+Safety boundary:
+
+- local lifecycle simulation only
+- no paper order submission
+- no adapter routing
+- no ShadowExecutionEngine call
+- no live order execution
+- no real adapter calls
+- no Telegram real send
+- no external API calls
+- no automatic strategy promotion
+- no production cutover
+
+Run:
+
+```bash
+PYTHONPATH=src python run_step212_v5_simulated_paper_order_lifecycle.py
+PYTHONPATH=src python -m pytest -q tests/test_step212_v5_simulated_paper_order_lifecycle.py
+```
+
+PowerShell:
+
+```powershell
+$env:PYTHONPATH="src"
+python run_step212_v5_simulated_paper_order_lifecycle.py
+python -m pytest -q tests/test_step212_v5_simulated_paper_order_lifecycle.py
+```
+
+
+## Step213 v5 Paper Lifecycle Outcome Store
+
+Step213 consumes Step212 simulated paper order lifecycle summaries and normalizes them into paper lifecycle outcome evidence records.
+
+Generated outputs:
+
+- `data/reports/step213_paper_lifecycle_outcome_records.json`
+- `data/stores/step213_paper_lifecycle_outcomes.jsonl`
+- `data/reports/step213_paper_lifecycle_outcome_candidate_aggregates.json`
+- `data/reports/step213_paper_lifecycle_outcome_candidate_aggregates.csv`
+- `data/reports/step213_paper_lifecycle_outcome_store_report.md`
+- `storage/latest/step213_paper_lifecycle_outcome_store_latest.json`
+
+Purpose:
+
+- create feedback-engine-readable paper outcome evidence
+- aggregate outcomes by paper observation candidate
+- classify candidates as review-only / watchlist / blocked
+- keep strategy promotion disabled
+
+Safety boundary:
+
+- no paper order execution
+- no adapter routing
+- no ShadowExecutionEngine call
+- no live order execution
+- no real adapter calls
+- no Telegram real send
+- no external API calls
+- no automatic strategy promotion
+- no production cutover
+
+Run:
+
+```bash
+PYTHONPATH=src python run_step213_v5_paper_lifecycle_outcome_store.py
+PYTHONPATH=src python -m pytest -q tests/test_step213_v5_paper_lifecycle_outcome_store.py
+```
+
+PowerShell:
+
+```powershell
+$env:PYTHONPATH="src"
+python run_step213_v5_paper_lifecycle_outcome_store.py
+python -m pytest -q tests/test_step213_v5_paper_lifecycle_outcome_store.py
+```

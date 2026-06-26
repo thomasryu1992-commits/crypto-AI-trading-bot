@@ -1,0 +1,4 @@
+aggregate_id,observation_id,registry_id,comparison_group,side,outcome_count,closed_count,rejected_count,win_count,loss_count,breakeven_count,win_rate,expectancy_r,profit_factor,average_lifecycle_quality_score,min_lifecycle_quality_score,outcome_store_status,blockers,feedback_ready,promotion_allowed,paper_order_execution_enabled,live_trading_allowed
+agg_1fb62c22a514902e6579,obs_01_bdf50783,paper_01_5302f3e1,15m_RR4_SHORT,SHORT,10,10,0,0,10,0,0.0,-1.0,0.0,1.0,1.0,PAPER_OUTCOME_BLOCKED,OUTCOME_EXPECTANCY_BELOW_ZERO,False,False,False,False
+agg_b31116c7ef488533b6e2,obs_02_1edd2543,paper_02_8de6220a,15m_RR3_SHORT,SHORT,10,10,0,0,10,0,0.0,-1.0,0.0,1.0,1.0,PAPER_OUTCOME_BLOCKED,OUTCOME_EXPECTANCY_BELOW_ZERO,False,False,False,False
+agg_0af65a1f981e08859655,obs_03_310d7b15,paper_03_1093d5b2,15m_RR2.5_SHORT,SHORT,10,10,0,0,10,0,0.0,-1.0,0.0,1.0,1.0,PAPER_OUTCOME_BLOCKED,OUTCOME_EXPECTANCY_BELOW_ZERO,False,False,False,False

@@ -1,0 +1,82 @@
+{
+  "aggregates": [
+    {
+      "aggregate_id": "agg_1fb62c22a514902e6579",
+      "average_lifecycle_quality_score": 1.0,
+      "blockers": [
+        "OUTCOME_EXPECTANCY_BELOW_ZERO"
+      ],
+      "breakeven_count": 0,
+      "closed_count": 10,
+      "comparison_group": "15m_RR4_SHORT",
+      "expectancy_r": -1.0,
+      "feedback_ready": false,
+      "live_trading_allowed": false,
+      "loss_count": 10,
+      "min_lifecycle_quality_score": 1.0,
+      "observation_id": "obs_01_bdf50783",
+      "outcome_count": 10,
+      "outcome_store_status": "PAPER_OUTCOME_BLOCKED",
+      "paper_order_execution_enabled": false,
+      "profit_factor": 0.0,
+      "promotion_allowed": false,
+      "registry_id": "paper_01_5302f3e1",
+      "rejected_count": 0,
+      "side": "SHORT",
+      "win_count": 0,
+      "win_rate": 0.0
+    },
+    {
+      "aggregate_id": "agg_b31116c7ef488533b6e2",
+      "average_lifecycle_quality_score": 1.0,
+      "blockers": [
+        "OUTCOME_EXPECTANCY_BELOW_ZERO"
+      ],
+      "breakeven_count": 0,
+      "closed_count": 10,
+      "comparison_group": "15m_RR3_SHORT",
+      "expectancy_r": -1.0,
+      "feedback_ready": false,
+      "live_trading_allowed": false,
+      "loss_count": 10,
+      "min_lifecycle_quality_score": 1.0,
+      "observation_id": "obs_02_1edd2543",
+      "outcome_count": 10,
+      "outcome_store_status": "PAPER_OUTCOME_BLOCKED",
+      "paper_order_execution_enabled": false,
+      "profit_factor": 0.0,
+      "promotion_allowed": false,
+      "registry_id": "paper_02_8de6220a",
+      "rejected_count": 0,
+      "side": "SHORT",
+      "win_count": 0,
+      "win_rate": 0.0
+    },
+    {
+      "aggregate_id": "agg_0af65a1f981e08859655",
+      "average_lifecycle_quality_score": 1.0,
+      "blockers": [
+        "OUTCOME_EXPECTANCY_BELOW_ZERO"
+      ],
+      "breakeven_count": 0,
+      "closed_count": 10,
+      "comparison_group": "15m_RR2.5_SHORT",
+      "expectancy_r": -1.0,
+      "feedback_ready": false,
+      "live_trading_allowed": false,
+      "loss_count": 10,
+      "min_lifecycle_quality_score": 1.0,
+      "observation_id": "obs_03_310d7b15",
+      "outcome_count": 10,
+      "outcome_store_status": "PAPER_OUTCOME_BLOCKED",
+      "paper_order_execution_enabled": false,
+      "profit_factor": 0.0,
+      "promotion_allowed": false,
+      "registry_id": "paper_03_1093d5b2",
+      "rejected_count": 0,
+      "side": "SHORT",
+      "win_count": 0,
+      "win_rate": 0.0
+    }
+  ]
+}
