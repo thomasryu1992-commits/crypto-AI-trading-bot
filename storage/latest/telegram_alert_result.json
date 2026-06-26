@@ -1,0 +1,6 @@
+{
+  "status": "DRY_RUN_SENT",
+  "generated_at": "2026-06-24T03:06:11+00:00",
+  "reason": "Telegram disabled or credentials missing.",
+  "message_preview": "Scheduler Health: HEALTHY / errors=0 / warnings=0\nFailed checks:\nNone"
+}

@@ -1,0 +1,1568 @@
+{
+  "developer": {
+    "profile": "developer",
+    "artifact_count": 102,
+    "decisions": [
+      {
+        "path": "data/events/hot_path_events.jsonl",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "data/events/operator_command_audit.jsonl",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "data/events/recovery_command_audit.jsonl",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "data/events/telegram_command_router_audit.jsonl",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "data/events/venue_control_audit.jsonl",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "data/feedback/daily_strategy_feedback_report.md",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "data/feedback/strategy_version_registry.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "data/feedback/telegram_feedback_dry_run.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "data/reports/step188_safety_boundary_regression_report.md",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "data/reports/step189_package_inventory.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "data/reports/step189_test_inventory.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "data/reports/step190_package_profiles.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "data/reports/step190_runtime_pruning_manifest.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "data/reports/v5_daily_operation_report.md",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "data/stores/decision_store.jsonl",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "data/stores/execution_store.jsonl",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "data/stores/market_snapshot_store.jsonl",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "data/stores/order_lifecycle_store.jsonl",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "data/stores/outcome_store.jsonl",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "data/stores/signal_store.jsonl",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "data/stores/unknown_event_store.jsonl",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "data/telegram/v5_daily_operation_telegram_dry_run.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/latest/additional_data_snapshot.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/latest/additional_feature_snapshot.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/latest/coinalyze_market_data.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/latest/daily_operation_result.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/latest/data_health_report.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/latest/data_health_snapshot.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/latest/extended_feature_snapshot.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/latest/extended_market_snapshot.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/latest/feature_snapshot.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/latest/forward_test_summary.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/latest/incident_runbook_latest.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/latest/kill_switch_status.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/latest/latest_order_intent.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/latest/latest_order_result.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/latest/latest_reconciliation.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/latest/latest_trade_decision.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/latest/limited_live_readiness_report.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/latest/live_readiness_check.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/latest/live_shadow_report.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/latest/market_condition_snapshot.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/latest/market_context.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/latest/market_snapshot.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/latest/operational_dry_run_result.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/latest/operator_command_audit_latest.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/latest/paper_risk_level_report.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/latest/paper_state.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/latest/paper_trades.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/latest/permission_gate_audit_latest.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/latest/price_context_snapshot.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/latest/production_cutover_checklist.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/latest/production_entry_gate_validation.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/latest/production_readiness_result.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/latest/recovery_plan_latest.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/latest/research_cycle_result.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/latest/research_decision_result.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/latest/research_signal.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/latest/research_snapshot.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/latest/resume_status_latest.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/latest/risk_status.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/latest/scheduler_failure_alert_payload.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/latest/scheduler_health_result.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/latest/scheduler_plan.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/latest/spreadsheet_sync_result.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/latest/step150_safety_test_result.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/latest/step150_validation_result.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/latest/step157e_full_validation_result.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/latest/step157e_validation_result.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/latest/step168_venue_foundation_validation.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/latest/step169_research_signal_venue_validation.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/latest/step171_paper_multi_venue_route.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/latest/step171_paper_multi_venue_validation.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/latest/step172_v5_hot_cold_path_validation.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/latest/step173_v5_parallel_gate_validation.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/latest/step174_v5_shadow_execution_validation.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/latest/step175_standx_auth_validation.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/latest/step176_live_learning_stores_validation.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/latest/step178_shadow_lifecycle_probe.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/latest/step188_safety_boundary_regression_result.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/latest/step189_package_audit_result.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/latest/step190_release_package_profile_result.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/latest/telegram_alert_result.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/latest/telegram_command_route_latest.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/latest/telegram_delivery_latest.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/latest/telegram_send_approval_status.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/latest/trading_cycle_result.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/latest/trading_decision.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/latest/v5_daily_operation_report_result.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/latest/v5_daily_operation_result.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/latest/v5_daily_operation_summary.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/latest/v5_production_cutover_checklist.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/latest/v5_production_readiness_result.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/latest/v5_venue_control_incident_status.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/latest/v5_venue_control_recovery_linkage.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/latest/v5_venue_control_status_report.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/latest/venue_control_status.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/latest/web_read_only_dashboard_payload.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/latest/web_read_only_panel_latest.json",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/logs/event_log.jsonl",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/logs/forward_test_log.jsonl",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      },
+      {
+        "path": "storage/logs/permission_gate_audit.jsonl",
+        "action": "keep_in_developer_package",
+        "reason": "useful_for_debugging_or_fixture_review"
+      }
+    ],
+    "destructive_action_performed": false,
+    "notes": [
+      "This is a dry-run pruning manifest only.",
+      "No source package file is deleted by Step190.",
+      "Release package generation may use this manifest to exclude runtime outputs."
+    ]
+  },
+  "release": {
+    "profile": "release",
+    "artifact_count": 102,
+    "decisions": [
+      {
+        "path": "data/events/hot_path_events.jsonl",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "data/events/operator_command_audit.jsonl",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "data/events/recovery_command_audit.jsonl",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "data/events/telegram_command_router_audit.jsonl",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "data/events/venue_control_audit.jsonl",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "data/feedback/daily_strategy_feedback_report.md",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "data/feedback/strategy_version_registry.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "data/feedback/telegram_feedback_dry_run.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "data/reports/step188_safety_boundary_regression_report.md",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "data/reports/step189_package_inventory.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "data/reports/step189_test_inventory.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "data/reports/step190_package_profiles.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "data/reports/step190_runtime_pruning_manifest.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "data/reports/v5_daily_operation_report.md",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "data/stores/decision_store.jsonl",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "data/stores/execution_store.jsonl",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "data/stores/market_snapshot_store.jsonl",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "data/stores/order_lifecycle_store.jsonl",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "data/stores/outcome_store.jsonl",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "data/stores/signal_store.jsonl",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "data/stores/unknown_event_store.jsonl",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "data/telegram/v5_daily_operation_telegram_dry_run.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/latest/additional_data_snapshot.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/latest/additional_feature_snapshot.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/latest/coinalyze_market_data.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/latest/daily_operation_result.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/latest/data_health_report.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/latest/data_health_snapshot.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/latest/extended_feature_snapshot.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/latest/extended_market_snapshot.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/latest/feature_snapshot.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/latest/forward_test_summary.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/latest/incident_runbook_latest.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/latest/kill_switch_status.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/latest/latest_order_intent.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/latest/latest_order_result.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/latest/latest_reconciliation.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/latest/latest_trade_decision.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/latest/limited_live_readiness_report.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/latest/live_readiness_check.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/latest/live_shadow_report.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/latest/market_condition_snapshot.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/latest/market_context.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/latest/market_snapshot.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/latest/operational_dry_run_result.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/latest/operator_command_audit_latest.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/latest/paper_risk_level_report.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/latest/paper_state.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/latest/paper_trades.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/latest/permission_gate_audit_latest.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/latest/price_context_snapshot.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/latest/production_cutover_checklist.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/latest/production_entry_gate_validation.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/latest/production_readiness_result.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/latest/recovery_plan_latest.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/latest/research_cycle_result.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/latest/research_decision_result.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/latest/research_signal.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/latest/research_snapshot.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/latest/resume_status_latest.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/latest/risk_status.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/latest/scheduler_failure_alert_payload.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/latest/scheduler_health_result.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/latest/scheduler_plan.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/latest/spreadsheet_sync_result.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/latest/step150_safety_test_result.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/latest/step150_validation_result.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/latest/step157e_full_validation_result.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/latest/step157e_validation_result.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/latest/step168_venue_foundation_validation.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/latest/step169_research_signal_venue_validation.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/latest/step171_paper_multi_venue_route.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/latest/step171_paper_multi_venue_validation.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/latest/step172_v5_hot_cold_path_validation.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/latest/step173_v5_parallel_gate_validation.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/latest/step174_v5_shadow_execution_validation.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/latest/step175_standx_auth_validation.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/latest/step176_live_learning_stores_validation.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/latest/step178_shadow_lifecycle_probe.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/latest/step188_safety_boundary_regression_result.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/latest/step189_package_audit_result.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/latest/step190_release_package_profile_result.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/latest/telegram_alert_result.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/latest/telegram_command_route_latest.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/latest/telegram_delivery_latest.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/latest/telegram_send_approval_status.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/latest/trading_cycle_result.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/latest/trading_decision.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/latest/v5_daily_operation_report_result.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/latest/v5_daily_operation_result.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/latest/v5_daily_operation_summary.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/latest/v5_production_cutover_checklist.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/latest/v5_production_readiness_result.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/latest/v5_venue_control_incident_status.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/latest/v5_venue_control_recovery_linkage.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/latest/v5_venue_control_status_report.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/latest/venue_control_status.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/latest/web_read_only_dashboard_payload.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/latest/web_read_only_panel_latest.json",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/logs/event_log.jsonl",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/logs/forward_test_log.jsonl",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      },
+      {
+        "path": "storage/logs/permission_gate_audit.jsonl",
+        "action": "prune_from_release_package",
+        "reason": "runtime_output_not_required_for_release"
+      }
+    ],
+    "destructive_action_performed": false,
+    "notes": [
+      "This is a dry-run pruning manifest only.",
+      "No source package file is deleted by Step190.",
+      "Release package generation may use this manifest to exclude runtime outputs."
+    ]
+  },
+  "audit": {
+    "profile": "audit",
+    "artifact_count": 102,
+    "decisions": [
+      {
+        "path": "data/events/hot_path_events.jsonl",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "data/events/operator_command_audit.jsonl",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "data/events/recovery_command_audit.jsonl",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "data/events/telegram_command_router_audit.jsonl",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "data/events/venue_control_audit.jsonl",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "data/feedback/daily_strategy_feedback_report.md",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "data/feedback/strategy_version_registry.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "data/feedback/telegram_feedback_dry_run.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "data/reports/step188_safety_boundary_regression_report.md",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "data/reports/step189_package_inventory.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "data/reports/step189_test_inventory.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "data/reports/step190_package_profiles.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "data/reports/step190_runtime_pruning_manifest.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "data/reports/v5_daily_operation_report.md",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "data/stores/decision_store.jsonl",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "data/stores/execution_store.jsonl",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "data/stores/market_snapshot_store.jsonl",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "data/stores/order_lifecycle_store.jsonl",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "data/stores/outcome_store.jsonl",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "data/stores/signal_store.jsonl",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "data/stores/unknown_event_store.jsonl",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "data/telegram/v5_daily_operation_telegram_dry_run.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/latest/additional_data_snapshot.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/latest/additional_feature_snapshot.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/latest/coinalyze_market_data.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/latest/daily_operation_result.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/latest/data_health_report.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/latest/data_health_snapshot.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/latest/extended_feature_snapshot.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/latest/extended_market_snapshot.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/latest/feature_snapshot.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/latest/forward_test_summary.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/latest/incident_runbook_latest.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/latest/kill_switch_status.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/latest/latest_order_intent.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/latest/latest_order_result.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/latest/latest_reconciliation.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/latest/latest_trade_decision.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/latest/limited_live_readiness_report.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/latest/live_readiness_check.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/latest/live_shadow_report.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/latest/market_condition_snapshot.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/latest/market_context.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/latest/market_snapshot.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/latest/operational_dry_run_result.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/latest/operator_command_audit_latest.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/latest/paper_risk_level_report.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/latest/paper_state.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/latest/paper_trades.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/latest/permission_gate_audit_latest.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/latest/price_context_snapshot.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/latest/production_cutover_checklist.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/latest/production_entry_gate_validation.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/latest/production_readiness_result.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/latest/recovery_plan_latest.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/latest/research_cycle_result.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/latest/research_decision_result.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/latest/research_signal.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/latest/research_snapshot.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/latest/resume_status_latest.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/latest/risk_status.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/latest/scheduler_failure_alert_payload.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/latest/scheduler_health_result.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/latest/scheduler_plan.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/latest/spreadsheet_sync_result.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/latest/step150_safety_test_result.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/latest/step150_validation_result.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/latest/step157e_full_validation_result.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/latest/step157e_validation_result.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/latest/step168_venue_foundation_validation.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/latest/step169_research_signal_venue_validation.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/latest/step171_paper_multi_venue_route.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/latest/step171_paper_multi_venue_validation.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/latest/step172_v5_hot_cold_path_validation.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/latest/step173_v5_parallel_gate_validation.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/latest/step174_v5_shadow_execution_validation.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/latest/step175_standx_auth_validation.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/latest/step176_live_learning_stores_validation.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/latest/step178_shadow_lifecycle_probe.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/latest/step188_safety_boundary_regression_result.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/latest/step189_package_audit_result.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/latest/step190_release_package_profile_result.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/latest/telegram_alert_result.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/latest/telegram_command_route_latest.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/latest/telegram_delivery_latest.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/latest/telegram_send_approval_status.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/latest/trading_cycle_result.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/latest/trading_decision.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/latest/v5_daily_operation_report_result.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/latest/v5_daily_operation_result.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/latest/v5_daily_operation_summary.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/latest/v5_production_cutover_checklist.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/latest/v5_production_readiness_result.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/latest/v5_venue_control_incident_status.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/latest/v5_venue_control_recovery_linkage.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/latest/v5_venue_control_status_report.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/latest/venue_control_status.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/latest/web_read_only_dashboard_payload.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/latest/web_read_only_panel_latest.json",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/logs/event_log.jsonl",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/logs/forward_test_log.jsonl",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      },
+      {
+        "path": "storage/logs/permission_gate_audit.jsonl",
+        "action": "keep_in_audit_package",
+        "reason": "evidence_for_package_audit"
+      }
+    ],
+    "destructive_action_performed": false,
+    "notes": [
+      "This is a dry-run pruning manifest only.",
+      "No source package file is deleted by Step190.",
+      "Release package generation may use this manifest to exclude runtime outputs."
+    ]
+  }
+}

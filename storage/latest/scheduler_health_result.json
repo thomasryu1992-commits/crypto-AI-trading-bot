@@ -1,0 +1,17 @@
+{
+  "name": "SCHEDULER_HEALTH_STEP165",
+  "status": "HEALTHY",
+  "missing_outputs": [],
+  "step_failures": [],
+  "required_outputs": {
+    "research_signal": "/mnt/data/step168_work/crypto_ai_system_step167_telegram_send_approval_cutover/storage/latest/research_signal.json",
+    "trading_cycle": "/mnt/data/step168_work/crypto_ai_system_step167_telegram_send_approval_cutover/storage/latest/trading_cycle_result.json",
+    "permission_audit_latest": "/mnt/data/step168_work/crypto_ai_system_step167_telegram_send_approval_cutover/storage/latest/permission_gate_audit_latest.json",
+    "paper_risk_level_report": "/mnt/data/step168_work/crypto_ai_system_step167_telegram_send_approval_cutover/storage/latest/paper_risk_level_report.json",
+    "telegram_message": "/mnt/data/step168_work/crypto_ai_system_step167_telegram_send_approval_cutover/storage/telegram_daily_report_message.txt",
+    "telegram_delivery": "/mnt/data/step168_work/crypto_ai_system_step167_telegram_send_approval_cutover/storage/latest/telegram_delivery_latest.json",
+    "daily_operation": "/mnt/data/step168_work/crypto_ai_system_step167_telegram_send_approval_cutover/storage/latest/daily_operation_result.json"
+  },
+  "operation_status": "PENDING_HEALTH_CHECK",
+  "timestamp_utc": "2026-06-25T02:59:53.896201+00:00"
+}

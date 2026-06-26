@@ -1,0 +1,13 @@
+{
+  "name": "CRYPTO_AI_SYSTEM_DAILY_OPERATION",
+  "enabled": false,
+  "cadence": "daily",
+  "daily_time": "09:00",
+  "timezone": "Asia/Seoul",
+  "project_root": "/mnt/data/step168_work/crypto_ai_system_step167_telegram_send_approval_cutover",
+  "command": "python run_step165_daily_operation.py",
+  "working_directory": "/mnt/data/step168_work/crypto_ai_system_step167_telegram_send_approval_cutover",
+  "safe_default": "scheduler_plan_only_until_user_installs_os_task",
+  "windows_task_hint": "schtasks /Create /SC DAILY /TN CryptoAISystemDaily /TR \"cd /d /mnt/data/step168_work/crypto_ai_system_step167_telegram_send_approval_cutover && python run_step165_daily_operation.py\" /ST 09:00",
+  "created_at": "2026-06-25T02:59:53.894663+00:00"
+}

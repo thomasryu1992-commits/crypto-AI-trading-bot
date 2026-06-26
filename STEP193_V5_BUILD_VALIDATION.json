@@ -1,0 +1,16 @@
+{
+  "status": "STEP193_V5_BUILD_VALIDATION_OK",
+  "pytest": "176 passed",
+  "runner": "STEP193_V5_RUNTIME_CONFIG_VALIDATION_OK",
+  "release_smoke_runner": "STEP192_V5_RELEASE_SMOKE_INSTALL_VALIDATION_OK",
+  "env_template_safe": true,
+  "settings_yaml_safe": true,
+  "operator_allowlist_safe": true,
+  "release_profile_safe": true,
+  "dangerous_override_count": 0,
+  "live_order_executed": false,
+  "real_adapter_call_performed": false,
+  "telegram_real_send": false,
+  "auto_live_apply": false,
+  "destructive_action_performed": false
+}

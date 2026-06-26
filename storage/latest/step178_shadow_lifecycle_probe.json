@@ -1,0 +1,457 @@
+{
+  "adapter_result": {
+    "accepted": true,
+    "ack_simulated": true,
+    "adapter_mode": "shadow",
+    "adapter_order_id": "shadow_hyperliquid_ee58c6dc0705521f",
+    "block_reasons": [],
+    "client_order_id": "shadow_hyperliquid_ee58c6dc0705521f",
+    "execution_symbol": "BTC-PERP",
+    "lifecycle_state": "ACKED_SIMULATED",
+    "live_order_executed": false,
+    "order_intent_id": "step178_shadow_probe",
+    "raw": {
+      "order_intent": {
+        "canonical_symbol": "BTC-PERP",
+        "entry_price": 100000.0,
+        "live_order_executed": false,
+        "live_order_requested": false,
+        "order_intent_id": "step178_shadow_probe",
+        "quantity": 0.001,
+        "side": "BUY",
+        "venue": "hyperliquid"
+      },
+      "venue_snapshot": {
+        "ask_price": 100001.0,
+        "bid_price": 99999.0,
+        "canonical_symbol": "BTC-PERP",
+        "depth_notional": 2000000,
+        "execution_symbol": "BTC",
+        "healthy": true,
+        "index_price": 99995.0,
+        "last_trade_age_sec": 2,
+        "mark_price": 100000.0,
+        "mid_price": 100000.0,
+        "orderbook_age_sec": 2,
+        "source_type": "hyperliquid_live",
+        "spread_bps": 0.2,
+        "venue": "hyperliquid",
+        "venue_live_allowed": false,
+        "websocket_lag_sec": 1
+      }
+    },
+    "requested_price": 100000.0,
+    "requested_quantity": 0.001,
+    "shadow_payload": {
+      "adapter_mode": "shadow",
+      "client_order_id": "",
+      "execution_symbol": "BTC-PERP",
+      "live_order_executed": false,
+      "network_send_performed": false,
+      "order_type": "market",
+      "payload_family": "hyperliquid_order_wire_format_shadow",
+      "post_only": false,
+      "price": 100000.0,
+      "quantity": 0.001,
+      "reduce_only": false,
+      "settlement_asset": "USDC",
+      "side": "BUY",
+      "signing_performed": false,
+      "signing_required": false,
+      "stop_loss": null,
+      "take_profit": null,
+      "venue": "hyperliquid"
+    },
+    "side": "BUY",
+    "status": "SHADOW_ACKED_SIMULATED",
+    "timestamp": "2026-06-25T06:25:57.638991+00:00",
+    "venue": "hyperliquid",
+    "warnings": [
+      "SHADOW_PAYLOAD_ONLY",
+      "NO_NETWORK_SEND",
+      "ACK_SIMULATED"
+    ]
+  },
+  "block_reasons": [],
+  "lifecycle": {
+    "block_reasons": [],
+    "created_at": "2026-06-25T06:25:57.638494+00:00",
+    "live_order_executed": false,
+    "metadata": {
+      "order_intent": {
+        "canonical_symbol": "BTC-PERP",
+        "entry_price": 100000.0,
+        "live_order_executed": false,
+        "live_order_requested": false,
+        "order_intent_id": "step178_shadow_probe",
+        "quantity": 0.001,
+        "side": "BUY",
+        "venue": "hyperliquid"
+      }
+    },
+    "mode": "shadow",
+    "order_intent_id": "step178_shadow_probe",
+    "state": "RECONCILED",
+    "terminal": true,
+    "transitions": [
+      {
+        "details": {},
+        "from_state": "CREATED",
+        "reason": "ORDER_INTENT_VALIDATED",
+        "timestamp": "2026-06-25T06:25:57.638540+00:00",
+        "to_state": "VALIDATED",
+        "valid": true
+      },
+      {
+        "details": {
+          "venue": "hyperliquid"
+        },
+        "from_state": "VALIDATED",
+        "reason": "VENUE_ROUTED",
+        "timestamp": "2026-06-25T06:25:57.638858+00:00",
+        "to_state": "ROUTED",
+        "valid": true
+      },
+      {
+        "details": {
+          "payload": {
+            "adapter_mode": "shadow",
+            "client_order_id": "",
+            "execution_symbol": "BTC-PERP",
+            "live_order_executed": false,
+            "network_send_performed": false,
+            "order_type": "market",
+            "payload_family": "hyperliquid_order_wire_format_shadow",
+            "post_only": false,
+            "price": 100000.0,
+            "quantity": 0.001,
+            "reduce_only": false,
+            "settlement_asset": "USDC",
+            "side": "BUY",
+            "signing_performed": false,
+            "signing_required": false,
+            "stop_loss": null,
+            "take_profit": null,
+            "venue": "hyperliquid"
+          }
+        },
+        "from_state": "ROUTED",
+        "reason": "SHADOW_PAYLOAD_BUILT",
+        "timestamp": "2026-06-25T06:25:57.638914+00:00",
+        "to_state": "SHADOW_SENT",
+        "valid": true
+      },
+      {
+        "details": {
+          "ack": {
+            "accepted": true,
+            "ack_simulated": true,
+            "adapter_mode": "shadow",
+            "adapter_order_id": "shadow_hyperliquid_ee58c6dc0705521f",
+            "block_reasons": [],
+            "client_order_id": "shadow_hyperliquid_ee58c6dc0705521f",
+            "execution_symbol": "BTC-PERP",
+            "lifecycle_state": "ACKED_SIMULATED",
+            "live_order_executed": false,
+            "order_intent_id": "step178_shadow_probe",
+            "raw": {
+              "order_intent": {
+                "canonical_symbol": "BTC-PERP",
+                "entry_price": 100000.0,
+                "live_order_executed": false,
+                "live_order_requested": false,
+                "order_intent_id": "step178_shadow_probe",
+                "quantity": 0.001,
+                "side": "BUY",
+                "venue": "hyperliquid"
+              },
+              "venue_snapshot": {
+                "ask_price": 100001.0,
+                "bid_price": 99999.0,
+                "canonical_symbol": "BTC-PERP",
+                "depth_notional": 2000000,
+                "execution_symbol": "BTC",
+                "healthy": true,
+                "index_price": 99995.0,
+                "last_trade_age_sec": 2,
+                "mark_price": 100000.0,
+                "mid_price": 100000.0,
+                "orderbook_age_sec": 2,
+                "source_type": "hyperliquid_live",
+                "spread_bps": 0.2,
+                "venue": "hyperliquid",
+                "venue_live_allowed": false,
+                "websocket_lag_sec": 1
+              }
+            },
+            "requested_price": 100000.0,
+            "requested_quantity": 0.001,
+            "shadow_payload": {
+              "adapter_mode": "shadow",
+              "client_order_id": "",
+              "execution_symbol": "BTC-PERP",
+              "live_order_executed": false,
+              "network_send_performed": false,
+              "order_type": "market",
+              "payload_family": "hyperliquid_order_wire_format_shadow",
+              "post_only": false,
+              "price": 100000.0,
+              "quantity": 0.001,
+              "reduce_only": false,
+              "settlement_asset": "USDC",
+              "side": "BUY",
+              "signing_performed": false,
+              "signing_required": false,
+              "stop_loss": null,
+              "take_profit": null,
+              "venue": "hyperliquid"
+            },
+            "side": "BUY",
+            "status": "SHADOW_ACKED_SIMULATED",
+            "timestamp": "2026-06-25T06:25:57.638991+00:00",
+            "venue": "hyperliquid",
+            "warnings": [
+              "SHADOW_PAYLOAD_ONLY",
+              "NO_NETWORK_SEND",
+              "ACK_SIMULATED"
+            ]
+          }
+        },
+        "from_state": "SHADOW_SENT",
+        "reason": "ACK_SIMULATED",
+        "timestamp": "2026-06-25T06:25:57.639033+00:00",
+        "to_state": "ACKED_SIMULATED",
+        "valid": true
+      },
+      {
+        "details": {
+          "fill": {
+            "filled_price": 100001.0,
+            "filled_quantity": 0.001,
+            "live_order_executed": false,
+            "status": "SHADOW_FILL_SIMULATED"
+          }
+        },
+        "from_state": "ACKED_SIMULATED",
+        "reason": "SHADOW_FILL_SIMULATED",
+        "timestamp": "2026-06-25T06:25:57.639045+00:00",
+        "to_state": "FILLED",
+        "valid": true
+      },
+      {
+        "details": {
+          "reconciliation": {
+            "adapter_order_id": "shadow_hyperliquid_ee58c6dc0705521f",
+            "block_reasons": [],
+            "details": {
+              "adapter_result": {
+                "accepted": true,
+                "ack_simulated": true,
+                "adapter_mode": "shadow",
+                "adapter_order_id": "shadow_hyperliquid_ee58c6dc0705521f",
+                "block_reasons": [],
+                "client_order_id": "shadow_hyperliquid_ee58c6dc0705521f",
+                "execution_symbol": "BTC-PERP",
+                "lifecycle_state": "ACKED_SIMULATED",
+                "live_order_executed": false,
+                "order_intent_id": "step178_shadow_probe",
+                "raw": {
+                  "order_intent": {
+                    "canonical_symbol": "BTC-PERP",
+                    "entry_price": 100000.0,
+                    "live_order_executed": false,
+                    "live_order_requested": false,
+                    "order_intent_id": "step178_shadow_probe",
+                    "quantity": 0.001,
+                    "side": "BUY",
+                    "venue": "hyperliquid"
+                  },
+                  "venue_snapshot": {
+                    "ask_price": 100001.0,
+                    "bid_price": 99999.0,
+                    "canonical_symbol": "BTC-PERP",
+                    "depth_notional": 2000000,
+                    "execution_symbol": "BTC",
+                    "healthy": true,
+                    "index_price": 99995.0,
+                    "last_trade_age_sec": 2,
+                    "mark_price": 100000.0,
+                    "mid_price": 100000.0,
+                    "orderbook_age_sec": 2,
+                    "source_type": "hyperliquid_live",
+                    "spread_bps": 0.2,
+                    "venue": "hyperliquid",
+                    "venue_live_allowed": false,
+                    "websocket_lag_sec": 1
+                  }
+                },
+                "requested_price": 100000.0,
+                "requested_quantity": 0.001,
+                "shadow_payload": {
+                  "adapter_mode": "shadow",
+                  "client_order_id": "",
+                  "execution_symbol": "BTC-PERP",
+                  "live_order_executed": false,
+                  "network_send_performed": false,
+                  "order_type": "market",
+                  "payload_family": "hyperliquid_order_wire_format_shadow",
+                  "post_only": false,
+                  "price": 100000.0,
+                  "quantity": 0.001,
+                  "reduce_only": false,
+                  "settlement_asset": "USDC",
+                  "side": "BUY",
+                  "signing_performed": false,
+                  "signing_required": false,
+                  "stop_loss": null,
+                  "take_profit": null,
+                  "venue": "hyperliquid"
+                },
+                "side": "BUY",
+                "status": "SHADOW_ACKED_SIMULATED",
+                "timestamp": "2026-06-25T06:25:57.638991+00:00",
+                "venue": "hyperliquid",
+                "warnings": [
+                  "SHADOW_PAYLOAD_ONLY",
+                  "NO_NETWORK_SEND",
+                  "ACK_SIMULATED"
+                ]
+              },
+              "order_intent": {
+                "canonical_symbol": "BTC-PERP",
+                "entry_price": 100000.0,
+                "live_order_executed": false,
+                "live_order_requested": false,
+                "order_intent_id": "step178_shadow_probe",
+                "quantity": 0.001,
+                "side": "BUY",
+                "venue": "hyperliquid"
+              }
+            },
+            "live_order_executed": false,
+            "mode": "shadow",
+            "order_intent_id": "step178_shadow_probe",
+            "reconciled": true,
+            "status": "SHADOW_RECONCILED",
+            "venue": "hyperliquid",
+            "warnings": []
+          }
+        },
+        "from_state": "FILLED",
+        "reason": "RECONCILIATION_OK",
+        "timestamp": "2026-06-25T06:25:57.639100+00:00",
+        "to_state": "RECONCILED",
+        "valid": true
+      }
+    ],
+    "updated_at": "2026-06-25T06:25:57.639100+00:00",
+    "venue": "hyperliquid",
+    "warnings": []
+  },
+  "live_order_executed": false,
+  "mode": "shadow",
+  "order_intent_id": "step178_shadow_probe",
+  "reconciliation_result": {
+    "adapter_order_id": "shadow_hyperliquid_ee58c6dc0705521f",
+    "block_reasons": [],
+    "details": {
+      "adapter_result": {
+        "accepted": true,
+        "ack_simulated": true,
+        "adapter_mode": "shadow",
+        "adapter_order_id": "shadow_hyperliquid_ee58c6dc0705521f",
+        "block_reasons": [],
+        "client_order_id": "shadow_hyperliquid_ee58c6dc0705521f",
+        "execution_symbol": "BTC-PERP",
+        "lifecycle_state": "ACKED_SIMULATED",
+        "live_order_executed": false,
+        "order_intent_id": "step178_shadow_probe",
+        "raw": {
+          "order_intent": {
+            "canonical_symbol": "BTC-PERP",
+            "entry_price": 100000.0,
+            "live_order_executed": false,
+            "live_order_requested": false,
+            "order_intent_id": "step178_shadow_probe",
+            "quantity": 0.001,
+            "side": "BUY",
+            "venue": "hyperliquid"
+          },
+          "venue_snapshot": {
+            "ask_price": 100001.0,
+            "bid_price": 99999.0,
+            "canonical_symbol": "BTC-PERP",
+            "depth_notional": 2000000,
+            "execution_symbol": "BTC",
+            "healthy": true,
+            "index_price": 99995.0,
+            "last_trade_age_sec": 2,
+            "mark_price": 100000.0,
+            "mid_price": 100000.0,
+            "orderbook_age_sec": 2,
+            "source_type": "hyperliquid_live",
+            "spread_bps": 0.2,
+            "venue": "hyperliquid",
+            "venue_live_allowed": false,
+            "websocket_lag_sec": 1
+          }
+        },
+        "requested_price": 100000.0,
+        "requested_quantity": 0.001,
+        "shadow_payload": {
+          "adapter_mode": "shadow",
+          "client_order_id": "",
+          "execution_symbol": "BTC-PERP",
+          "live_order_executed": false,
+          "network_send_performed": false,
+          "order_type": "market",
+          "payload_family": "hyperliquid_order_wire_format_shadow",
+          "post_only": false,
+          "price": 100000.0,
+          "quantity": 0.001,
+          "reduce_only": false,
+          "settlement_asset": "USDC",
+          "side": "BUY",
+          "signing_performed": false,
+          "signing_required": false,
+          "stop_loss": null,
+          "take_profit": null,
+          "venue": "hyperliquid"
+        },
+        "side": "BUY",
+        "status": "SHADOW_ACKED_SIMULATED",
+        "timestamp": "2026-06-25T06:25:57.638991+00:00",
+        "venue": "hyperliquid",
+        "warnings": [
+          "SHADOW_PAYLOAD_ONLY",
+          "NO_NETWORK_SEND",
+          "ACK_SIMULATED"
+        ]
+      },
+      "order_intent": {
+        "canonical_symbol": "BTC-PERP",
+        "entry_price": 100000.0,
+        "live_order_executed": false,
+        "live_order_requested": false,
+        "order_intent_id": "step178_shadow_probe",
+        "quantity": 0.001,
+        "side": "BUY",
+        "venue": "hyperliquid"
+      }
+    },
+    "live_order_executed": false,
+    "mode": "shadow",
+    "order_intent_id": "step178_shadow_probe",
+    "reconciled": true,
+    "status": "SHADOW_RECONCILED",
+    "venue": "hyperliquid",
+    "warnings": []
+  },
+  "selected_venue": "hyperliquid",
+  "status": "SHADOW_RECONCILED",
+  "warnings": [
+    "SHADOW_PAYLOAD_ONLY",
+    "NO_NETWORK_SEND",
+    "ACK_SIMULATED"
+  ]
+}

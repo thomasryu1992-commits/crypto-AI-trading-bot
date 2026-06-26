@@ -1,0 +1,11 @@
+{
+  "timestamp": "2026-06-24 03:00:00+00:00",
+  "symbol": "BTC-PERP",
+  "regime": "UNCLEAR",
+  "score_bias": "NEUTRAL",
+  "total_score": -0.03141048508908615,
+  "volatility_state": "LOW_VOLATILITY",
+  "derivatives_state": "NORMAL_DERIVATIVES",
+  "liquidity_state": "NORMAL_LIQUIDITY",
+  "final_condition": "NEUTRAL_WAIT"
+}

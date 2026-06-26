@@ -1,0 +1,319 @@
+{
+  "status": "STEP168_VENUE_FOUNDATION_VALIDATION_OK",
+  "version": "step168_v4_venue_schema_source_policy",
+  "supported_execution_venues": [
+    "extended",
+    "hyperliquid",
+    "standx"
+  ],
+  "symbol_mappings": {
+    "BTC-PERP": [
+      {
+        "canonical_symbol": "BTC-PERP",
+        "venue": "extended",
+        "execution_symbol": "BTC-USD",
+        "market_id": "BTC-USD",
+        "base_asset": "BTC",
+        "quote_asset": "USD",
+        "settlement_asset": "USDC",
+        "contract_type": "PERPETUAL",
+        "margin_asset": "USDC",
+        "notes": "configured mapping"
+      },
+      {
+        "canonical_symbol": "BTC-PERP",
+        "venue": "hyperliquid",
+        "execution_symbol": "BTC",
+        "market_id": "BTC",
+        "base_asset": "BTC",
+        "quote_asset": "USD",
+        "settlement_asset": "USDC",
+        "contract_type": "PERPETUAL",
+        "margin_asset": "USDC",
+        "notes": "configured mapping"
+      },
+      {
+        "canonical_symbol": "BTC-PERP",
+        "venue": "standx",
+        "execution_symbol": "BTC-USD",
+        "market_id": "BTC-USD",
+        "base_asset": "BTC",
+        "quote_asset": "USD",
+        "settlement_asset": "DUSD",
+        "contract_type": "PERPETUAL",
+        "margin_asset": "DUSD",
+        "notes": "configured mapping"
+      }
+    ]
+  },
+  "venue_health": [
+    {
+      "venue": "extended",
+      "canonical_symbol": "BTC-PERP",
+      "execution_symbol": "BTC-USD",
+      "healthy": true,
+      "venue_live_allowed": true,
+      "score": 0.9105555555555556,
+      "spread_bps": 2.0,
+      "depth_notional": 500000.0,
+      "freshness_sec": 5.0,
+      "orderbook_age_sec": 2.0,
+      "websocket_lag_sec": 1.0,
+      "block_reasons": [],
+      "warnings": [],
+      "source_policy": {
+        "source": "extended_live",
+        "venue": "extended",
+        "mode": "live",
+        "role": "EXECUTION_VENUE",
+        "live_order_source_allowed": true,
+        "paper_order_source_allowed": true,
+        "shadow_order_source_allowed": true,
+        "order_intent_allowed": true,
+        "block_reasons": [],
+        "warnings": []
+      }
+    },
+    {
+      "venue": "hyperliquid",
+      "canonical_symbol": "BTC-PERP",
+      "execution_symbol": "BTC",
+      "healthy": true,
+      "venue_live_allowed": true,
+      "score": 0.9624444444444444,
+      "spread_bps": 0.8,
+      "depth_notional": 850000.0,
+      "freshness_sec": 4.0,
+      "orderbook_age_sec": 1.0,
+      "websocket_lag_sec": 1.0,
+      "block_reasons": [],
+      "warnings": [],
+      "source_policy": {
+        "source": "hyperliquid_live",
+        "venue": "hyperliquid",
+        "mode": "live",
+        "role": "EXECUTION_VENUE",
+        "live_order_source_allowed": true,
+        "paper_order_source_allowed": true,
+        "shadow_order_source_allowed": true,
+        "order_intent_allowed": true,
+        "block_reasons": [],
+        "warnings": []
+      }
+    },
+    {
+      "venue": "standx",
+      "canonical_symbol": "BTC-PERP",
+      "execution_symbol": "BTC-USD",
+      "healthy": false,
+      "venue_live_allowed": false,
+      "score": 0.49,
+      "spread_bps": 6.0,
+      "depth_notional": 5000.0,
+      "freshness_sec": 5.0,
+      "orderbook_age_sec": 2.0,
+      "websocket_lag_sec": 1.0,
+      "block_reasons": [
+        "DEPTH_INSUFFICIENT",
+        "DUSD_LIQUIDITY_NOT_CONFIRMED",
+        "DUSD_PEG_DEVIATION_TOO_HIGH",
+        "DUSD_RISK",
+        "SPREAD_TOO_WIDE",
+        "VENUE_LIVE_NOT_APPROVED"
+      ],
+      "warnings": [
+        "LIVE_ORDER_BLOCKED_BY_SOURCE_POLICY"
+      ],
+      "source_policy": {
+        "source": "standx_live",
+        "venue": "standx",
+        "mode": "live",
+        "role": "EXECUTION_VENUE",
+        "live_order_source_allowed": false,
+        "paper_order_source_allowed": false,
+        "shadow_order_source_allowed": false,
+        "order_intent_allowed": false,
+        "block_reasons": [
+          "DEPTH_INSUFFICIENT",
+          "DUSD_LIQUIDITY_NOT_CONFIRMED",
+          "DUSD_PEG_DEVIATION_TOO_HIGH",
+          "DUSD_RISK",
+          "SPREAD_TOO_WIDE",
+          "VENUE_LIVE_NOT_APPROVED"
+        ],
+        "warnings": [
+          "LIVE_ORDER_BLOCKED_BY_SOURCE_POLICY"
+        ]
+      }
+    }
+  ],
+  "venue_rank": [
+    {
+      "venue": "hyperliquid",
+      "canonical_symbol": "BTC-PERP",
+      "execution_symbol": "BTC",
+      "healthy": false,
+      "venue_live_allowed": false,
+      "score": 0.49,
+      "spread_bps": 0.8,
+      "depth_notional": 850000.0,
+      "freshness_sec": 0.0,
+      "orderbook_age_sec": 1.0,
+      "websocket_lag_sec": 1.0,
+      "block_reasons": [
+        "INVALID_PRICE_SNAPSHOT"
+      ],
+      "warnings": [],
+      "source_policy": {
+        "source": "hyperliquid",
+        "venue": "hyperliquid",
+        "mode": "paper",
+        "role": "EXECUTION_VENUE",
+        "live_order_source_allowed": false,
+        "paper_order_source_allowed": false,
+        "shadow_order_source_allowed": false,
+        "order_intent_allowed": false,
+        "block_reasons": [
+          "INVALID_PRICE_SNAPSHOT"
+        ],
+        "warnings": []
+      },
+      "rank": 1
+    },
+    {
+      "venue": "extended",
+      "canonical_symbol": "BTC-PERP",
+      "execution_symbol": "BTC-USD",
+      "healthy": false,
+      "venue_live_allowed": false,
+      "score": 0.49,
+      "spread_bps": 2.0,
+      "depth_notional": 500000.0,
+      "freshness_sec": 0.0,
+      "orderbook_age_sec": 2.0,
+      "websocket_lag_sec": 1.0,
+      "block_reasons": [
+        "INVALID_PRICE_SNAPSHOT"
+      ],
+      "warnings": [],
+      "source_policy": {
+        "source": "extended",
+        "venue": "extended",
+        "mode": "paper",
+        "role": "EXECUTION_VENUE",
+        "live_order_source_allowed": false,
+        "paper_order_source_allowed": false,
+        "shadow_order_source_allowed": false,
+        "order_intent_allowed": false,
+        "block_reasons": [
+          "INVALID_PRICE_SNAPSHOT"
+        ],
+        "warnings": []
+      },
+      "rank": 2
+    },
+    {
+      "venue": "standx",
+      "canonical_symbol": "BTC-PERP",
+      "execution_symbol": "BTC-USD",
+      "healthy": false,
+      "venue_live_allowed": false,
+      "score": 0.49,
+      "spread_bps": 6.0,
+      "depth_notional": 5000.0,
+      "freshness_sec": 0.0,
+      "orderbook_age_sec": 2.0,
+      "websocket_lag_sec": 1.0,
+      "block_reasons": [
+        "DEPTH_INSUFFICIENT",
+        "DUSD_LIQUIDITY_NOT_CONFIRMED",
+        "DUSD_RISK",
+        "INVALID_PRICE_SNAPSHOT",
+        "SPREAD_TOO_WIDE"
+      ],
+      "warnings": [],
+      "source_policy": {
+        "source": "standx",
+        "venue": "standx",
+        "mode": "paper",
+        "role": "EXECUTION_VENUE",
+        "live_order_source_allowed": false,
+        "paper_order_source_allowed": false,
+        "shadow_order_source_allowed": false,
+        "order_intent_allowed": false,
+        "block_reasons": [
+          "DEPTH_INSUFFICIENT",
+          "DUSD_LIQUIDITY_NOT_CONFIRMED",
+          "DUSD_RISK",
+          "INVALID_PRICE_SNAPSHOT",
+          "SPREAD_TOO_WIDE"
+        ],
+        "warnings": []
+      },
+      "rank": 3
+    }
+  ],
+  "source_policy_checks": {
+    "price_csv_live_blocked": {
+      "source": "price_csv",
+      "venue": "extended",
+      "mode": "live",
+      "role": "RESEARCH_ONLY",
+      "live_order_source_allowed": false,
+      "paper_order_source_allowed": false,
+      "shadow_order_source_allowed": false,
+      "order_intent_allowed": false,
+      "block_reasons": [
+        "RESEARCH_ONLY_SOURCE_CANNOT_CREATE_ORDER_INTENT"
+      ],
+      "warnings": [
+        "LIVE_ORDER_BLOCKED_BY_SOURCE_POLICY"
+      ]
+    },
+    "sample_live_blocked": {
+      "source": "sample_extended",
+      "venue": "extended",
+      "mode": "live",
+      "role": "RESEARCH_ONLY",
+      "live_order_source_allowed": false,
+      "paper_order_source_allowed": false,
+      "shadow_order_source_allowed": false,
+      "order_intent_allowed": false,
+      "block_reasons": [
+        "RESEARCH_ONLY_SOURCE_CANNOT_CREATE_ORDER_INTENT"
+      ],
+      "warnings": [
+        "LIVE_ORDER_BLOCKED_BY_SOURCE_POLICY"
+      ]
+    },
+    "fallback_live_blocked": {
+      "source": "fallback_price",
+      "venue": "extended",
+      "mode": "live",
+      "role": "RESEARCH_ONLY",
+      "live_order_source_allowed": false,
+      "paper_order_source_allowed": false,
+      "shadow_order_source_allowed": false,
+      "order_intent_allowed": false,
+      "block_reasons": [
+        "RESEARCH_ONLY_SOURCE_CANNOT_CREATE_ORDER_INTENT"
+      ],
+      "warnings": [
+        "LIVE_ORDER_BLOCKED_BY_SOURCE_POLICY"
+      ]
+    },
+    "extended_live_allowed": {
+      "source": "extended_live",
+      "venue": "extended",
+      "mode": "live",
+      "role": "EXECUTION_VENUE",
+      "live_order_source_allowed": true,
+      "paper_order_source_allowed": true,
+      "shadow_order_source_allowed": true,
+      "order_intent_allowed": true,
+      "block_reasons": [],
+      "warnings": []
+    }
+  },
+  "live_source_policy_passed": true
+}

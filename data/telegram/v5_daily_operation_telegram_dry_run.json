@@ -1,0 +1,7 @@
+{
+  "delivery_mode": "dry_run",
+  "message": "[v5 Daily Operation]\nStatus: STEP179_V5_DAILY_OPERATION_OK\nSafety: SAFE_DRY_RUN\n\n[Hot Path]\nStatus: HOT_PATH_COMPLETED\nParallel Gates: PARALLEL_GATES_PASSED (4 gates)\nSelected Venue: hyperliquid\n\n[Shadow Execution]\nShadow Status: SHADOW_RECONCILED\nLifecycle: UNKNOWN\n\n[Cold Path]\nWorker: CONSUMED\nStore Writes: 7\n\n[Feedback]\nStatus: FEEDBACK_EVALUATED\nCandidates: 3\nPromotion: approved_live\n\n[Production Readiness]\nReadiness: READY\nCutover: READY_FOR_V5_CUTOVER\n\n[Safety Boundary]\nLive Order: False\nAuto Live Apply: False\nTelegram Real Send: False",
+  "safety_status": "SAFE_DRY_RUN",
+  "sent": false,
+  "status": "V5_TELEGRAM_DAILY_SUMMARY_DRY_RUN"
+}

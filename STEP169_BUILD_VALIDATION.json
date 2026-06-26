@@ -1,0 +1,23 @@
+{
+  "step": "Step169",
+  "name": "ResearchSignal v2 Venue Extension",
+  "status": "OK",
+  "pytest": "72 passed",
+  "runner": "STEP169_RESEARCH_SIGNAL_VENUE_VALIDATION_OK",
+  "new_modules": [
+    "src/crypto_ai_system/venue/research_signal_venue_context.py",
+    "run_step169_research_signal_venue_validation.py",
+    "tests/test_step169_research_signal_venue_extension.py"
+  ],
+  "research_signal_fields": [
+    "preferred_venue",
+    "backup_venue",
+    "venue_rank",
+    "venue_health_score",
+    "exchange_execution_score",
+    "venue_block_reasons",
+    "venue_execution_allowed",
+    "venue_context"
+  ],
+  "next_step": "Step170 Production Entry Gate"
+}

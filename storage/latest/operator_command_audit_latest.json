@@ -1,0 +1,26 @@
+{
+  "access_decision": {
+    "allowed": false,
+    "command": "/health",
+    "confirmation_passed": false,
+    "confirmation_required": false,
+    "operator_id": "telegram_operator",
+    "permission": "read:health",
+    "policy_source": "/mnt/data/work_step195/crypto_ai_system_step195_v5_production_cutover_preflight/config/operator_allowlist.json",
+    "reason": "operator_not_allowlisted",
+    "role": "none",
+    "status": "ACCESS_DENIED",
+    "timestamp": "2026-06-25T08:28:01.749362+00:00"
+  },
+  "command": "/health",
+  "dry_run": true,
+  "event_type": "operator.command_attempt",
+  "live_order_executed": false,
+  "operator_id": "telegram_operator",
+  "real_adapter_call_performed": false,
+  "request_id": null,
+  "source": "telegram_command_router_dry_run",
+  "status": "ACCESS_DENIED",
+  "timestamp": "2026-06-25T08:28:01.749415+00:00",
+  "write_allowed": false
+}

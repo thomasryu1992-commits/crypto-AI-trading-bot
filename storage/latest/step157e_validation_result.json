@@ -1,0 +1,91 @@
+{
+  "ok": true,
+  "package": "crypto_ai_system_step157e",
+  "source": "sample_extended",
+  "market": "BTC-USD",
+  "canonical_symbol": "BTC-PERP",
+  "settlement_asset": "USDC",
+  "step151e_market_snapshot": "/mnt/data/work_step157e/crypto_ai_system_step157e/storage/latest/extended_market_snapshot.json",
+  "step152e_feature_snapshot": "/mnt/data/work_step157e/crypto_ai_system_step157e/storage/latest/extended_feature_snapshot.json",
+  "step154e_backtest_summary": {
+    "total_trades": 34,
+    "win_rate": 0.2647058823529412,
+    "profit_factor": 0.4094283379425447,
+    "total_return_pct": -14.331446551386161,
+    "max_drawdown_pct": -14.331446551386161,
+    "expectancy_r": -0.44894327174987714,
+    "average_r": -0.44894327174987714,
+    "average_win_r": 1.1692619648538283,
+    "average_loss_r": -1.0314971569272111,
+    "consecutive_losses": 6,
+    "by_side": {
+      "LONG": {
+        "trades": 20,
+        "win_rate": 0.25,
+        "avg_r": -0.5160562709605166,
+        "pnl": -971.1456939546568
+      },
+      "SHORT": {
+        "trades": 14,
+        "win_rate": 0.2857142857142857,
+        "avg_r": -0.3530675585918207,
+        "pnl": -461.9989611839643
+      }
+    },
+    "by_regime": {
+      "RANGE": {
+        "trades": 3,
+        "win_rate": 0.3333333333333333,
+        "avg_r": -0.373634863291445,
+        "pnl": -105.72589027616998
+      },
+      "TREND_DOWN": {
+        "trades": 12,
+        "win_rate": 0.3333333333333333,
+        "avg_r": -0.24014784838685807,
+        "pnl": -264.1303645789933
+      },
+      "TREND_UP": {
+        "trades": 19,
+        "win_rate": 0.21052631578947367,
+        "avg_r": -0.5927048667883785,
+        "pnl": -1063.2884002834578
+      }
+    },
+    "tp1_hit_rate": 0.2647058823529412,
+    "breakeven_stop_rate": 0.23529411764705882,
+    "source": "sample_extended",
+    "exchange": "extended",
+    "settlement_asset": "USDC"
+  },
+  "step157e_best_candidate": {
+    "candidate_id": 145,
+    "exit_policy.tp1_r": 1.0,
+    "exit_policy.tp1_size_pct": 0.3,
+    "exit_policy.atr_multiplier": 2.0,
+    "exit_policy.trailing_atr_multiplier": 1.5,
+    "exit_policy.time_stop_candles": 12,
+    "entry_policy.funding_filter_mode": "off",
+    "entry_policy.oi_filter_mode": "off",
+    "entry_policy.spread_bps_block": 5,
+    "total_trades": 31,
+    "win_rate": 0.3225806451612903,
+    "profit_factor": 0.5225900562605604,
+    "total_return_pct": -10.029504395380062,
+    "max_drawdown_pct": -12.70826628102274,
+    "expectancy_r": -0.33458328347145255,
+    "average_r": -0.33458328347145244,
+    "tp1_hit_rate": 0.3225806451612903,
+    "breakeven_stop_rate": 0.25806451612903225,
+    "score": 0.07335913984360312
+  },
+  "safety": {
+    "live_trading_enabled": false,
+    "testnet_signed_order_enabled": false
+  },
+  "preserved": {
+    "spreadsheet_first_writer": true,
+    "coinalyze_enrichment_seam": true,
+    "binance_collector_removed_from_main_flow": true
+  }
+}

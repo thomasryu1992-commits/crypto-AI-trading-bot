@@ -1,0 +1,51 @@
+{
+  "status": "STEP191_V5_ACTUAL_RELEASE_PACKAGE_BUILDER_OK",
+  "timestamp": "2026-06-25T07:44:24.695189+00:00",
+  "release_build": {
+    "status": "STEP191_RELEASE_PACKAGE_BUILD_OK",
+    "profile": "release",
+    "source_root": "/mnt/data/work_step191/crypto_ai_system_step190_v5_release_package_profile",
+    "output_zip": "/mnt/data/work_step191/crypto_ai_system_step190_v5_release_package_profile/dist/crypto_ai_system_v5_release_package.zip",
+    "manifest_path": "/mnt/data/work_step191/crypto_ai_system_step190_v5_release_package_profile/dist/release_package_manifest.json",
+    "included_count": 486,
+    "excluded_count": 679,
+    "zip_file_count": 487,
+    "zip_size_bytes": 540471,
+    "sha256": "977ab260725e597cd122a3d9116db39a7d86e6b69a4d9cfc0dd91fb1f89f3d74",
+    "release_root_dir": "crypto_ai_system_v5_release",
+    "excluded_tests": true,
+    "excluded_runtime_artifacts": true,
+    "excluded_step_reports": true,
+    "destructive_action_performed": false,
+    "functional_code_removed": false,
+    "live_order_executed": false,
+    "real_adapter_call_performed": false,
+    "telegram_real_send": false,
+    "auto_live_apply": false,
+    "notes": [
+      "Actual release package ZIP was built.",
+      "Source package was not destructively modified.",
+      "Live execution, adapter calls, Telegram send, and auto-live strategy apply remain disabled."
+    ]
+  },
+  "release_inspection": {
+    "zip_path": "/mnt/data/work_step191/crypto_ai_system_step190_v5_release_package_profile/dist/crypto_ai_system_v5_release_package.zip",
+    "zip_size_bytes": 540471,
+    "sha256": "977ab260725e597cd122a3d9116db39a7d86e6b69a4d9cfc0dd91fb1f89f3d74",
+    "zip_file_count": 487,
+    "excluded_tests": true,
+    "excluded_runtime_artifacts": true,
+    "excluded_step_reports": true,
+    "contains_tests": false,
+    "contains_runtime_artifacts": false,
+    "contains_step_reports": false
+  },
+  "release_zip_created": true,
+  "developer_package_preserved": true,
+  "destructive_action_performed": false,
+  "functional_code_removed": false,
+  "live_order_executed": false,
+  "real_adapter_call_performed": false,
+  "telegram_real_send": false,
+  "auto_live_apply": false
+}

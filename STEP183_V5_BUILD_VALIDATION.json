@@ -1,0 +1,13 @@
+{
+  "approved_kill_status": "KILL_SWITCH_ACTIVATED",
+  "audit_count": 8,
+  "live_order_executed": false,
+  "missing_phrase_denied": true,
+  "real_adapter_call_performed": false,
+  "status": "STEP183_OPERATOR_ACCESS_CONTROL_VALIDATION_OK",
+  "telegram_real_send": false,
+  "telegram_sent": false,
+  "viewer_control_denied": true,
+  "viewer_status": "OK",
+  "web_read_only": true
+}

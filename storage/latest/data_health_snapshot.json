@@ -1,0 +1,103 @@
+{
+  "source": "price_data_binance_tradingview",
+  "source_role": "RESEARCH_BACKTEST_ONLY",
+  "allow_trading": false,
+  "block_reasons": [
+    "NON_LIVE_EXECUTION_DATA_SOURCE:price_data_binance_tradingview"
+  ],
+  "ohlcv_rows": 500,
+  "derivatives_rows": 500,
+  "price_timeframes_loaded": [
+    "15m",
+    "1d",
+    "1h",
+    "1m",
+    "1w",
+    "3d",
+    "4h"
+  ],
+  "coinalyze_rows": 0,
+  "contracts": {
+    "ohlcv": {
+      "name": "collector_ohlcv",
+      "ok": true,
+      "rows": 500,
+      "missing_columns": [],
+      "null_columns": [],
+      "duplicate_rows": 0,
+      "latest_timestamp": "2026-06-24 03:00:00+00:00",
+      "problems": []
+    },
+    "derivatives": {
+      "name": "collector_derivatives",
+      "ok": true,
+      "rows": 500,
+      "missing_columns": [],
+      "null_columns": [],
+      "duplicate_rows": 0,
+      "latest_timestamp": "2026-06-24 03:00:00+00:00",
+      "problems": []
+    },
+    "collector_extra": [
+      {
+        "name": "price_data_binance_tradingview_ohlcv",
+        "ok": true,
+        "rows": 500,
+        "missing_columns": [],
+        "null_columns": [],
+        "duplicate_rows": 0,
+        "latest_timestamp": "2026-06-24 03:00:00+00:00",
+        "problems": []
+      },
+      {
+        "name": "price_data_binance_tradingview_derivatives",
+        "ok": true,
+        "rows": 500,
+        "missing_columns": [],
+        "null_columns": [],
+        "duplicate_rows": 0,
+        "latest_timestamp": "2026-06-24 03:00:00+00:00",
+        "problems": []
+      }
+    ]
+  },
+  "additional_data": {
+    "raw_frames": {},
+    "feature_frames": {},
+    "feature_snapshot_keys": [],
+    "source_status": {
+      "enabled": true,
+      "network_enabled": false,
+      "binance_futures": {
+        "enabled": false,
+        "ok": true,
+        "source": "binance_futures_public",
+        "reason": "network_disabled"
+      },
+      "coinmetrics_exchange_flow": {
+        "enabled": false,
+        "ok": true,
+        "source": "coinmetrics_community",
+        "reason": "network_disabled"
+      },
+      "defillama_stablecoins": {
+        "enabled": false,
+        "ok": true,
+        "source": "defillama_stablecoins",
+        "reason": "network_disabled"
+      },
+      "farside_etf_flow": {
+        "enabled": true,
+        "ok": false,
+        "source": "farside_etf_flow",
+        "mode": "manual_csv",
+        "csv_path": "/mnt/data/crypto_ai_system_step162_preserve_repackaged/data/raw/etf/farside_btc_etf_flow.csv",
+        "rows": 0,
+        "errors": {
+          "manual_csv": "CSV_NOT_FOUND:/mnt/data/crypto_ai_system_step162_preserve_repackaged/data/raw/etf/farside_btc_etf_flow.csv"
+        }
+      }
+    }
+  },
+  "additional_feature_rows": {}
+}

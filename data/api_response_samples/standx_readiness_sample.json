@@ -1,0 +1,7 @@
+{
+  "status": "LOCAL_PLACEHOLDER_READY",
+  "auth_ready": false,
+  "adapter_refresh_allowed": false,
+  "live_orders_enabled": false,
+  "note": "placeholder only; no raw token or credential"
+}

@@ -1,0 +1,42 @@
+{
+  "ok": true,
+  "package": "crypto_ai_system_step157e_full",
+  "source": "price_data_binance_tradingview",
+  "raw_rows": 500,
+  "features_rows": 500,
+  "backtest_trades": 18,
+  "sweep_candidates": 240,
+  "research_condition": {
+    "timestamp": "2026-06-24 03:00:00+00:00",
+    "symbol": "BTC-PERP",
+    "regime": "UNCLEAR",
+    "score_bias": "NEUTRAL",
+    "total_score": -0.03676268450509457,
+    "volatility_state": "LOW_VOLATILITY",
+    "derivatives_state": "NORMAL_DERIVATIVES",
+    "liquidity_state": "NORMAL_LIQUIDITY",
+    "final_condition": "NEUTRAL_WAIT"
+  },
+  "trading_decision_status": "NO_TRADE",
+  "dry_order_payload_created": false,
+  "missing_required_files": [],
+  "preserved_features": {
+    "extended_data_main_flow": true,
+    "spreadsheet_first_writer": true,
+    "coinalyze_enrichment_seam": true,
+    "research_bot": true,
+    "raw_data_store": true,
+    "score_engine": true,
+    "market_condition_analysis": true,
+    "entry_exit_policy": true,
+    "backtest_and_parameter_sweep": true,
+    "paper_trading_scaffold": true,
+    "telegram_dry_run_scaffold": true,
+    "testnet_order_payload_dry_run_only": true,
+    "binance_main_flow_removed": true
+  },
+  "safety": {
+    "live_trading_enabled": false,
+    "testnet_signed_order_enabled": false
+  }
+}

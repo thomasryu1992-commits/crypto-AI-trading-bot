@@ -1,0 +1,13 @@
+{
+  "disable_status": "VENUE_DISABLED_LOCAL",
+  "enable_status": "VENUE_ENABLED_LOCAL",
+  "incident_finding_count": 0,
+  "incident_status": "OK",
+  "live_order_executed": false,
+  "real_adapter_call_performed": false,
+  "recovery_status": "RECOVERY_PLAN_CREATED",
+  "resume_status": "LOCAL_RESUME_FLAG_SET",
+  "status": "STEP184_INCIDENT_RECOVERY_VALIDATION_OK",
+  "telegram_incident_sent": false,
+  "viewer_recover_denied": true
+}

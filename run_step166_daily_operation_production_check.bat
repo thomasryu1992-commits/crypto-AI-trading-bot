@@ -1,0 +1,3 @@
+@echo off
+python run_step166_daily_operation_production_check.py
+pause

@@ -1,0 +1,55 @@
+{
+  "disabled_duration_minutes": null,
+  "disabled_threshold_minutes": 120,
+  "disabled_venues": [],
+  "enabled_venues": [
+    "extended",
+    "hyperliquid",
+    "standx"
+  ],
+  "incident_count": 0,
+  "incidents": [],
+  "recovery_actions": [],
+  "recovery_plan_linked": false,
+  "recovery_required": false,
+  "safety": {
+    "auto_recovery_execute": false,
+    "live_order_executed": false,
+    "local_control_only": true,
+    "read_only_automation": true,
+    "real_adapter_call_performed": false,
+    "telegram_real_send": false
+  },
+  "selected_venue": null,
+  "selected_venue_disabled": false,
+  "severity": "none",
+  "status": "NO_VENUE_CONTROL_INCIDENT",
+  "timestamp": "2026-06-25T08:28:01.740810+00:00",
+  "venue_control_status": {
+    "all_venues_disabled": false,
+    "disabled_venues": [],
+    "enabled_venues": [
+      "extended",
+      "hyperliquid",
+      "standx"
+    ],
+    "generated_at_utc": "2026-06-25T08:28:01.740070+00:00",
+    "live_order_executed": false,
+    "local_control_only": true,
+    "raw_venue_control_status": {
+      "disabled_venues": [],
+      "last_action": "enable_venue",
+      "last_action_reason": "step188_regression_cleanup",
+      "operator_id": "step188",
+      "updated_at": "2026-06-25T08:26:36.384540+00:00",
+      "venue_status": {
+        "hyperliquid": "enabled"
+      }
+    },
+    "real_adapter_call_performed": false,
+    "selected_venue": null,
+    "selected_venue_disabled": false,
+    "status": "VENUE_CONTROL_OK",
+    "venue_control_updated_at": "2026-06-25T08:26:36.384540+00:00"
+  }
+}

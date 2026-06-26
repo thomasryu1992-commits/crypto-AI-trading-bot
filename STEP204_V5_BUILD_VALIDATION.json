@@ -1,0 +1,40 @@
+{
+  "name": "v5_backtest_result_ranking_promotion_blocker_report",
+  "pytest_targeted": "17 passed: tests step201 + step202 + step203 + step204",
+  "runner": "run_step204_v5_backtest_result_ranking.py",
+  "step": "204",
+  "summary": {
+    "blocked_candidate_count": 6,
+    "blocker_summary": {
+      "DRAWDOWN_ABOVE_THRESHOLD": 22,
+      "EXPECTANCY_BELOW_THRESHOLD": 5,
+      "NO_BLOCKER": 2,
+      "PROFIT_FACTOR_BELOW_THRESHOLD": 5,
+      "RESEARCH_SIGNAL_GATE_UNDERPERFORMED": 8
+    },
+    "external_api_call_performed": false,
+    "live_order_executed": false,
+    "promotion_candidate_count": 2,
+    "ranked_candidate_count": 24,
+    "telegram_real_send": false,
+    "top_candidate_count": 10,
+    "watchlist_candidate_count": 16
+  },
+  "validation": {
+    "blocking_failure_count": 0,
+    "blocking_failures": [],
+    "has_24_ranked_candidates": true,
+    "has_blocker_summary": true,
+    "has_candidate_statuses": true,
+    "markdown_report_exists": true,
+    "no_auto_promotion": true,
+    "no_external_api_calls": true,
+    "no_live_side_effects": true,
+    "ranking_csv_exists": true,
+    "ranking_json_exists": true,
+    "result_hash_valid": true,
+    "result_path": "/mnt/data/work_step204/crypto_ai_system_step203_v5_strategy_backtest_matrix_execution/storage/latest/step204_backtest_result_ranking_latest.json",
+    "source_step203_present": true,
+    "status": "STEP204_V5_BACKTEST_RESULT_RANKING_VALIDATION_OK"
+  }
+}

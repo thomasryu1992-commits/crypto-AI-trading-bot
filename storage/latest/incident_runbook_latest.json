@@ -1,0 +1,23 @@
+{
+  "finding_count": 0,
+  "findings": [],
+  "latest_artifacts": {
+    "cutover_status": "READY_FOR_V5_CUTOVER",
+    "daily_operation_status": "STEP179_V5_DAILY_OPERATION_OK",
+    "dead_letter_count": 0,
+    "disabled_venues": [],
+    "hot_path_event_count": 335,
+    "kill_switch_active": false,
+    "last_telegram_command_status": "TELEGRAM_COMMAND_ROUTED_DRY_RUN",
+    "readiness_status": "READY"
+  },
+  "recommended_recovery_actions": [],
+  "safety": {
+    "live_order_executed": false,
+    "read_only_diagnosis": true,
+    "real_adapter_call_performed": false,
+    "telegram_real_send": false
+  },
+  "status": "NO_INCIDENT",
+  "timestamp": "2026-06-25T08:28:01.745462+00:00"
+}

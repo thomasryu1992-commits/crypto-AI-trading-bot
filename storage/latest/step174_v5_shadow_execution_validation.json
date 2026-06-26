@@ -1,0 +1,12 @@
+{
+  "status": "STEP174_V5_SHADOW_EXECUTION_VALIDATION_OK",
+  "hot_path_status": "HOT_PATH_COMPLETED",
+  "shadow_status": "SHADOW_RECONCILED",
+  "selected_venue": "hyperliquid",
+  "lifecycle_state": "RECONCILED",
+  "direct_shadow_status": "SHADOW_RECONCILED",
+  "worker_written_events": 5,
+  "shadow_event_published": true,
+  "lifecycle_event_published": true,
+  "live_order_executed": false
+}

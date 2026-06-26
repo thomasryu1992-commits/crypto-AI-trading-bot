@@ -1,0 +1,45 @@
+{
+  "status": "STEP192_RELEASE_SMOKE_INSTALL_VALIDATION_OK",
+  "release_zip": "/mnt/data/work_step193/crypto_ai_system_step192_v5_release_smoke_install_validation/dist/crypto_ai_system_v5_release_package.zip",
+  "extract_root": "/mnt/data/work_step193/crypto_ai_system_step192_v5_release_smoke_install_validation/dist/step192_release_install_smoke",
+  "release_root": "/mnt/data/work_step193/crypto_ai_system_step192_v5_release_smoke_install_validation/dist/step192_release_install_smoke/crypto_ai_system_v5_release",
+  "zip_file_count": 491,
+  "zip_size_bytes": 552842,
+  "sha256": "8e7897820534f185d189d1360924afccf38c6028541dd1c5e3935687e6af8d56",
+  "required_files_present": true,
+  "forbidden_files_absent": true,
+  "imports_ok": true,
+  "smoke_runners_ok": true,
+  "smoke_runner_results": [
+    {
+      "runner": "run_step188_v5_safety_boundary_regression.py",
+      "returncode": 0,
+      "stdout_tail": "STEP188_SAFETY_BOUNDARY_REGRESSION_OK\npassed_checks: 8/8\nlive_order_executed: False\ntelegram_real_send: False\n",
+      "stderr_tail": "",
+      "passed": true
+    },
+    {
+      "runner": "run_step179_v5_daily_operation.py",
+      "returncode": 0,
+      "stdout_tail": "STEP179_V5_DAILY_OPERATION_OK\nhot_path_status: HOT_PATH_COMPLETED\ncold_path_status: CONSUMED\nworker_written_events: 7\nfeedback_status: FEEDBACK_EVALUATED\nreadiness_status: READY\ncutover_status: READY_FOR_V5_CUTOVER\nlive_order_executed: False\n",
+      "stderr_tail": "",
+      "passed": true
+    },
+    {
+      "runner": "run_step193_v5_runtime_config_validation.py",
+      "returncode": 0,
+      "stdout_tail": "STEP193_V5_RUNTIME_CONFIG_VALIDATION_OK\nenv_template_safe: True\nsettings_yaml_safe: True\noperator_allowlist_safe: True\nrelease_profile_safe: True\ndangerous_override_count: 0\nlive_order_executed: False\ntelegram_real_send: False\n",
+      "stderr_tail": "",
+      "passed": true
+    }
+  ],
+  "missing_required_files": [],
+  "forbidden_files_found": [],
+  "import_failures": [],
+  "live_order_executed": false,
+  "real_adapter_call_performed": false,
+  "telegram_real_send": false,
+  "auto_live_apply": false,
+  "destructive_action_performed": false,
+  "timestamp": "2026-06-25T08:01:17.853264+00:00"
+}

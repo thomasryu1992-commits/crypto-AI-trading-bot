@@ -1,0 +1,15 @@
+{
+  "disabled_venues": [
+    "hyperliquid"
+  ],
+  "hot_path_blocked_by_venue_control": true,
+  "hot_path_status": "HOT_PATH_BLOCKED_BY_PARALLEL_GATE",
+  "live_order_executed": false,
+  "real_adapter_call_performed": false,
+  "router_selected_venue": "extended",
+  "router_status": "ROUTED_TO_PAPER_ADAPTER",
+  "status": "STEP185_VENUE_CONTROL_GATE_VALIDATION_OK",
+  "venue_control_blocked_reason_present": true,
+  "venue_control_gate_passed": false,
+  "venue_health_gate_passed": false
+}

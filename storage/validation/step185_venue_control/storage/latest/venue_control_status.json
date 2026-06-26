@@ -1,0 +1,12 @@
+{
+  "disabled_venues": [
+    "hyperliquid"
+  ],
+  "last_action": "disable_venue",
+  "last_action_reason": "step185_validation",
+  "operator_id": "system",
+  "updated_at": "2026-06-25T06:59:26.408219+00:00",
+  "venue_status": {
+    "hyperliquid": "disabled"
+  }
+}

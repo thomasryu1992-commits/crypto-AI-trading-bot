@@ -1,0 +1,5 @@
+{
+  "message": "[Daily Strategy Feedback]\nStrategies: 3\nLabels: 7\n- LONG_MAIN v1.0.0: Exp 1.10R / PF 999.00 / paper_extend\n- LONG_MAIN_PROD v1.0.0: Exp 0.00R / PF 0.00 / paper_extend\n- UNKNOWN_STRATEGY v0.0.0: Exp 0.00R / PF 0.00 / paper_extend\nCandidates: 3\nPromotion decisions: 3\nAuto live changes: disabled",
+  "sent": false,
+  "status": "TELEGRAM_FEEDBACK_DRY_RUN"
+}

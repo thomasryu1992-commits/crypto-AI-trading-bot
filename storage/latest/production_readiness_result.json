@@ -1,0 +1,116 @@
+{
+  "name": "STEP166_PRODUCTION_READINESS_CHECK",
+  "status": "READY",
+  "ok": true,
+  "output_check": {
+    "name": "REQUIRED_OUTPUT_CHECK",
+    "status": "OK",
+    "max_age_minutes": 180,
+    "missing_outputs": [],
+    "stale_outputs": [],
+    "files": {
+      "research_signal": {
+        "path": "/mnt/data/step168_work/crypto_ai_system_step167_telegram_send_approval_cutover/storage/latest/research_signal.json",
+        "exists": true,
+        "size_bytes": 15801,
+        "modified_at_utc": "2026-06-25T02:59:53.851045+00:00",
+        "age_minutes": 0.0,
+        "status": "ok"
+      },
+      "trading_cycle": {
+        "path": "/mnt/data/step168_work/crypto_ai_system_step167_telegram_send_approval_cutover/storage/latest/trading_cycle_result.json",
+        "exists": true,
+        "size_bytes": 7825,
+        "modified_at_utc": "2026-06-25T02:59:53.889642+00:00",
+        "age_minutes": 0.0,
+        "status": "ok"
+      },
+      "permission_audit_latest": {
+        "path": "/mnt/data/step168_work/crypto_ai_system_step167_telegram_send_approval_cutover/storage/latest/permission_gate_audit_latest.json",
+        "exists": true,
+        "size_bytes": 1174,
+        "modified_at_utc": "2026-06-25T02:59:53.886990+00:00",
+        "age_minutes": 0.0,
+        "status": "ok"
+      },
+      "paper_risk_level_report": {
+        "path": "/mnt/data/step168_work/crypto_ai_system_step167_telegram_send_approval_cutover/storage/latest/paper_risk_level_report.json",
+        "exists": true,
+        "size_bytes": 2581,
+        "modified_at_utc": "2026-06-25T02:59:53.888840+00:00",
+        "age_minutes": 0.0,
+        "status": "ok"
+      },
+      "telegram_message": {
+        "path": "/mnt/data/step168_work/crypto_ai_system_step167_telegram_send_approval_cutover/storage/telegram_daily_report_message.txt",
+        "exists": true,
+        "size_bytes": 1440,
+        "modified_at_utc": "2026-06-25T02:59:53.893472+00:00",
+        "age_minutes": 0.0,
+        "status": "ok"
+      },
+      "telegram_delivery": {
+        "path": "/mnt/data/step168_work/crypto_ai_system_step167_telegram_send_approval_cutover/storage/latest/telegram_delivery_latest.json",
+        "exists": true,
+        "size_bytes": 1680,
+        "modified_at_utc": "2026-06-25T02:59:53.894503+00:00",
+        "age_minutes": 0.0,
+        "status": "ok"
+      },
+      "scheduler_health": {
+        "path": "/mnt/data/step168_work/crypto_ai_system_step167_telegram_send_approval_cutover/storage/latest/scheduler_health_result.json",
+        "exists": true,
+        "size_bytes": 1292,
+        "modified_at_utc": "2026-06-25T02:59:53.896517+00:00",
+        "age_minutes": 0.0,
+        "status": "ok"
+      },
+      "daily_operation": {
+        "path": "/mnt/data/step168_work/crypto_ai_system_step167_telegram_send_approval_cutover/storage/latest/daily_operation_result.json",
+        "exists": true,
+        "size_bytes": 4236,
+        "modified_at_utc": "2026-06-25T02:59:53.897005+00:00",
+        "age_minutes": 0.0,
+        "status": "ok"
+      }
+    }
+  },
+  "telegram_message_quality": {
+    "name": "TELEGRAM_MESSAGE_QUALITY_CHECK",
+    "status": "OK",
+    "path": "/mnt/data/step168_work/crypto_ai_system_step167_telegram_send_approval_cutover/storage/telegram_daily_report_message.txt",
+    "length": 1440,
+    "min_length": 80,
+    "required_phrases": [
+      "Crypto",
+      "Trade Permission",
+      "Risk Level"
+    ],
+    "missing_phrases": [],
+    "issues": [],
+    "preview": "[Crypto AI Daily Report]\n\nDate: 2026-06-25\nPrice: $64,118.60\n\n[Market View]\nBias: -\nResearch Score: -\nBase Case: -\n\n[Trading Signal]\nSignal: WATCH\nConfidence: 52.0%\nPosition Opened: No\nMode: paper\n\n[Trade Permission]\nGate Applied: Yes\nAllow Long: No\nAllow Short: No\nAllow New Position: No\nRisk Level: blocked\nPosition Size Multiplier: 0.0\nResearch Signal ID: f9a159ee509287e9\nBlock Reasons: NON_LIVE_EXECUTION_DATA_SOURCE:price_data_binance_tradingview, NO_SCORE_CONDITION_ALIGNMENT, RESEARCH_SIGNAL_DISALLOWS_NEW_POSITION, RESEARCH_SIGNAL_ENTRY_NOT_ALLOWED, RESEARCH_SIGNAL_NO_DIRECTIONAL_ENTRY\nRisk Warnings: -\n\n[Paper Risk-Level Report]\nOpened Total: 0\nBlocked Total: 11\nNormal Attempts: 0\nReduced"
+  },
+  "operation_check": {
+    "name": "OPERATION_FAILURE_CHECK",
+    "status": "OK",
+    "operation_status": "OK",
+    "step_failures": [],
+    "required_failures": []
+  },
+  "scheduler_health_status": "HEALTHY",
+  "recovery_plan": {
+    "name": "DAILY_OPERATION_RECOVERY_PLAN",
+    "status": "NO_ACTION_REQUIRED",
+    "actions": []
+  },
+  "timestamp_utc": "2026-06-25T02:59:53.898820+00:00",
+  "failure_alert_payload": {
+    "name": "SCHEDULER_FAILURE_ALERT_PAYLOAD",
+    "alert_required": false,
+    "delivery_mode": "dry_run",
+    "telegram_enabled": false,
+    "message": "[Crypto AI System Production Readiness]\nStatus: READY\nGenerated: 2026-06-25T02:59:53.898820+00:00\nNo recovery action required.",
+    "storage_dir": "/mnt/data/step168_work/crypto_ai_system_step167_telegram_send_approval_cutover/storage",
+    "timestamp_utc": "2026-06-25T02:59:53.898883+00:00"
+  }
+}

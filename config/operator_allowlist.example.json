@@ -1,0 +1,25 @@
+{
+  "allow_unknown_read_only": false,
+  "emergency_confirmation_phrase": "CONFIRM_EMERGENCY_COMMAND",
+  "fail_closed": true,
+  "operators": {
+    "alice_admin": {
+      "role": "admin"
+    },
+    "bob_viewer": {
+      "role": "viewer"
+    },
+    "risk_operator": {
+      "role": "risk_manager"
+    }
+  },
+  "require_confirmation_for": [
+    "/kill",
+    "/reduce",
+    "/close",
+    "/recover",
+    "/resume",
+    "/disable-venue",
+    "/enable-venue"
+  ]
+}

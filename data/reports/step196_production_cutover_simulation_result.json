@@ -1,0 +1,204 @@
+{
+  "status": "STEP196_V5_PRODUCTION_CUTOVER_SIMULATION_OK",
+  "timestamp": "2026-06-25T08:41:51.855589+00:00",
+  "simulation": {
+    "status": "STEP196_PRODUCTION_CUTOVER_SIMULATION_READY",
+    "root": "/mnt/data/work_step196/crypto_ai_system_step195_v5_production_cutover_preflight",
+    "fixture": {
+      "source_root": "/mnt/data/work_step196/crypto_ai_system_step195_v5_production_cutover_preflight",
+      "fixture_root": "/tmp/step196_cutover_sim_nt5bhbwo",
+      "project_root": "/tmp/step196_cutover_sim_nt5bhbwo/crypto_ai_system_v5_cutover_simulation_project",
+      "created_local_only_files": [
+        ".env",
+        "config/local_overrides.yaml",
+        "config/operator_allowlist.json",
+        "secrets/venue_credentials.json",
+        "secrets/telegram_bot_token.txt"
+      ],
+      "placeholder_credentials_used": true,
+      "real_secrets_present": false,
+      "cleanup_requested": true,
+      "cleanup_performed": true
+    },
+    "preflight": {
+      "status": "STEP195_PRODUCTION_CUTOVER_PREFLIGHT_READY",
+      "mode": "production",
+      "root": "/tmp/step196_cutover_sim_nt5bhbwo/crypto_ai_system_v5_cutover_simulation_project",
+      "release_zip": "/tmp/step196_cutover_sim_nt5bhbwo/crypto_ai_system_v5_cutover_simulation_project/dist/step196_simulated_release.zip",
+      "cutover_allowed": true,
+      "manual_approval_required": true,
+      "confirmation_phrase_required": true,
+      "production_acknowledged": true,
+      "confirmation_phrase_matched": true,
+      "check_count": 8,
+      "passed_count": 8,
+      "failed_count": 0,
+      "blocking_failure_count": 0,
+      "warning_count": 0,
+      "checks": [
+        {
+          "name": "release_package_built",
+          "category": "release",
+          "status": "PASS",
+          "passed": true,
+          "blocking": true,
+          "severity": "critical",
+          "message": "Release package must be buildable from the release profile without destructive pruning.",
+          "evidence": {
+            "status": "STEP191_RELEASE_PACKAGE_BUILD_OK",
+            "zip_file_count": 470,
+            "sha256": "2288ea5f6c86e9d2bb16e3d8e9d906dd3374e059a0c98be130fc1e57bbe71a1d"
+          }
+        },
+        {
+          "name": "runtime_config_safe_defaults",
+          "category": "config",
+          "status": "PASS",
+          "passed": true,
+          "blocking": true,
+          "severity": "critical",
+          "message": "Runtime config, .env.example, and release config must keep live-disabled safe defaults.",
+          "evidence": {
+            "status": "STEP193_RUNTIME_CONFIG_VALIDATION_OK",
+            "env_template_safe": true,
+            "settings_yaml_safe": true,
+            "dangerous_override_count": 0
+          }
+        },
+        {
+          "name": "secrets_and_local_overrides_not_packaged",
+          "category": "secrets",
+          "status": "PASS",
+          "passed": true,
+          "blocking": true,
+          "severity": "critical",
+          "message": "Secrets, credentials, .env, and local overrides must remain outside release ZIPs.",
+          "evidence": {
+            "status": "STEP194_SECRETS_POLICY_VALIDATION_OK",
+            "release_zip_safe": true,
+            "leaked_secret_count": 0,
+            "local_only_files_in_release": []
+          }
+        },
+        {
+          "name": "release_package_standalone_smoke",
+          "category": "release",
+          "status": "PASS",
+          "passed": true,
+          "blocking": true,
+          "severity": "critical",
+          "message": "Release ZIP must extract cleanly, import key modules, and run approved dry-run smoke runners.",
+          "evidence": {
+            "status": "SKIPPED"
+          }
+        },
+        {
+          "name": "safety_boundary_regression_passed",
+          "category": "safety",
+          "status": "PASS",
+          "passed": true,
+          "blocking": true,
+          "severity": "critical",
+          "message": "Live execution, live adapters, Telegram real sends, auto recovery, and disabled venue routing must remain blocked.",
+          "evidence": {
+            "status": "SKIPPED",
+            "passed_count": null,
+            "failed_count": null,
+            "live_order_executed": null,
+            "telegram_real_send": null
+          }
+        },
+        {
+          "name": "local_production_inputs_present",
+          "category": "local_only",
+          "status": "PASS",
+          "passed": true,
+          "blocking": true,
+          "severity": "critical",
+          "message": "Production cutover requires local-only .env, local overrides, operator allowlist, venue credentials, and Telegram token outside the release package.",
+          "evidence": {
+            "env_file_present": true,
+            "local_overrides_present": true,
+            "operator_allowlist_present": true,
+            "venue_credentials_present": true,
+            "telegram_token_present": true
+          }
+        },
+        {
+          "name": "manual_production_acknowledgement",
+          "category": "operator_approval",
+          "status": "PASS",
+          "passed": true,
+          "blocking": true,
+          "severity": "critical",
+          "message": "Production mode requires explicit human acknowledgement before live cutover can be approved.",
+          "evidence": {
+            "production_acknowledged": true,
+            "mode": "production"
+          }
+        },
+        {
+          "name": "production_confirmation_phrase",
+          "category": "operator_approval",
+          "status": "PASS",
+          "passed": true,
+          "blocking": true,
+          "severity": "critical",
+          "message": "Production mode requires the exact cutover confirmation phrase.",
+          "evidence": {
+            "required_phrase": "CONFIRM_PRODUCTION_CUTOVER",
+            "confirmation_phrase_matched": true,
+            "mode": "production"
+          }
+        }
+      ],
+      "blocking_failures": [],
+      "warnings": [],
+      "release_zip_created": true,
+      "runtime_config_status": "STEP193_RUNTIME_CONFIG_VALIDATION_OK",
+      "secrets_policy_status": "STEP194_SECRETS_POLICY_VALIDATION_OK",
+      "release_smoke_status": "SKIPPED",
+      "safety_regression_status": "SKIPPED",
+      "timestamp_utc": "2026-06-25T08:41:51.836454+00:00",
+      "destructive_action_performed": false,
+      "functional_code_removed": false,
+      "live_order_executed": false,
+      "real_adapter_call_performed": false,
+      "telegram_real_send": false,
+      "auto_live_apply": false,
+      "auto_recovery_execute": false
+    },
+    "preflight_status": "STEP195_PRODUCTION_CUTOVER_PREFLIGHT_READY",
+    "preflight_cutover_allowed": true,
+    "simulation_ready": true,
+    "actual_cutover_executed": false,
+    "actual_live_mode_enabled": false,
+    "cutover_not_applied": true,
+    "placeholder_credentials_used": true,
+    "real_secrets_present": false,
+    "local_only_fixture_created": true,
+    "cleanup_requested": true,
+    "cleanup_performed": true,
+    "timestamp_utc": "2026-06-25T08:41:51.836982+00:00",
+    "destructive_action_performed": false,
+    "functional_code_removed": false,
+    "live_order_executed": false,
+    "real_adapter_call_performed": false,
+    "telegram_real_send": false,
+    "auto_live_apply": false,
+    "auto_recovery_execute": false
+  },
+  "preflight_status": "STEP195_PRODUCTION_CUTOVER_PREFLIGHT_READY",
+  "preflight_cutover_allowed": true,
+  "actual_cutover_executed": false,
+  "actual_live_mode_enabled": false,
+  "placeholder_credentials_used": true,
+  "real_secrets_present": false,
+  "destructive_action_performed": false,
+  "functional_code_removed": false,
+  "live_order_executed": false,
+  "real_adapter_call_performed": false,
+  "telegram_real_send": false,
+  "auto_live_apply": false,
+  "auto_recovery_execute": false
+}

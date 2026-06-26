@@ -1,0 +1,68 @@
+[Crypto AI Daily Report]
+
+Date: 2026-06-25
+Price: $64,118.60
+
+[Market View]
+Bias: -
+Research Score: -
+Base Case: -
+
+[Trading Signal]
+Signal: WATCH
+Confidence: 52.0%
+Position Opened: No
+Mode: paper
+
+[Trade Permission]
+Gate Applied: Yes
+Allow Long: No
+Allow Short: No
+Allow New Position: No
+Risk Level: blocked
+Position Size Multiplier: 0.0
+Research Signal ID: f9a159ee509287e9
+Block Reasons: NON_LIVE_EXECUTION_DATA_SOURCE:price_data_binance_tradingview, NO_SCORE_CONDITION_ALIGNMENT, RESEARCH_SIGNAL_DISALLOWS_NEW_POSITION, RESEARCH_SIGNAL_ENTRY_NOT_ALLOWED, RESEARCH_SIGNAL_NO_DIRECTIONAL_ENTRY
+Risk Warnings: -
+
+[Paper Risk-Level Report]
+Opened Total: 0
+Blocked Total: 11
+Normal Attempts: 0
+Reduced Attempts: 0
+Blocked Attempts: 11
+
+[Reason]
+Key Reason: -
+Signal Reason: Research decision requires conditional confirmation.
+
+[Risk Note]
+-
+
+[System Health]
+Scheduler: HEALTHY
+Operational Dry Run: -
+Trading Cycle: -
+Trading Bot: -
+Spreadsheet: -
+Telegram: -
+Markdown Report: REPORT_WRITTEN
+Errors: 0
+Warnings: 0
+
+[Signal Quality]
+Status: QUALITY_OK
+Overall Score: 79/100
+Total Records: 9
+Watch Ratio: 100.00%
+Directional Ratio: 0.00%
+Unknown Ratio: 0.00%
+Signal Counts: WATCH=9, LONG=0, SHORT=0
+
+[Calibration Advice]
+Action: RELAX_DIRECTIONAL_CONFIRMATION
+Confidence: MEDIUM
+Recent Watch Streak: 9
+Watch Ratio: 100.00%
+Directional Ratio: 0.00%
+Top Recommendation: WATCH ratio is extremely high and no LONG/SHORT signals are being produced.

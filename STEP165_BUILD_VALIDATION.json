@@ -1,0 +1,26 @@
+{
+  "step": "Step165",
+  "name": "daily_operation_scheduler_telegram_dry_run",
+  "pytest": "52 passed",
+  "validated_runners": [
+    "run_step165_scheduler_validation.py",
+    "run_step165_daily_operation.py",
+    "run_step164_permission_telegram_validation.py",
+    "run_step162_feature_research_validation.py",
+    "run_step161_extra_data_validation.py",
+    "run_trading_cycle.py"
+  ],
+  "new_outputs": [
+    "storage/latest/daily_operation_result.json",
+    "storage/latest/scheduler_plan.json",
+    "storage/latest/scheduler_health_result.json",
+    "storage/latest/telegram_delivery_latest.json",
+    "storage/telegram_daily_report_delivery_result.json"
+  ],
+  "safety_defaults": {
+    "TELEGRAM_DELIVERY_MODE": "dry_run",
+    "TELEGRAM_DRY_RUN": true,
+    "SCHEDULER_ENABLED": false,
+    "LIVE_TRADING_ENABLED": false
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "status": "STEP173_V5_PARALLEL_GATE_VALIDATION_OK",
+  "parallel_status": "PARALLEL_GATES_PASSED",
+  "parallel_passed": true,
+  "parallel_latency_ms": 6.015355,
+  "parallel_gate_count": 4,
+  "hot_path_status": "HOT_PATH_COMPLETED",
+  "hot_path_has_parallel_decision": true,
+  "worker_written_events": 4,
+  "parallel_event_published": true,
+  "live_order_executed": false
+}

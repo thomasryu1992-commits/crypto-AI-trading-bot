@@ -1,0 +1,137 @@
+{
+  "total_tests": 39,
+  "step_tests": {
+    "step130": [
+      "test_step130_safety.py"
+    ],
+    "step150": [
+      "test_step150_safety.py"
+    ],
+    "step158": [
+      "test_step158_price_data.py"
+    ],
+    "step159": [
+      "test_step159_160_data_research.py"
+    ],
+    "step161": [
+      "test_step161_extra_data.py"
+    ],
+    "step162": [
+      "test_step162_feature_store_signal.py"
+    ],
+    "step163": [
+      "test_step163_trading_permission_gate.py"
+    ],
+    "step164": [
+      "test_step164_permission_audit_telegram_report.py"
+    ],
+    "step165": [
+      "test_step165_daily_operation_scheduler.py"
+    ],
+    "step166": [
+      "test_step166_production_readiness.py"
+    ],
+    "step167": [
+      "test_step167_telegram_send_approval.py"
+    ],
+    "step168": [
+      "test_step168_v4_venue_foundation.py"
+    ],
+    "step169": [
+      "test_step169_research_signal_venue_extension.py"
+    ],
+    "step170": [
+      "test_step170_production_entry_gate.py"
+    ],
+    "step171": [
+      "test_step171_paper_multi_venue_adapters.py"
+    ],
+    "step172": [
+      "test_step172_v5_hot_cold_path.py"
+    ],
+    "step173": [
+      "test_step173_v5_parallel_gate_runner.py"
+    ],
+    "step174": [
+      "test_step174_v5_shadow_execution_lifecycle.py"
+    ],
+    "step175": [
+      "test_step175_v5_standx_auth_daemon.py"
+    ],
+    "step176": [
+      "test_step176_v5_live_learning_stores.py"
+    ],
+    "step177": [
+      "test_step177_v5_strategy_feedback_promotion.py"
+    ],
+    "step178": [
+      "test_step178_v5_production_operation.py"
+    ],
+    "step179": [
+      "test_step179_v5_daily_operation.py"
+    ],
+    "step180": [
+      "test_step180_v5_daily_report_telegram.py"
+    ],
+    "step181": [
+      "test_step181_v5_operator_command_layer.py"
+    ],
+    "step182": [
+      "test_step182_v5_telegram_web_command_routing.py"
+    ],
+    "step183": [
+      "test_step183_v5_operator_access_control_audit.py"
+    ],
+    "step184": [
+      "test_step184_v5_incident_recovery_command_layer.py"
+    ],
+    "step185": [
+      "test_step185_v5_venue_control_gate_integration.py"
+    ],
+    "step186": [
+      "test_step186_v5_venue_control_status_report.py"
+    ],
+    "step187": [
+      "test_step187_v5_venue_control_incident_automation.py"
+    ],
+    "step188": [
+      "test_step188_v5_safety_boundary_regression.py"
+    ],
+    "step189": [
+      "test_step189_v5_package_audit_cleanup.py"
+    ]
+  },
+  "legacy_root_tests": [
+    "test_coinalyze_connection.py",
+    "test_execution_reconciler.py",
+    "test_kb_linter.py",
+    "test_mock_exchange.py",
+    "test_order_executor.py",
+    "test_spreadsheet_exporter.py"
+  ],
+  "latest_v5_tests": [
+    "test_step172_v5_hot_cold_path.py",
+    "test_step173_v5_parallel_gate_runner.py",
+    "test_step174_v5_shadow_execution_lifecycle.py",
+    "test_step175_v5_standx_auth_daemon.py",
+    "test_step176_v5_live_learning_stores.py",
+    "test_step177_v5_strategy_feedback_promotion.py",
+    "test_step178_v5_production_operation.py",
+    "test_step179_v5_daily_operation.py",
+    "test_step180_v5_daily_report_telegram.py",
+    "test_step181_v5_operator_command_layer.py",
+    "test_step182_v5_telegram_web_command_routing.py",
+    "test_step183_v5_operator_access_control_audit.py",
+    "test_step184_v5_incident_recovery_command_layer.py",
+    "test_step185_v5_venue_control_gate_integration.py",
+    "test_step186_v5_venue_control_status_report.py",
+    "test_step187_v5_venue_control_incident_automation.py",
+    "test_step188_v5_safety_boundary_regression.py",
+    "test_step189_v5_package_audit_cleanup.py"
+  ],
+  "notes": [
+    "Root-level test_*.py files are preserved as legacy smoke tests.",
+    "Canonical regression tests are under tests/.",
+    "Step189 does not delete older tests because many are safety regression anchors."
+  ]
+}

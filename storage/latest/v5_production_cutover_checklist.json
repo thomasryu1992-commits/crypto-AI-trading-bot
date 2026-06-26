@@ -1,0 +1,102 @@
+{
+  "auto_live_apply": false,
+  "checks": [
+    {
+      "data": {},
+      "detail": "v5_readiness_status=READY",
+      "name": "v5_production_readiness_ready",
+      "ok": true,
+      "priority": "required"
+    },
+    {
+      "data": {},
+      "detail": "Strategy registry must contain approved_live strategy version.",
+      "name": "approved_live_strategy_exists",
+      "ok": true,
+      "priority": "required"
+    },
+    {
+      "data": {},
+      "detail": "EventBus and StoreWriterWorker must be healthy.",
+      "name": "hot_cold_path_ready",
+      "ok": true,
+      "priority": "required"
+    },
+    {
+      "data": {},
+      "detail": "Parallel Gate Runner must pass health probe.",
+      "name": "parallel_gate_ready",
+      "ok": true,
+      "priority": "required"
+    },
+    {
+      "data": {},
+      "detail": "Shadow lifecycle must reconcile.",
+      "name": "shadow_lifecycle_ready",
+      "ok": true,
+      "priority": "required"
+    },
+    {
+      "data": {},
+      "detail": "StandX auth must fail-closed or be healthy for enabled mode.",
+      "name": "standx_auth_policy_ready",
+      "ok": true,
+      "priority": "required"
+    },
+    {
+      "data": {},
+      "detail": "Feedback report should exist before production cutover.",
+      "name": "feedback_report_available",
+      "ok": true,
+      "priority": "recommended"
+    },
+    {
+      "data": {},
+      "detail": "Live trading must remain disabled until operator limited-live cutover.",
+      "name": "live_trading_still_disabled",
+      "ok": true,
+      "priority": "required"
+    },
+    {
+      "data": {},
+      "detail": "Live adapters must remain disabled in Step178 package.",
+      "name": "live_adapters_still_disabled",
+      "ok": true,
+      "priority": "required"
+    },
+    {
+      "data": {},
+      "detail": "telegram_mode=dry_run",
+      "name": "telegram_send_not_required",
+      "ok": true,
+      "priority": "recommended"
+    },
+    {
+      "data": {},
+      "detail": "Existing daily operation result present if Step167 runner was executed.",
+      "name": "daily_operation_optional",
+      "ok": true,
+      "priority": "info"
+    },
+    {
+      "data": {},
+      "detail": "Telegram delivery dry-run result present if Step167 runner was executed.",
+      "name": "telegram_dry_run_optional",
+      "ok": true,
+      "priority": "info"
+    }
+  ],
+  "live_order_executed": false,
+  "manual_next_actions": [
+    "Review v5 production readiness and cutover files manually.",
+    "Confirm approved_live strategy version is intentional; no auto live apply is allowed.",
+    "Run controlled paper/shadow daily operation before limited live.",
+    "Only then prepare a separate limited-live approval step."
+  ],
+  "name": "STEP178_V5_PRODUCTION_CUTOVER_CHECKLIST",
+  "ready": true,
+  "recommended_warnings": [],
+  "required_failures": [],
+  "status": "READY_FOR_V5_CUTOVER",
+  "timestamp_utc": "2026-06-25T06:25:57.642529+00:00"
+}

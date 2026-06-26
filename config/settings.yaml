@@ -1,0 +1,492 @@
+project:
+  name: crypto_ai_system
+  version: step194_v5_secrets_handling_local_override_policy
+safety:
+  live_trading_enabled: false
+  testnet_signed_order_enabled: false
+data:
+  exchange: extended
+  canonical_symbol: BTC-PERP
+  exchange_market: BTC-USD
+  base_asset: BTC
+  quote_asset: USD
+  settlement_asset: USDC
+  contract_type: PERPETUAL
+  timeframe: PT1H
+  limit: 500
+  allow_sample_fallback: true
+  extended_candle_type: trades
+  collect_mark_index_candles: true
+  use_coinalyze_enrichment: true
+  source_priority:
+  - extended
+  - coinalyze
+  - price_data
+  - sample
+  source_policy:
+    live_execution_allowed_sources:
+    - extended
+    research_only_sources:
+    - price_data_binance_tradingview
+    - sample_extended
+extended:
+  environment: mainnet
+  mainnet_base_url: https://api.starknet.extended.exchange/api/v1
+  testnet_base_url: https://api.starknet.sepolia.extended.exchange/api/v1
+  timeout_seconds: 10
+  user_agent: crypto_ai_system_step157e/0.1
+  funding_lookback_hours: 500
+  oi_lookback_hours: 300
+  orderbook_spread_guard_bps: 10
+coinalyze:
+  enabled: true
+  symbol: BTCUSDT_PERP.A
+  interval: 1hour
+storage:
+  root_dir: storage
+  latest_dir: storage/latest
+  backup_dir: storage/backup/spreadsheet
+  queue_dir: storage/queue
+  log_dir: storage/logs
+  backtest_dir: storage/backtest
+  raw_dir: storage/raw
+  features_dir: storage/features
+  signals_dir: storage/signals
+  orders_dir: storage/orders
+features:
+  ma_fast: 20
+  ma_slow: 50
+  ema_fast: 20
+  ema_slow: 50
+  atr_period: 14
+  rsi_period: 14
+  adx_period: 14
+  atr_percentile_window: 100
+  funding_z_window: 100
+  oi_change_1h_window: 1
+  oi_change_4h_window: 4
+entry_policy:
+  bullish_threshold: 0.58
+  bearish_threshold: -0.58
+  adx_trend_threshold: 20
+  rsi_range_long: 35
+  rsi_range_short: 65
+  allow_trend_entry: true
+  allow_range_entry: true
+  allow_liquidation_reversal: false
+  funding_abs_block: 0.0008
+  funding_abs_reduce: 0.0005
+  oi_change_abs_block: 0.08
+  oi_change_abs_reduce: 0.04
+  spread_bps_block: 10
+  spread_bps_reduce: 6
+  exchange_flow_sell_pressure_block: 0.75
+  exchange_flow_sell_pressure_reduce: 0.40
+  binance_derivatives_crowding_block: 0.90
+  binance_derivatives_crowding_reduce: 0.65
+  etf_outflow_block: 0.85
+  etf_outflow_reduce: 0.45
+  stablecoin_liquidity_contraction_block: 0.85
+  stablecoin_liquidity_contraction_reduce: 0.45
+  risk_score_reduce: 0.45
+exit_policy:
+  atr_multiplier: 1.5
+  min_stop_bps: 30
+  max_stop_bps: 250
+  tp1_r: 1.5
+  tp1_size_pct: 0.5
+  tp2_r: 3.0
+  breakeven_enabled: true
+  breakeven_after_tp1: true
+  breakeven_fee_buffer_bps: 5
+  trailing_enabled: true
+  trailing_only_after_tp1: true
+  trailing_only_in_trend: true
+  trailing_atr_multiplier: 2.0
+  time_stop_enabled: true
+  time_stop_candles: 24
+  time_stop_min_mfe_r: 0.5
+backtest:
+  exchange: extended
+  initial_equity: 10000
+  risk_per_trade_pct: 0.01
+  maker_fee_bps: 0
+  taker_fee_bps: 2.5
+  slippage_bps: 3
+  use_funding_payment: true
+  funding_interval_hours: 1
+  entry_price_type: next_candle_open
+  liquidation_check_price_type: mark_price
+parameter_sweep:
+  atr_multipliers:
+  - 1.2
+  - 1.5
+  - 2.0
+  tp1_r_values:
+  - 1.0
+  - 1.2
+  - 1.5
+  - 2.0
+  tp1_size_values:
+  - 0.3
+  - 0.5
+  - 0.7
+  trailing_atr_multipliers:
+  - 1.5
+  - 2.0
+  - 2.5
+  time_stop_candles:
+  - 12
+  - 24
+  - 36
+  funding_filter_modes:
+  - 'off'
+  - normal
+  - strict
+  oi_filter_modes:
+  - 'off'
+  - normal
+  - strict
+  spread_filter_bps:
+  - 0
+  - 5
+  - 10
+research:
+  enabled: true
+  score_weights:
+    structure: 0.20
+    momentum: 0.10
+    derivatives: 0.25
+    exchange_flow: 0.15
+    etf_flow: 0.15
+    stablecoin_liquidity: 0.10
+    risk: 0.05
+    onchain: 0.00
+  report_cadence:
+    daily: true
+    weekly: true
+    monthly: true
+trading:
+  mode: paper
+  allow_live_orders: false
+  use_research_signal_gate: true
+  risk_level_reduced_position_multiplier: 0.5
+  risk_level_blocked_position_multiplier: 0.0
+  max_position_usdc: 1000
+  max_daily_loss_usdc: 100
+  max_consecutive_losses: 3
+telegram:
+  enabled: false
+  dry_run: true
+price_data:
+  enabled: true
+  directory: data/price_data/BINANCE_BTCUSDT_P
+  primary_timeframe: 1h
+  use_as_fallback_for_ohlcv: true
+  include_multi_timeframe_context: true
+  files:
+    15m: btcusdtp_15m.csv
+    1h: btcusdtp_1h.csv
+    4h: btcusdtp_4h.csv
+    1d: btcusdtp_1d.csv
+    3d: btcusdtp_3d.csv
+    1w: btcusdtp_1w.csv
+    1m: btcusdtp_1m.csv
+  timeframe_weights:
+    15m: 0.5
+    1h: 1.0
+    4h: 1.5
+    1d: 2.0
+    3d: 2.0
+    1w: 2.5
+    1m: 2.5
+
+additional_data:
+  enabled: true
+  network_enabled: false
+  timeout_seconds: 1.5
+  binance_futures:
+    enabled: true
+    base_url: https://fapi.binance.com
+    symbol: BTCUSDT
+    pair: BTCUSDT
+    contract_type: PERPETUAL
+    period: 1h
+    kline_interval: 1h
+    limit: 100
+    depth_limit: 100
+    request_pause_seconds: 0
+    abort_after_errors: 2
+  coinmetrics:
+    enabled: true
+    base_url: https://community-api.coinmetrics.io/v4
+    asset: btc
+    frequency: 1d
+    page_size: 200
+    exchange_flow_metrics:
+      binance:
+        native: FlowNetBNBNtv
+        usd: FlowNetBNBUSD
+      coinbase:
+        native: FlowNetCBSNtv
+        usd: FlowNetCBSUSD
+      okx:
+        native: FlowNetOKXNtv
+        usd: FlowNetOKXUSD
+      bybit:
+        native: FlowNetBITNtv
+        usd: FlowNetBITUSD
+      kraken:
+        native: FlowNetKRKNtv
+        usd: FlowNetKRKUSD
+  farside:
+    enabled: false
+    csv_path: data/raw/etf/farside_btc_etf_flow.csv
+  defillama:
+    enabled: true
+    base_url: https://stablecoins.llama.fi
+
+feature_store:
+  extra_data_asof_tolerance: 3D
+  research_matrix_mode: live
+
+
+audit:
+  permission_gate_audit_enabled: true
+  permission_gate_audit_path: storage/logs/permission_gate_audit.jsonl
+  latest_permission_gate_audit_path: storage/latest/permission_gate_audit_latest.json
+
+paper_report:
+  risk_level_report_enabled: true
+  risk_level_report_path: storage/latest/paper_risk_level_report.json
+
+
+step165:
+  daily_operation_enabled: true
+  telegram_delivery_mode: dry_run
+  telegram_dry_run: true
+  scheduler_enabled: false
+  scheduler_daily_time: '09:00'
+  scheduler_timezone: Asia/Seoul
+  scheduler_command: python run_step165_daily_operation.py
+
+# Step166 production readiness
+production_readiness:
+  enabled: true
+  max_output_age_minutes: 180
+  telegram_min_message_length: 80
+  telegram_required_phrases:
+    - BTC
+    - Trade Permission
+    - Risk Level
+  scheduler_failure_alert_mode: dry_run
+
+step167:
+  telegram_send_approval:
+    send_approved: false
+    required_phrase: APPROVE_TELEGRAM_SEND
+    require_production_ready: true
+  production_cutover:
+    target: telegram_send
+    allow_local_mode: true
+    output_path: storage/latest/production_cutover_checklist.json
+
+
+venue:
+  schema_enabled: true
+  supported_execution_venues:
+    - extended
+    - hyperliquid
+    - standx
+  default_execution_venue: extended
+  source_policy:
+    price_csv_live_order_source_allowed: false
+    sample_live_order_source_allowed: false
+    fallback_live_order_source_allowed: false
+    optional_research_collectors_live_order_source_allowed: false
+  health:
+    max_source_freshness_sec: 180
+    max_orderbook_age_sec: 30
+    max_websocket_lag_sec: 10
+    max_last_trade_age_sec: 30
+    max_spread_bps: 5
+    min_depth_notional: 10000
+  standx:
+    dusd_max_peg_deviation_pct: 0.50
+    dusd_min_available_balance: 0
+  symbol_mapping:
+    BTC-PERP:
+      extended:
+        execution_symbol: BTC-USD
+        market_id: BTC-USD
+        settlement_asset: USDC
+      hyperliquid:
+        execution_symbol: BTC
+        market_id: BTC
+        settlement_asset: USDC
+      standx:
+        execution_symbol: BTC-USD
+        market_id: BTC-USD
+        settlement_asset: DUSD
+
+
+production_entry_gate:
+  enabled: true
+  max_price_divergence_bps: 15
+  max_daily_loss_pct: 3.0
+  max_open_positions: 1
+  max_consecutive_losses: 3
+  max_leverage: 3.0
+
+
+# Step172 v5 Hot/Cold Path Foundation
+event_bus:
+  backend: local_jsonl
+  local_jsonl_path: data/events/hot_path_events.jsonl
+  dead_letter_path: data/events/dead_letter.jsonl
+  redis_stream_name: crypto_ai_events
+  publish_timeout_ms: 20
+
+hot_path:
+  enabled: true
+  allow_live_execution: false
+  publish_events: true
+  total_hot_path_budget_ms: 300
+  forbidden_direct_calls:
+    - telegram
+    - spreadsheet
+    - feedback_engine
+    - store_writer
+
+cold_path:
+  enabled: true
+  store_dir: data/stores
+  worker_batch_size: 500
+
+# Step173 v5 Parallel Gate Runner
+parallel_gate_runner:
+  enabled: true
+
+hot_path_timeouts:
+  data_quality_gate_ms: 50
+  research_signal_gate_ms: 20
+  liquidity_gate_ms: 100
+  venue_control_gate_ms: 30
+  venue_health_gate_ms: 50
+  strategy_condition_gate_ms: 30
+  risk_guard_ms: 50
+  execution_guard_ms: 50
+  total_hot_path_budget_ms: 300
+
+# Step174 v5 Shadow Execution + Order Lifecycle
+shadow_execution:
+  enabled: true
+  allow_live_order: false
+  ack_simulation_enabled: true
+  lifecycle_store_path: data/stores/order_lifecycle_store.jsonl
+
+# Step175 v5 StandX AuthDaemon
+standx_auth:
+  enabled: false
+  refresh_before_expiry_ratio: 0.75
+  min_token_ttl_sec_for_order: 60
+  adapter_refresh_allowed: false
+  token_missing_behavior: block_order
+  refresh_failure_behavior: mark_venue_degraded
+  token_cache_source: memory
+
+
+incident_response:
+  enabled: true
+  runbook_output_path: storage/latest/incident_runbook_latest.json
+  recovery_plan_path: storage/latest/recovery_plan_latest.json
+  recovery_auto_execute: false
+  venue_control_path: storage/latest/venue_control_status.json
+  require_confirmation_for_recovery_commands: true
+
+# Step185 v5 Venue Control Gate Integration
+venue_control:
+  enabled: true
+  status_path: storage/latest/venue_control_status.json
+  fail_closed_on_corrupt_file: true
+  local_flag_only: true
+
+
+# Step193 v5 Release Runtime Config Validation + Env Template Hardening
+runtime_config_validation:
+  enabled: true
+  env_template_hardened: true
+  release_config_validation_required: true
+  operator_allowlist_fail_closed: true
+  operator_allowlist_example_only_in_release: true
+  required_live_disabled_defaults:
+    - safety.live_trading_enabled
+    - trading.allow_live_orders
+    - hot_path.allow_live_execution
+    - shadow_execution.allow_live_order
+    - telegram.enabled
+    - incident_response.recovery_auto_execute
+
+# Step194 v5 Secrets Handling + Local Override Policy
+secrets_policy:
+  enabled: true
+  fail_on_release_leak: true
+  fail_on_secret_pattern_match: true
+  env_secret_scan_enabled: true
+  allow_placeholder_values: true
+  allow_real_secret_values_in_package: false
+  release_include_secrets: false
+  release_include_local_overrides: false
+  local_override_file: config/local_overrides.yaml
+  local_override_example_file: config/local_overrides.example.yaml
+  operator_allowlist_file: config/operator_allowlist.json
+  venue_credentials_file: secrets/venue_credentials.json
+  telegram_bot_token_file: secrets/telegram_bot_token.txt
+  standx_auth_token_file: secrets/standx_auth_token.json
+  release_forbidden_paths:
+    - .env
+    - .env.local
+    - .env.production
+    - config/local_overrides.yaml
+    - config/operator_allowlist.json
+    - config/venue_credentials.json
+    - config/secrets.yaml
+    - secrets/venue_credentials.json
+    - secrets/telegram_bot_token.txt
+    - secrets/standx_auth_token.json
+
+# Step195 v5 Production Cutover Preflight Checklist
+production_cutover:
+  enabled: false
+  live_cutover_allowed: false
+  preflight_required: true
+  preflight_mode: dry_run
+  require_manual_ack: true
+  require_confirmation_phrase: true
+  confirmation_phrase: CONFIRM_PRODUCTION_CUTOVER
+  require_release_smoke: true
+  require_runtime_config_validation: true
+  require_secrets_policy_validation: true
+  require_safety_boundary_regression: true
+  require_local_env_file: true
+  require_local_overrides: true
+  require_operator_allowlist: true
+  require_venue_credentials: true
+  require_telegram_token: true
+  fail_closed_on_missing_local_inputs: true
+  dry_run_cannot_approve_cutover: true
+  local_only_inputs:
+    - .env
+    - config/local_overrides.yaml
+    - config/operator_allowlist.json
+    - secrets/venue_credentials.json
+    - secrets/telegram_bot_token.txt
+
+# Step196 v5 Production Cutover Simulation Mode
+production_cutover_simulation:
+  enabled: false
+  use_placeholder_inputs: true
+  apply_cutover: false
+  cleanup_fixture: true
+  fixture_policy: temporary_local_only_files
+  require_preflight_ready: true

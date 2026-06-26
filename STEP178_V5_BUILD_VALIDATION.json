@@ -1,0 +1,8 @@
+{
+  "status": "STEP178_V5_PRODUCTION_OPERATION_VALIDATION_OK",
+  "readiness_status": "READY",
+  "cutover_status": "READY_FOR_V5_CUTOVER",
+  "approved_live_strategy_checked": true,
+  "live_order_executed": false,
+  "auto_live_apply": false
+}

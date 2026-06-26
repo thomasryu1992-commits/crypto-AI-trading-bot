@@ -1,0 +1,19 @@
+{
+  "created_at": "2026-06-24T04:08:24+00:00",
+  "status": "UNHEALTHY",
+  "allow_trading": false,
+  "problems": [
+    "fallback_data_source_blocks_trading",
+    "synthetic_data_source_blocks_trading"
+  ],
+  "warnings": [
+    "snapshot_source_differs_from_market_data",
+    "snapshot_synthetic_flag_differs_from_market_data"
+  ],
+  "source_type": "synthetic_fallback",
+  "data_quality": "synthetic",
+  "is_synthetic": true,
+  "is_fallback": true,
+  "candle_count": 120,
+  "latest_candle_time": "2026-06-24T03:00:00+00:00"
+}

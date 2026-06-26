@@ -1,0 +1,18 @@
+{
+  "data": {
+    "allowed_methods": [
+      "GET"
+    ]
+  },
+  "method": "POST",
+  "path": "/api/health",
+  "safety": {
+    "live_order_executed": false,
+    "live_order_mutation_performed": false,
+    "read_only": true,
+    "real_adapter_call_performed": false,
+    "telegram_real_send": false
+  },
+  "status": "METHOD_NOT_ALLOWED_READ_ONLY_PANEL",
+  "timestamp": "2026-06-25T08:28:01.753161+00:00"
+}

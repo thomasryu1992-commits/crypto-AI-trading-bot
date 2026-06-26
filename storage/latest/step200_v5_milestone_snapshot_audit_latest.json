@@ -1,0 +1,137 @@
+{
+  "status": "STEP200_V5_MILESTONE_SNAPSHOT_AUDIT_OK",
+  "milestone_number": 200,
+  "root": "/mnt/data/work_step200/crypto_ai_system_step199_v5_production_cutover_operator_checklist",
+  "report_path": "/mnt/data/work_step200/crypto_ai_system_step199_v5_production_cutover_operator_checklist/data/reports/step200_v5_milestone_snapshot_audit_report.md",
+  "json_path": "/mnt/data/work_step200/crypto_ai_system_step199_v5_production_cutover_operator_checklist/storage/latest/step200_v5_milestone_snapshot_audit_latest.json",
+  "scope": "system_snapshot_and_end_to_end_audit_only",
+  "package_total_files": 1615,
+  "package_python_files": 982,
+  "package_test_files": 50,
+  "package_runner_files": 157,
+  "required_step_reports_present": 28,
+  "required_step_reports_expected": 28,
+  "missing_required_step_reports": [],
+  "phase_count": 9,
+  "phases": [
+    {
+      "phase": "v5_hot_cold_path",
+      "start_step": "172",
+      "end_step": "173",
+      "status": "implemented",
+      "summary": "Hot Path / Cold Path split and parallel gate runner foundation.",
+      "report_files_present": 2,
+      "report_files_expected": 2
+    },
+    {
+      "phase": "shadow_execution",
+      "start_step": "174",
+      "end_step": "174",
+      "status": "implemented",
+      "summary": "Shadow execution lifecycle without live order mutation.",
+      "report_files_present": 1,
+      "report_files_expected": 1
+    },
+    {
+      "phase": "venue_auth_and_live_learning",
+      "start_step": "175",
+      "end_step": "177",
+      "status": "implemented",
+      "summary": "StandX auth daemon, live learning stores, strategy feedback promotion gate with auto-promotion blocked.",
+      "report_files_present": 3,
+      "report_files_expected": 3
+    },
+    {
+      "phase": "daily_operation_and_reports",
+      "start_step": "178",
+      "end_step": "180",
+      "status": "implemented",
+      "summary": "Daily operation runner and Telegram summary in dry-run mode.",
+      "report_files_present": 3,
+      "report_files_expected": 3
+    },
+    {
+      "phase": "operator_command_layer",
+      "start_step": "181",
+      "end_step": "184",
+      "status": "implemented",
+      "summary": "Operator commands, Telegram/Web routing, access control, incident recovery command layer.",
+      "report_files_present": 4,
+      "report_files_expected": 4
+    },
+    {
+      "phase": "venue_control",
+      "start_step": "185",
+      "end_step": "187",
+      "status": "implemented",
+      "summary": "Venue disable/enable local flags, gate integration, incident linkage.",
+      "report_files_present": 3,
+      "report_files_expected": 3
+    },
+    {
+      "phase": "safety_regression",
+      "start_step": "188",
+      "end_step": "188",
+      "status": "implemented",
+      "summary": "Safety boundary regression suite for live execution, Telegram, auto-recovery, and venue routing blocks.",
+      "report_files_present": 1,
+      "report_files_expected": 1
+    },
+    {
+      "phase": "package_release",
+      "start_step": "189",
+      "end_step": "194",
+      "status": "implemented",
+      "summary": "Package audit, release profile, release ZIP build/smoke, runtime config and secrets policy.",
+      "report_files_present": 6,
+      "report_files_expected": 6
+    },
+    {
+      "phase": "production_cutover_evidence",
+      "start_step": "195",
+      "end_step": "199",
+      "status": "review_ready_only",
+      "summary": "Preflight, simulation, lockbox, final gate, and operator checklist; no actual live cutover implementation.",
+      "report_files_present": 5,
+      "report_files_expected": 5
+    }
+  ],
+  "release_zip_exists": true,
+  "release_zip_sha256": "904d478692bb4e2225e3dba23be6743787252032db429f69ef9b0b352c31bdb7",
+  "runtime_config_status": "STEP193_RUNTIME_CONFIG_VALIDATION_OK",
+  "secrets_policy_status": "STEP194_SECRETS_POLICY_VALIDATION_OK",
+  "operator_checklist_validation_status": "STEP199_PRODUCTION_CUTOVER_OPERATOR_CHECKLIST_VALIDATION_OK",
+  "final_gate_validation_status": "STEP198_PRODUCTION_CUTOVER_FINAL_GATE_VALIDATION_OK",
+  "lockbox_validation_status": "STEP197_PRODUCTION_CUTOVER_LOCKBOX_VALIDATION_OK",
+  "readiness_status": "MILESTONE_200_REVIEW_READY_NO_LIVE_EXECUTION",
+  "review_ready": true,
+  "live_cutover_ready_for_review": true,
+  "production_cutover_executable": false,
+  "live_mode_enable_allowed": false,
+  "actual_cutover_executed": false,
+  "actual_live_mode_enabled": false,
+  "live_order_executed": false,
+  "real_adapter_call_performed": false,
+  "telegram_real_send": false,
+  "auto_live_apply": false,
+  "auto_recovery_execute": false,
+  "destructive_action_performed": false,
+  "functional_code_removed": false,
+  "open_items": [
+    "Actual production cutover execution implementation remains intentionally absent.",
+    "Live order adapters remain disabled until a separate explicitly approved cutover implementation exists.",
+    "Real exchange credentials, Telegram token, and operator allowlist must remain local-only and outside release ZIP.",
+    "A human operator must compare release SHA256, lockbox SHA256, final gate SHA256, and preflight SHA256 before any future live procedure.",
+    "Full long-running pytest suite may require a local environment with enough time budget; latest focused cutover tests passed in prior steps."
+  ],
+  "non_goals": [
+    "Do not place live orders.",
+    "Do not call live venue adapters.",
+    "Do not enable live mode.",
+    "Do not send Telegram real messages.",
+    "Do not auto-promote strategies or auto-run recovery actions.",
+    "Do not delete functional code, compatibility wrappers, or regression tests."
+  ],
+  "timestamp_utc": "2026-06-25T10:07:31.586703+00:00",
+  "result_sha256": "584f1b639ba52af9acdebe4f881731be5576b8c7d103533fd4ac35af9832009a"
+}

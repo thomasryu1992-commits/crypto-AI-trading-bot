@@ -1,0 +1,12 @@
+{
+  "name": "TELEGRAM_DRY_RUN_DELIVERY",
+  "status": "DRY_RUN_READY",
+  "ok": true,
+  "delivery_mode": "dry_run",
+  "sent": false,
+  "reason": "telegram_dry_run_enabled",
+  "message_length": 1440,
+  "message_preview": "[Crypto AI Daily Report]\n\nDate: 2026-06-25\nPrice: $64,118.60\n\n[Market View]\nBias: -\nResearch Score: -\nBase Case: -\n\n[Trading Signal]\nSignal: WATCH\nConfidence: 52.0%\nPosition Opened: No\nMode: paper\n\n[Trade Permission]\nGate Applied: Yes\nAllow Long: No\nAllow Short: No\nAllow New Position: No\nRisk Level: blocked\nPosition Size Multiplier: 0.0\nResearch Signal ID: f9a159ee509287e9\nBlock Reasons: NON_LIVE_EXECUTION_DATA_SOURCE:price_data_binance_tradingview, NO_SCORE_CONDITION_ALIGNMENT, RESEARCH_SIGNAL_DISALLOWS_NEW_POSITION, RESEARCH_SIGNAL_ENTRY_NOT_ALLOWED, RESEARCH_SIGNAL_NO_DIRECTIONAL_ENTRY\nRisk Warnings: -\n\n[Paper Risk-Level Report]\nOpened Total: 0\nBlocked Total: 11\nNormal Attempts: 0\nReduced Attempts: 0\nBlocked Attempts: 11\n\n[Reason]\nKey Reason: -\nSignal Reason: Research decision requires conditional confirmation.\n\n[Risk Note]\n-\n\n[System Health]\nScheduler: HEALTHY\nOperational Dry Run: -\nTrading Cycle: -\nTrading Bot: -\nSpreadsheet: -\nTelegram: -\nMarkdown Report: REPORT_WRITTEN\nErrors: 0\nWarnings: 0\n\n[Signal Quality]\nStatus: QUALITY_OK\nOverall Score: 79/100\nTotal Records: 9\nWatch Ratio: 100.00%\nDirectional Ratio: 0.00%\nUnknown Ratio: 0.00%\nSignal Counts: WATCH=9, LONG=0, SHORT=0\n\n[Ca",
+  "message_path": "/mnt/data/step168_work/crypto_ai_system_step167_telegram_send_approval_cutover/storage/telegram_daily_report_message.txt",
+  "timestamp_utc": "2026-06-25T02:59:53.893783+00:00"
+}

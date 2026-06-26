@@ -1,0 +1,26 @@
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+secrets/*
+!secrets/.gitkeep
+storage/*.json
+storage/*.csv
+storage/logs/*
+!storage/.gitkeep
+!storage/logs/.gitkeep
+reports/*.json
+reports/*.csv
+# Step194 local-only secrets and runtime overrides
+.env.local
+.env.production
+.env.*
+!.env.example
+config/local_overrides.yaml
+config/operator_allowlist.json
+config/venue_credentials.json
+config/secrets.yaml
+!secrets/*.example.json
+!secrets/*.example.yaml
+!secrets/*.example.yml

@@ -1,0 +1,1948 @@
+{
+  "metrics": [
+    {
+      "average_r": 0.13157894736842105,
+      "by_market_regime": {
+        "RANGE": {
+          "average_r": 0.14285714285714285,
+          "trades": 147,
+          "win_rate": 0.38095238095238093
+        },
+        "TREND_DOWN": {
+          "average_r": 0.10526315789473684,
+          "trades": 19,
+          "win_rate": 0.3684210526315789
+        },
+        "TREND_UP": {
+          "average_r": 0.11290322580645161,
+          "trades": 62,
+          "win_rate": 0.3709677419354839
+        }
+      },
+      "by_side": {
+        "LONG": {
+          "average_r": 0.13157894736842105,
+          "trades": 228,
+          "win_rate": 0.37719298245614036
+        }
+      },
+      "comparison_group": "15m_RR2_LONG",
+      "expectancy_r": 0.13157894736842105,
+      "experiment_id": "BTX-0001",
+      "mae_r": -1.0370175367821346,
+      "max_drawdown_pct": -29.759981756241928,
+      "mfe_r": 1.4053240124723363,
+      "permission_mode": "price_structure_only",
+      "profit_factor": 1.2112676056338028,
+      "rr": 2.0,
+      "side": "LONG",
+      "status": "VALID_SAMPLE",
+      "status_reason": "minimum sample satisfied",
+      "timeframe": "15m",
+      "total_trades": 228,
+      "trade_frequency_per_day": 43.171597633136095,
+      "win_rate": 0.37719298245614036
+    },
+    {
+      "average_r": 0.25196850393700787,
+      "by_market_regime": {
+        "RANGE": {
+          "average_r": 0.35,
+          "trades": 100,
+          "win_rate": 0.45
+        },
+        "TREND_UP": {
+          "average_r": -0.1111111111111111,
+          "trades": 27,
+          "win_rate": 0.2962962962962963
+        }
+      },
+      "by_side": {
+        "LONG": {
+          "average_r": 0.25196850393700787,
+          "trades": 127,
+          "win_rate": 0.41732283464566927
+        }
+      },
+      "comparison_group": "15m_RR2_LONG",
+      "expectancy_r": 0.25196850393700787,
+      "experiment_id": "BTX-0002",
+      "mae_r": -1.0579999445058044,
+      "max_drawdown_pct": -16.573492365082455,
+      "mfe_r": 1.4770609725835515,
+      "permission_mode": "research_signal_v2_permission_gate",
+      "profit_factor": 1.4324324324324325,
+      "rr": 2.0,
+      "side": "LONG",
+      "status": "VALID_SAMPLE",
+      "status_reason": "minimum sample satisfied",
+      "timeframe": "15m",
+      "total_trades": 127,
+      "trade_frequency_per_day": 24.047337278106507,
+      "win_rate": 0.41732283464566927
+    },
+    {
+      "average_r": 0.008575867970086314,
+      "by_market_regime": {
+        "RANGE": {
+          "average_r": 0.03510697135438885,
+          "trades": 109,
+          "win_rate": 0.3577981651376147
+        },
+        "TREND_DOWN": {
+          "average_r": -0.04395604395604396,
+          "trades": 91,
+          "win_rate": 0.31868131868131866
+        },
+        "TREND_UP": {
+          "average_r": 0.15384615384615385,
+          "trades": 13,
+          "win_rate": 0.38461538461538464
+        }
+      },
+      "by_side": {
+        "SHORT": {
+          "average_r": 0.008575867970086314,
+          "trades": 213,
+          "win_rate": 0.3427230046948357
+        }
+      },
+      "comparison_group": "15m_RR2_SHORT",
+      "expectancy_r": 0.008575867970086314,
+      "experiment_id": "BTX-0003",
+      "mae_r": -1.0647621671871021,
+      "max_drawdown_pct": -36.1588203373424,
+      "mfe_r": 1.3739921909260369,
+      "permission_mode": "price_structure_only",
+      "profit_factor": 1.0130475705544884,
+      "rr": 2.0,
+      "side": "SHORT",
+      "status": "VALID_SAMPLE",
+      "status_reason": "minimum sample satisfied",
+      "timeframe": "15m",
+      "total_trades": 213,
+      "trade_frequency_per_day": 40.33136094674556,
+      "win_rate": 0.3427230046948357
+    },
+    {
+      "average_r": 0.12511050087008932,
+      "by_market_regime": {
+        "RANGE": {
+          "average_r": 0.15641969776478,
+          "trades": 84,
+          "win_rate": 0.39285714285714285
+        },
+        "TREND_DOWN": {
+          "average_r": 0.06666666666666667,
+          "trades": 45,
+          "win_rate": 0.35555555555555557
+        }
+      },
+      "by_side": {
+        "SHORT": {
+          "average_r": 0.12511050087008932,
+          "trades": 129,
+          "win_rate": 0.3798449612403101
+        }
+      },
+      "comparison_group": "15m_RR2_SHORT",
+      "expectancy_r": 0.12511050087008932,
+      "experiment_id": "BTX-0004",
+      "mae_r": -1.031344766296243,
+      "max_drawdown_pct": -19.268188757778486,
+      "mfe_r": 1.4997921031261865,
+      "permission_mode": "research_signal_v2_permission_gate",
+      "profit_factor": 1.201740682653019,
+      "rr": 2.0,
+      "side": "SHORT",
+      "status": "VALID_SAMPLE",
+      "status_reason": "minimum sample satisfied",
+      "timeframe": "15m",
+      "total_trades": 129,
+      "trade_frequency_per_day": 24.42603550295858,
+      "win_rate": 0.3798449612403101
+    },
+    {
+      "average_r": 0.18201754385964913,
+      "by_market_regime": {
+        "RANGE": {
+          "average_r": 0.11904761904761904,
+          "trades": 147,
+          "win_rate": 0.3197278911564626
+        },
+        "TREND_DOWN": {
+          "average_r": 0.2894736842105263,
+          "trades": 19,
+          "win_rate": 0.3684210526315789
+        },
+        "TREND_UP": {
+          "average_r": 0.29838709677419356,
+          "trades": 62,
+          "win_rate": 0.3709677419354839
+        }
+      },
+      "by_side": {
+        "LONG": {
+          "average_r": 0.18201754385964913,
+          "trades": 228,
+          "win_rate": 0.33771929824561403
+        }
+      },
+      "comparison_group": "15m_RR2.5_LONG",
+      "expectancy_r": 0.18201754385964913,
+      "experiment_id": "BTX-0005",
+      "mae_r": -1.0769982386752088,
+      "max_drawdown_pct": -28.332607658863807,
+      "mfe_r": 1.5051144473914768,
+      "permission_mode": "price_structure_only",
+      "profit_factor": 1.2748344370860927,
+      "rr": 2.5,
+      "side": "LONG",
+      "status": "VALID_SAMPLE",
+      "status_reason": "minimum sample satisfied",
+      "timeframe": "15m",
+      "total_trades": 228,
+      "trade_frequency_per_day": 43.171597633136095,
+      "win_rate": 0.33771929824561403
+    },
+    {
+      "average_r": 0.24015748031496062,
+      "by_market_regime": {
+        "RANGE": {
+          "average_r": 0.295,
+          "trades": 100,
+          "win_rate": 0.37
+        },
+        "TREND_UP": {
+          "average_r": 0.037037037037037035,
+          "trades": 27,
+          "win_rate": 0.2962962962962963
+        }
+      },
+      "by_side": {
+        "LONG": {
+          "average_r": 0.24015748031496062,
+          "trades": 127,
+          "win_rate": 0.3543307086614173
+        }
+      },
+      "comparison_group": "15m_RR2.5_LONG",
+      "expectancy_r": 0.24015748031496062,
+      "experiment_id": "BTX-0006",
+      "mae_r": -1.1084800869964675,
+      "max_drawdown_pct": -16.54862385499125,
+      "mfe_r": 1.5746513095564965,
+      "permission_mode": "research_signal_v2_permission_gate",
+      "profit_factor": 1.3719512195121952,
+      "rr": 2.5,
+      "side": "LONG",
+      "status": "VALID_SAMPLE",
+      "status_reason": "minimum sample satisfied",
+      "timeframe": "15m",
+      "total_trades": 127,
+      "trade_frequency_per_day": 24.047337278106507,
+      "win_rate": 0.3543307086614173
+    },
+    {
+      "average_r": 0.04143971773534453,
+      "by_market_regime": {
+        "RANGE": {
+          "average_r": 0.03969412731769161,
+          "trades": 109,
+          "win_rate": 0.3119266055045872
+        },
+        "TREND_DOWN": {
+          "average_r": 0.038461538461538464,
+          "trades": 91,
+          "win_rate": 0.2967032967032967
+        },
+        "TREND_UP": {
+          "average_r": 0.07692307692307693,
+          "trades": 13,
+          "win_rate": 0.3076923076923077
+        }
+      },
+      "by_side": {
+        "SHORT": {
+          "average_r": 0.04143971773534453,
+          "trades": 213,
+          "win_rate": 0.3051643192488263
+        }
+      },
+      "comparison_group": "15m_RR2.5_SHORT",
+      "expectancy_r": 0.04143971773534453,
+      "experiment_id": "BTX-0007",
+      "mae_r": -1.12151983065809,
+      "max_drawdown_pct": -39.08389539010825,
+      "mfe_r": 1.4900503071093394,
+      "permission_mode": "price_structure_only",
+      "profit_factor": 1.0596395937677592,
+      "rr": 2.5,
+      "side": "SHORT",
+      "status": "VALID_SAMPLE",
+      "status_reason": "minimum sample satisfied",
+      "timeframe": "15m",
+      "total_trades": 213,
+      "trade_frequency_per_day": 40.33136094674556,
+      "win_rate": 0.3051643192488263
+    },
+    {
+      "average_r": 0.20262988071505056,
+      "by_market_regime": {
+        "RANGE": {
+          "average_r": 0.2218958882409705,
+          "trades": 84,
+          "win_rate": 0.35714285714285715
+        },
+        "TREND_DOWN": {
+          "average_r": 0.16666666666666666,
+          "trades": 45,
+          "win_rate": 0.3333333333333333
+        }
+      },
+      "by_side": {
+        "SHORT": {
+          "average_r": 0.20262988071505056,
+          "trades": 129,
+          "win_rate": 0.3488372093023256
+        }
+      },
+      "comparison_group": "15m_RR2.5_SHORT",
+      "expectancy_r": 0.20262988071505056,
+      "experiment_id": "BTX-0008",
+      "mae_r": -1.107773783064332,
+      "max_drawdown_pct": -24.029485219354655,
+      "mfe_r": 1.613212259120036,
+      "permission_mode": "research_signal_v2_permission_gate",
+      "profit_factor": 1.3111816025266847,
+      "rr": 2.5,
+      "side": "SHORT",
+      "status": "VALID_SAMPLE",
+      "status_reason": "minimum sample satisfied",
+      "timeframe": "15m",
+      "total_trades": 129,
+      "trade_frequency_per_day": 24.42603550295858,
+      "win_rate": 0.3488372093023256
+    },
+    {
+      "average_r": 0.17543859649122806,
+      "by_market_regime": {
+        "RANGE": {
+          "average_r": 0.034013605442176874,
+          "trades": 147,
+          "win_rate": 0.2585034013605442
+        },
+        "TREND_DOWN": {
+          "average_r": 0.2631578947368421,
+          "trades": 19,
+          "win_rate": 0.3157894736842105
+        },
+        "TREND_UP": {
+          "average_r": 0.4838709677419355,
+          "trades": 62,
+          "win_rate": 0.3709677419354839
+        }
+      },
+      "by_side": {
+        "LONG": {
+          "average_r": 0.17543859649122806,
+          "trades": 228,
+          "win_rate": 0.29385964912280704
+        }
+      },
+      "comparison_group": "15m_RR3_LONG",
+      "expectancy_r": 0.17543859649122806,
+      "experiment_id": "BTX-0009",
+      "mae_r": -1.1150482830690576,
+      "max_drawdown_pct": -33.57654128293303,
+      "mfe_r": 1.5689743517000097,
+      "permission_mode": "price_structure_only",
+      "profit_factor": 1.2484472049689441,
+      "rr": 3.0,
+      "side": "LONG",
+      "status": "VALID_SAMPLE",
+      "status_reason": "minimum sample satisfied",
+      "timeframe": "15m",
+      "total_trades": 228,
+      "trade_frequency_per_day": 43.171597633136095,
+      "win_rate": 0.29385964912280704
+    },
+    {
+      "average_r": 0.16535433070866143,
+      "by_market_regime": {
+        "RANGE": {
+          "average_r": 0.16,
+          "trades": 100,
+          "win_rate": 0.29
+        },
+        "TREND_UP": {
+          "average_r": 0.18518518518518517,
+          "trades": 27,
+          "win_rate": 0.2962962962962963
+        }
+      },
+      "by_side": {
+        "LONG": {
+          "average_r": 0.16535433070866143,
+          "trades": 127,
+          "win_rate": 0.29133858267716534
+        }
+      },
+      "comparison_group": "15m_RR3_LONG",
+      "expectancy_r": 0.16535433070866143,
+      "experiment_id": "BTX-0010",
+      "mae_r": -1.1616672420482848,
+      "max_drawdown_pct": -18.257728784703467,
+      "mfe_r": 1.6393770791022149,
+      "permission_mode": "research_signal_v2_permission_gate",
+      "profit_factor": 1.2333333333333334,
+      "rr": 3.0,
+      "side": "LONG",
+      "status": "VALID_SAMPLE",
+      "status_reason": "minimum sample satisfied",
+      "timeframe": "15m",
+      "total_trades": 127,
+      "trade_frequency_per_day": 24.047337278106507,
+      "win_rate": 0.29133858267716534
+    },
+    {
+      "average_r": 0.03674488205459336,
+      "by_market_regime": {
+        "RANGE": {
+          "average_r": 0.03510697135438885,
+          "trades": 109,
+          "win_rate": 0.27522935779816515
+        },
+        "TREND_DOWN": {
+          "average_r": 0.0989010989010989,
+          "trades": 91,
+          "win_rate": 0.27472527472527475
+        },
+        "TREND_UP": {
+          "average_r": -0.38461538461538464,
+          "trades": 13,
+          "win_rate": 0.15384615384615385
+        }
+      },
+      "by_side": {
+        "SHORT": {
+          "average_r": 0.03674488205459336,
+          "trades": 213,
+          "win_rate": 0.2676056338028169
+        }
+      },
+      "comparison_group": "15m_RR3_SHORT",
+      "expectancy_r": 0.03674488205459336,
+      "experiment_id": "BTX-0011",
+      "mae_r": -1.1615962370694817,
+      "max_drawdown_pct": -46.310544698091846,
+      "mfe_r": 1.5581313668048997,
+      "permission_mode": "price_structure_only",
+      "profit_factor": 1.050170896651464,
+      "rr": 3.0,
+      "side": "SHORT",
+      "status": "VALID_SAMPLE",
+      "status_reason": "minimum sample satisfied",
+      "timeframe": "15m",
+      "total_trades": 213,
+      "trade_frequency_per_day": 40.33136094674556,
+      "win_rate": 0.2676056338028169
+    },
+    {
+      "average_r": 0.2491415086220273,
+      "by_market_regime": {
+        "RANGE": {
+          "average_r": 0.2992768406219229,
+          "trades": 84,
+          "win_rate": 0.3333333333333333
+        },
+        "TREND_DOWN": {
+          "average_r": 0.15555555555555556,
+          "trades": 45,
+          "win_rate": 0.28888888888888886
+        }
+      },
+      "by_side": {
+        "SHORT": {
+          "average_r": 0.2491415086220273,
+          "trades": 129,
+          "win_rate": 0.3178294573643411
+        }
+      },
+      "comparison_group": "15m_RR3_SHORT",
+      "expectancy_r": 0.2491415086220273,
+      "experiment_id": "BTX-0012",
+      "mae_r": -1.1416831235069609,
+      "max_drawdown_pct": -29.863215157324856,
+      "mfe_r": 1.7009540622297836,
+      "permission_mode": "research_signal_v2_permission_gate",
+      "profit_factor": 1.3652188024118355,
+      "rr": 3.0,
+      "side": "SHORT",
+      "status": "VALID_SAMPLE",
+      "status_reason": "minimum sample satisfied",
+      "timeframe": "15m",
+      "total_trades": 129,
+      "trade_frequency_per_day": 24.42603550295858,
+      "win_rate": 0.3178294573643411
+    },
+    {
+      "average_r": 0.07342329695603461,
+      "by_market_regime": {
+        "RANGE": {
+          "average_r": -0.013605442176870748,
+          "trades": 147,
+          "win_rate": 0.19727891156462585
+        },
+        "TREND_DOWN": {
+          "average_r": 0.3157894736842105,
+          "trades": 19,
+          "win_rate": 0.2631578947368421
+        },
+        "TREND_UP": {
+          "average_r": 0.20549212428993371,
+          "trades": 62,
+          "win_rate": 0.3064516129032258
+        }
+      },
+      "by_side": {
+        "LONG": {
+          "average_r": 0.07342329695603461,
+          "trades": 228,
+          "win_rate": 0.2324561403508772
+        }
+      },
+      "comparison_group": "15m_RR4_LONG",
+      "expectancy_r": 0.07342329695603461,
+      "experiment_id": "BTX-0013",
+      "mae_r": -1.1704660689859958,
+      "max_drawdown_pct": -32.559493288567815,
+      "mfe_r": 1.7864633400234344,
+      "permission_mode": "price_structure_only",
+      "profit_factor": 1.0956600668912908,
+      "rr": 4.0,
+      "side": "LONG",
+      "status": "VALID_SAMPLE",
+      "status_reason": "minimum sample satisfied",
+      "timeframe": "15m",
+      "total_trades": 228,
+      "trade_frequency_per_day": 43.171597633136095,
+      "win_rate": 0.2324561403508772
+    },
+    {
+      "average_r": -0.0062501544949962635,
+      "by_market_regime": {
+        "RANGE": {
+          "average_r": 0.1,
+          "trades": 100,
+          "win_rate": 0.22
+        },
+        "TREND_UP": {
+          "average_r": -0.39976924521720464,
+          "trades": 27,
+          "win_rate": 0.14814814814814814
+        }
+      },
+      "by_side": {
+        "LONG": {
+          "average_r": -0.0062501544949962635,
+          "trades": 127,
+          "win_rate": 0.2047244094488189
+        }
+      },
+      "comparison_group": "15m_RR4_LONG",
+      "expectancy_r": -0.0062501544949962635,
+      "experiment_id": "BTX-0014",
+      "mae_r": -1.2339431283491906,
+      "max_drawdown_pct": -25.282790566840387,
+      "mfe_r": 1.8648038341099167,
+      "permission_mode": "research_signal_v2_permission_gate",
+      "profit_factor": 0.9921408948429256,
+      "rr": 4.0,
+      "side": "LONG",
+      "status": "VALID_SAMPLE",
+      "status_reason": "minimum sample satisfied",
+      "timeframe": "15m",
+      "total_trades": 127,
+      "trade_frequency_per_day": 24.047337278106507,
+      "win_rate": 0.2047244094488189
+    },
+    {
+      "average_r": 0.032050046373842185,
+      "by_market_regime": {
+        "RANGE": {
+          "average_r": 0.09932715484062739,
+          "trades": 109,
+          "win_rate": 0.23853211009174313
+        },
+        "TREND_DOWN": {
+          "average_r": 0.0989010989010989,
+          "trades": 91,
+          "win_rate": 0.21978021978021978
+        },
+        "TREND_UP": {
+          "average_r": -1.0,
+          "trades": 13,
+          "win_rate": 0.0
+        }
+      },
+      "by_side": {
+        "SHORT": {
+          "average_r": 0.032050046373842185,
+          "trades": 213,
+          "win_rate": 0.215962441314554
+        }
+      },
+      "comparison_group": "15m_RR4_SHORT",
+      "expectancy_r": 0.032050046373842185,
+      "experiment_id": "BTX-0015",
+      "mae_r": -1.219852469689283,
+      "max_drawdown_pct": -56.04141503937098,
+      "mfe_r": 1.748919626878951,
+      "permission_mode": "price_structure_only",
+      "profit_factor": 1.04087820286005,
+      "rr": 4.0,
+      "side": "SHORT",
+      "status": "VALID_SAMPLE",
+      "status_reason": "minimum sample satisfied",
+      "timeframe": "15m",
+      "total_trades": 213,
+      "trade_frequency_per_day": 40.33136094674556,
+      "win_rate": 0.215962441314554
+    },
+    {
+      "average_r": 0.3654205783894692,
+      "by_market_regime": {
+        "RANGE": {
+          "average_r": 0.3826101739552562,
+          "trades": 84,
+          "win_rate": 0.2857142857142857
+        },
+        "TREND_DOWN": {
+          "average_r": 0.3333333333333333,
+          "trades": 45,
+          "win_rate": 0.26666666666666666
+        }
+      },
+      "by_side": {
+        "SHORT": {
+          "average_r": 0.3654205783894692,
+          "trades": 129,
+          "win_rate": 0.27906976744186046
+        }
+      },
+      "comparison_group": "15m_RR4_SHORT",
+      "expectancy_r": 0.3654205783894692,
+      "experiment_id": "BTX-0016",
+      "mae_r": -1.1962212857824157,
+      "max_drawdown_pct": -33.299339123502406,
+      "mfe_r": 1.969577799392892,
+      "permission_mode": "research_signal_v2_permission_gate",
+      "profit_factor": 1.5068737055079735,
+      "rr": 4.0,
+      "side": "SHORT",
+      "status": "VALID_SAMPLE",
+      "status_reason": "minimum sample satisfied",
+      "timeframe": "15m",
+      "total_trades": 129,
+      "trade_frequency_per_day": 24.42603550295858,
+      "win_rate": 0.27906976744186046
+    },
+    {
+      "average_r": 0.0,
+      "by_market_regime": {
+        "RANGE": {
+          "average_r": -0.06086956521739131,
+          "trades": 115,
+          "win_rate": 0.3130434782608696
+        },
+        "TREND_DOWN": {
+          "average_r": -0.2,
+          "trades": 15,
+          "win_rate": 0.26666666666666666
+        },
+        "TREND_UP": {
+          "average_r": 0.14084507042253522,
+          "trades": 71,
+          "win_rate": 0.38028169014084506
+        }
+      },
+      "by_side": {
+        "LONG": {
+          "average_r": 0.0,
+          "trades": 201,
+          "win_rate": 0.3333333333333333
+        }
+      },
+      "comparison_group": "1h_RR2_LONG",
+      "expectancy_r": 0.0,
+      "experiment_id": "BTX-0017",
+      "mae_r": -1.1188120314332906,
+      "max_drawdown_pct": -29.927259411140994,
+      "mfe_r": 1.2163981981937153,
+      "permission_mode": "price_structure_only",
+      "profit_factor": 1.0,
+      "rr": 2.0,
+      "side": "LONG",
+      "status": "VALID_SAMPLE",
+      "status_reason": "minimum sample satisfied",
+      "timeframe": "1h",
+      "total_trades": 201,
+      "trade_frequency_per_day": 9.514792899408285,
+      "win_rate": 0.3333333333333333
+    },
+    {
+      "average_r": -0.1678832116788321,
+      "by_market_regime": {
+        "RANGE": {
+          "average_r": -0.2875,
+          "trades": 80,
+          "win_rate": 0.2375
+        },
+        "TREND_UP": {
+          "average_r": 0.0,
+          "trades": 57,
+          "win_rate": 0.3333333333333333
+        }
+      },
+      "by_side": {
+        "LONG": {
+          "average_r": -0.1678832116788321,
+          "trades": 137,
+          "win_rate": 0.2773722627737226
+        }
+      },
+      "comparison_group": "1h_RR2_LONG",
+      "expectancy_r": -0.1678832116788321,
+      "experiment_id": "BTX-0018",
+      "mae_r": -1.1491597313556081,
+      "max_drawdown_pct": -33.361520930771206,
+      "mfe_r": 1.1216709677557635,
+      "permission_mode": "research_signal_v2_permission_gate",
+      "profit_factor": 0.7676767676767676,
+      "rr": 2.0,
+      "side": "LONG",
+      "status": "VALID_SAMPLE",
+      "status_reason": "minimum sample satisfied",
+      "timeframe": "1h",
+      "total_trades": 137,
+      "trade_frequency_per_day": 6.485207100591716,
+      "win_rate": 0.2773722627737226
+    },
+    {
+      "average_r": -0.0970873786407767,
+      "by_market_regime": {
+        "RANGE": {
+          "average_r": -0.20930232558139536,
+          "trades": 129,
+          "win_rate": 0.26356589147286824
+        },
+        "TREND_DOWN": {
+          "average_r": 0.2857142857142857,
+          "trades": 49,
+          "win_rate": 0.42857142857142855
+        },
+        "TREND_UP": {
+          "average_r": -0.25,
+          "trades": 28,
+          "win_rate": 0.25
+        }
+      },
+      "by_side": {
+        "SHORT": {
+          "average_r": -0.0970873786407767,
+          "trades": 206,
+          "win_rate": 0.30097087378640774
+        }
+      },
+      "comparison_group": "1h_RR2_SHORT",
+      "expectancy_r": -0.0970873786407767,
+      "experiment_id": "BTX-0019",
+      "mae_r": -1.1994908786578415,
+      "max_drawdown_pct": -41.88819218735744,
+      "mfe_r": 1.3799101856532265,
+      "permission_mode": "price_structure_only",
+      "profit_factor": 0.8611111111111112,
+      "rr": 2.0,
+      "side": "SHORT",
+      "status": "VALID_SAMPLE",
+      "status_reason": "minimum sample satisfied",
+      "timeframe": "1h",
+      "total_trades": 206,
+      "trade_frequency_per_day": 9.751479289940828,
+      "win_rate": 0.30097087378640774
+    },
+    {
+      "average_r": 0.045454545454545456,
+      "by_market_regime": {
+        "RANGE": {
+          "average_r": -0.04807692307692308,
+          "trades": 104,
+          "win_rate": 0.3173076923076923
+        },
+        "TREND_DOWN": {
+          "average_r": 0.39285714285714285,
+          "trades": 28,
+          "win_rate": 0.4642857142857143
+        }
+      },
+      "by_side": {
+        "SHORT": {
+          "average_r": 0.045454545454545456,
+          "trades": 132,
+          "win_rate": 0.3484848484848485
+        }
+      },
+      "comparison_group": "1h_RR2_SHORT",
+      "expectancy_r": 0.045454545454545456,
+      "experiment_id": "BTX-0020",
+      "mae_r": -1.1578489860100696,
+      "max_drawdown_pct": -26.162122594547355,
+      "mfe_r": 1.511979342739023,
+      "permission_mode": "research_signal_v2_permission_gate",
+      "profit_factor": 1.069767441860465,
+      "rr": 2.0,
+      "side": "SHORT",
+      "status": "VALID_SAMPLE",
+      "status_reason": "minimum sample satisfied",
+      "timeframe": "1h",
+      "total_trades": 132,
+      "trade_frequency_per_day": 6.2485207100591715,
+      "win_rate": 0.3484848484848485
+    },
+    {
+      "average_r": -0.04228855721393035,
+      "by_market_regime": {
+        "RANGE": {
+          "average_r": -0.11739130434782609,
+          "trades": 115,
+          "win_rate": 0.25217391304347825
+        },
+        "TREND_DOWN": {
+          "average_r": -0.06666666666666667,
+          "trades": 15,
+          "win_rate": 0.26666666666666666
+        },
+        "TREND_UP": {
+          "average_r": 0.08450704225352113,
+          "trades": 71,
+          "win_rate": 0.30985915492957744
+        }
+      },
+      "by_side": {
+        "LONG": {
+          "average_r": -0.04228855721393035,
+          "trades": 201,
+          "win_rate": 0.2736318407960199
+        }
+      },
+      "comparison_group": "1h_RR2.5_LONG",
+      "expectancy_r": -0.04228855721393035,
+      "experiment_id": "BTX-0021",
+      "mae_r": -1.1950891427561743,
+      "max_drawdown_pct": -31.03718613305005,
+      "mfe_r": 1.3591957737741132,
+      "permission_mode": "price_structure_only",
+      "profit_factor": 0.9417808219178082,
+      "rr": 2.5,
+      "side": "LONG",
+      "status": "VALID_SAMPLE",
+      "status_reason": "minimum sample satisfied",
+      "timeframe": "1h",
+      "total_trades": 201,
+      "trade_frequency_per_day": 9.514792899408285,
+      "win_rate": 0.2736318407960199
+    },
+    {
+      "average_r": -0.2591240875912409,
+      "by_market_regime": {
+        "RANGE": {
+          "average_r": -0.34375,
+          "trades": 80,
+          "win_rate": 0.1875
+        },
+        "TREND_UP": {
+          "average_r": -0.14035087719298245,
+          "trades": 57,
+          "win_rate": 0.24561403508771928
+        }
+      },
+      "by_side": {
+        "LONG": {
+          "average_r": -0.2591240875912409,
+          "trades": 137,
+          "win_rate": 0.2116788321167883
+        }
+      },
+      "comparison_group": "1h_RR2.5_LONG",
+      "expectancy_r": -0.2591240875912409,
+      "experiment_id": "BTX-0022",
+      "mae_r": -1.2245942544521418,
+      "max_drawdown_pct": -38.909485050843564,
+      "mfe_r": 1.2318158440610816,
+      "permission_mode": "research_signal_v2_permission_gate",
+      "profit_factor": 0.6712962962962963,
+      "rr": 2.5,
+      "side": "LONG",
+      "status": "VALID_SAMPLE",
+      "status_reason": "minimum sample satisfied",
+      "timeframe": "1h",
+      "total_trades": 137,
+      "trade_frequency_per_day": 6.485207100591716,
+      "win_rate": 0.2116788321167883
+    },
+    {
+      "average_r": 0.019417475728155338,
+      "by_market_regime": {
+        "RANGE": {
+          "average_r": -0.07751937984496124,
+          "trades": 129,
+          "win_rate": 0.26356589147286824
+        },
+        "TREND_DOWN": {
+          "average_r": 0.42857142857142855,
+          "trades": 49,
+          "win_rate": 0.40816326530612246
+        },
+        "TREND_UP": {
+          "average_r": -0.25,
+          "trades": 28,
+          "win_rate": 0.21428571428571427
+        }
+      },
+      "by_side": {
+        "SHORT": {
+          "average_r": 0.019417475728155338,
+          "trades": 206,
+          "win_rate": 0.2912621359223301
+        }
+      },
+      "comparison_group": "1h_RR2.5_SHORT",
+      "expectancy_r": 0.019417475728155338,
+      "experiment_id": "BTX-0023",
+      "mae_r": -1.2168347697644495,
+      "max_drawdown_pct": -37.289903317518366,
+      "mfe_r": 1.463229406284813,
+      "permission_mode": "price_structure_only",
+      "profit_factor": 1.0273972602739727,
+      "rr": 2.5,
+      "side": "SHORT",
+      "status": "VALID_SAMPLE",
+      "status_reason": "minimum sample satisfied",
+      "timeframe": "1h",
+      "total_trades": 206,
+      "trade_frequency_per_day": 9.751479289940828,
+      "win_rate": 0.2912621359223301
+    },
+    {
+      "average_r": 0.19318181818181818,
+      "by_market_regime": {
+        "RANGE": {
+          "average_r": 0.11057692307692307,
+          "trades": 104,
+          "win_rate": 0.3173076923076923
+        },
+        "TREND_DOWN": {
+          "average_r": 0.5,
+          "trades": 28,
+          "win_rate": 0.42857142857142855
+        }
+      },
+      "by_side": {
+        "SHORT": {
+          "average_r": 0.19318181818181818,
+          "trades": 132,
+          "win_rate": 0.3409090909090909
+        }
+      },
+      "comparison_group": "1h_RR2.5_SHORT",
+      "expectancy_r": 0.19318181818181818,
+      "experiment_id": "BTX-0024",
+      "mae_r": -1.1821149067458077,
+      "max_drawdown_pct": -23.963631730957243,
+      "mfe_r": 1.5874274113106577,
+      "permission_mode": "research_signal_v2_permission_gate",
+      "profit_factor": 1.293103448275862,
+      "rr": 2.5,
+      "side": "SHORT",
+      "status": "VALID_SAMPLE",
+      "status_reason": "minimum sample satisfied",
+      "timeframe": "1h",
+      "total_trades": 132,
+      "trade_frequency_per_day": 6.2485207100591715,
+      "win_rate": 0.3409090909090909
+    },
+    {
+      "average_r": -0.04009113974922067,
+      "by_market_regime": {
+        "RANGE": {
+          "average_r": -0.16521739130434782,
+          "trades": 115,
+          "win_rate": 0.20869565217391303
+        },
+        "TREND_DOWN": {
+          "average_r": 0.06666666666666667,
+          "trades": 15,
+          "win_rate": 0.26666666666666666
+        },
+        "TREND_UP": {
+          "average_r": 0.1400236747944598,
+          "trades": 71,
+          "win_rate": 0.29577464788732394
+        }
+      },
+      "by_side": {
+        "LONG": {
+          "average_r": -0.04009113974922067,
+          "trades": 201,
+          "win_rate": 0.24378109452736318
+        }
+      },
+      "comparison_group": "1h_RR3_LONG",
+      "expectancy_r": -0.04009113974922067,
+      "experiment_id": "BTX-0025",
+      "mae_r": -1.228143206971339,
+      "max_drawdown_pct": -30.39990794679081,
+      "mfe_r": 1.4746239965467243,
+      "permission_mode": "price_structure_only",
+      "profit_factor": 0.9469847428316226,
+      "rr": 3.0,
+      "side": "LONG",
+      "status": "VALID_SAMPLE",
+      "status_reason": "minimum sample satisfied",
+      "timeframe": "1h",
+      "total_trades": 201,
+      "trade_frequency_per_day": 9.514792899408285,
+      "win_rate": 0.24378109452736318
+    },
+    {
+      "average_r": -0.292396489705061,
+      "by_market_regime": {
+        "RANGE": {
+          "average_r": -0.4,
+          "trades": 80,
+          "win_rate": 0.15
+        },
+        "TREND_UP": {
+          "average_r": -0.14137401911567288,
+          "trades": 57,
+          "win_rate": 0.22807017543859648
+        }
+      },
+      "by_side": {
+        "LONG": {
+          "average_r": -0.292396489705061,
+          "trades": 137,
+          "win_rate": 0.18248175182481752
+        }
+      },
+      "comparison_group": "1h_RR3_LONG",
+      "expectancy_r": -0.292396489705061,
+      "experiment_id": "BTX-0026",
+      "mae_r": -1.2489859671339345,
+      "max_drawdown_pct": -40.83072138706074,
+      "mfe_r": 1.3145829013730035,
+      "permission_mode": "research_signal_v2_permission_gate",
+      "profit_factor": 0.6423364367000594,
+      "rr": 3.0,
+      "side": "LONG",
+      "status": "VALID_SAMPLE",
+      "status_reason": "minimum sample satisfied",
+      "timeframe": "1h",
+      "total_trades": 137,
+      "trade_frequency_per_day": 6.485207100591716,
+      "win_rate": 0.18248175182481752
+    },
+    {
+      "average_r": 0.06607288593448224,
+      "by_market_regime": {
+        "RANGE": {
+          "average_r": 0.020240422500025907,
+          "trades": 129,
+          "win_rate": 0.26356589147286824
+        },
+        "TREND_DOWN": {
+          "average_r": 0.3877551020408163,
+          "trades": 49,
+          "win_rate": 0.3469387755102041
+        },
+        "TREND_UP": {
+          "average_r": -0.2857142857142857,
+          "trades": 28,
+          "win_rate": 0.17857142857142858
+        }
+      },
+      "by_side": {
+        "SHORT": {
+          "average_r": 0.06607288593448224,
+          "trades": 206,
+          "win_rate": 0.27184466019417475
+        }
+      },
+      "comparison_group": "1h_RR3_SHORT",
+      "expectancy_r": 0.06607288593448224,
+      "experiment_id": "BTX-0027",
+      "mae_r": -1.2339545365856432,
+      "max_drawdown_pct": -38.63546810387653,
+      "mfe_r": 1.5131317629198222,
+      "permission_mode": "price_structure_only",
+      "profit_factor": 1.0907400966833556,
+      "rr": 3.0,
+      "side": "SHORT",
+      "status": "VALID_SAMPLE",
+      "status_reason": "minimum sample satisfied",
+      "timeframe": "1h",
+      "total_trades": 206,
+      "trade_frequency_per_day": 9.751479289940828,
+      "win_rate": 0.27184466019417475
+    },
+    {
+      "average_r": 0.2394773825947223,
+      "by_market_regime": {
+        "RANGE": {
+          "average_r": 0.22702898560099366,
+          "trades": 104,
+          "win_rate": 0.3173076923076923
+        },
+        "TREND_DOWN": {
+          "average_r": 0.2857142857142857,
+          "trades": 28,
+          "win_rate": 0.32142857142857145
+        }
+      },
+      "by_side": {
+        "SHORT": {
+          "average_r": 0.2394773825947223,
+          "trades": 132,
+          "win_rate": 0.3181818181818182
+        }
+      },
+      "comparison_group": "1h_RR3_SHORT",
+      "expectancy_r": 0.2394773825947223,
+      "experiment_id": "BTX-0028",
+      "mae_r": -1.2002389404447298,
+      "max_drawdown_pct": -25.54780702860108,
+      "mfe_r": 1.6390261647521254,
+      "permission_mode": "research_signal_v2_permission_gate",
+      "profit_factor": 1.3512334944722593,
+      "rr": 3.0,
+      "side": "SHORT",
+      "status": "VALID_SAMPLE",
+      "status_reason": "minimum sample satisfied",
+      "timeframe": "1h",
+      "total_trades": 132,
+      "trade_frequency_per_day": 6.2485207100591715,
+      "win_rate": 0.3181818181818182
+    },
+    {
+      "average_r": -0.25349568697134733,
+      "by_market_regime": {
+        "RANGE": {
+          "average_r": -0.3850127037103322,
+          "trades": 115,
+          "win_rate": 0.13043478260869565
+        },
+        "TREND_DOWN": {
+          "average_r": -0.3529564938029452,
+          "trades": 15,
+          "win_rate": 0.13333333333333333
+        },
+        "TREND_UP": {
+          "average_r": -0.019462320387442715,
+          "trades": 71,
+          "win_rate": 0.2535211267605634
+        }
+      },
+      "by_side": {
+        "LONG": {
+          "average_r": -0.25349568697134733,
+          "trades": 201,
+          "win_rate": 0.17412935323383086
+        }
+      },
+      "comparison_group": "1h_RR4_LONG",
+      "expectancy_r": -0.25349568697134733,
+      "experiment_id": "BTX-0029",
+      "mae_r": -1.2815225137704098,
+      "max_drawdown_pct": -47.00204965703488,
+      "mfe_r": 1.6058613675505244,
+      "permission_mode": "price_structure_only",
+      "profit_factor": 0.6894250806956032,
+      "rr": 4.0,
+      "side": "LONG",
+      "status": "VALID_SAMPLE",
+      "status_reason": "minimum sample satisfied",
+      "timeframe": "1h",
+      "total_trades": 201,
+      "trade_frequency_per_day": 9.514792899408285,
+      "win_rate": 0.17412935323383086
+    },
+    {
+      "average_r": -0.44341156240953633,
+      "by_market_regime": {
+        "RANGE": {
+          "average_r": -0.49095576158360255,
+          "trades": 80,
+          "win_rate": 0.1125
+        },
+        "TREND_UP": {
+          "average_r": -0.37668286181435556,
+          "trades": 57,
+          "win_rate": 0.17543859649122806
+        }
+      },
+      "by_side": {
+        "LONG": {
+          "average_r": -0.44341156240953633,
+          "trades": 137,
+          "win_rate": 0.1386861313868613
+        }
+      },
+      "comparison_group": "1h_RR4_LONG",
+      "expectancy_r": -0.44341156240953633,
+      "experiment_id": "BTX-0030",
+      "mae_r": -1.2748528819370464,
+      "max_drawdown_pct": -50.38278337854001,
+      "mfe_r": 1.405316692345638,
+      "permission_mode": "research_signal_v2_permission_gate",
+      "profit_factor": 0.4765822012316811,
+      "rr": 4.0,
+      "side": "LONG",
+      "status": "VALID_SAMPLE",
+      "status_reason": "minimum sample satisfied",
+      "timeframe": "1h",
+      "total_trades": 137,
+      "trade_frequency_per_day": 6.485207100591716,
+      "win_rate": 0.1386861313868613
+    },
+    {
+      "average_r": -0.03479681198605994,
+      "by_market_regime": {
+        "RANGE": {
+          "average_r": -0.06734804587872234,
+          "trades": 129,
+          "win_rate": 0.21705426356589147
+        },
+        "TREND_DOWN": {
+          "average_r": 0.17589965609452535,
+          "trades": 49,
+          "win_rate": 0.24489795918367346
+        },
+        "TREND_UP": {
+          "average_r": -0.25354744640731813,
+          "trades": 28,
+          "win_rate": 0.17857142857142858
+        }
+      },
+      "by_side": {
+        "SHORT": {
+          "average_r": -0.03479681198605994,
+          "trades": 206,
+          "win_rate": 0.21844660194174756
+        }
+      },
+      "comparison_group": "1h_RR4_SHORT",
+      "expectancy_r": -0.03479681198605994,
+      "experiment_id": "BTX-0031",
+      "mae_r": -1.3394242592622838,
+      "max_drawdown_pct": -54.85882852856931,
+      "mfe_r": 1.658810600357233,
+      "permission_mode": "price_structure_only",
+      "profit_factor": 0.9549706907188631,
+      "rr": 4.0,
+      "side": "SHORT",
+      "status": "VALID_SAMPLE",
+      "status_reason": "minimum sample satisfied",
+      "timeframe": "1h",
+      "total_trades": 206,
+      "trade_frequency_per_day": 9.751479289940828,
+      "win_rate": 0.21844660194174756
+    },
+    {
+      "average_r": 0.08281200932027698,
+      "by_market_regime": {
+        "RANGE": {
+          "average_r": 0.10877021232350786,
+          "trades": 104,
+          "win_rate": 0.25961538461538464
+        },
+        "TREND_DOWN": {
+          "average_r": -0.013604173263152062,
+          "trades": 28,
+          "win_rate": 0.21428571428571427
+        }
+      },
+      "by_side": {
+        "SHORT": {
+          "average_r": 0.08281200932027698,
+          "trades": 132,
+          "win_rate": 0.25
+        }
+      },
+      "comparison_group": "1h_RR4_SHORT",
+      "expectancy_r": 0.08281200932027698,
+      "experiment_id": "BTX-0032",
+      "mae_r": -1.2632526544827156,
+      "max_drawdown_pct": -36.120477381981416,
+      "mfe_r": 1.8138443588189206,
+      "permission_mode": "research_signal_v2_permission_gate",
+      "profit_factor": 1.1124741872531723,
+      "rr": 4.0,
+      "side": "SHORT",
+      "status": "VALID_SAMPLE",
+      "status_reason": "minimum sample satisfied",
+      "timeframe": "1h",
+      "total_trades": 132,
+      "trade_frequency_per_day": 6.2485207100591715,
+      "win_rate": 0.25
+    },
+    {
+      "average_r": 0.13126545591804523,
+      "by_market_regime": {
+        "RANGE": {
+          "average_r": 0.18562806966838785,
+          "trades": 135,
+          "win_rate": 0.4
+        },
+        "TREND_DOWN": {
+          "average_r": 0.22727272727272727,
+          "trades": 22,
+          "win_rate": 0.4090909090909091
+        },
+        "TREND_UP": {
+          "average_r": 0.0,
+          "trades": 72,
+          "win_rate": 0.3333333333333333
+        }
+      },
+      "by_side": {
+        "LONG": {
+          "average_r": 0.13126545591804523,
+          "trades": 229,
+          "win_rate": 0.3799126637554585
+        }
+      },
+      "comparison_group": "4h_RR2_LONG",
+      "expectancy_r": 0.13126545591804523,
+      "experiment_id": "BTX-0033",
+      "mae_r": -1.1475786214491144,
+      "max_drawdown_pct": -34.434077942585674,
+      "mfe_r": 1.4600395695040236,
+      "permission_mode": "price_structure_only",
+      "profit_factor": 1.2116886577833264,
+      "rr": 2.0,
+      "side": "LONG",
+      "status": "VALID_SAMPLE",
+      "status_reason": "minimum sample satisfied",
+      "timeframe": "4h",
+      "total_trades": 229,
+      "trade_frequency_per_day": 2.715415019762846,
+      "win_rate": 0.3799126637554585
+    },
+    {
+      "average_r": 0.04455727503847322,
+      "by_market_regime": {
+        "RANGE": {
+          "average_r": 0.047287751450769695,
+          "trades": 107,
+          "win_rate": 0.35514018691588783
+        },
+        "TREND_UP": {
+          "average_r": 0.034482758620689655,
+          "trades": 29,
+          "win_rate": 0.3448275862068966
+        }
+      },
+      "by_side": {
+        "LONG": {
+          "average_r": 0.04455727503847322,
+          "trades": 136,
+          "win_rate": 0.35294117647058826
+        }
+      },
+      "comparison_group": "4h_RR2_LONG",
+      "expectancy_r": 0.04455727503847322,
+      "experiment_id": "BTX-0034",
+      "mae_r": -1.2127968221294432,
+      "max_drawdown_pct": -19.147790744590658,
+      "mfe_r": 1.407555046644545,
+      "permission_mode": "research_signal_v2_permission_gate",
+      "profit_factor": 1.0688612432412767,
+      "rr": 2.0,
+      "side": "LONG",
+      "status": "VALID_SAMPLE",
+      "status_reason": "minimum sample satisfied",
+      "timeframe": "4h",
+      "total_trades": 136,
+      "trade_frequency_per_day": 1.6126482213438735,
+      "win_rate": 0.35294117647058826
+    },
+    {
+      "average_r": 0.2109068542654206,
+      "by_market_regime": {
+        "RANGE": {
+          "average_r": 0.5330871999901559,
+          "trades": 120,
+          "win_rate": 0.5083333333333333
+        },
+        "TREND_DOWN": {
+          "average_r": -0.4098360655737705,
+          "trades": 61,
+          "win_rate": 0.19672131147540983
+        },
+        "TREND_UP": {
+          "average_r": 0.16666666666666666,
+          "trades": 18,
+          "win_rate": 0.3888888888888889
+        }
+      },
+      "by_side": {
+        "SHORT": {
+          "average_r": 0.2109068542654206,
+          "trades": 199,
+          "win_rate": 0.4020100502512563
+        }
+      },
+      "comparison_group": "4h_RR2_SHORT",
+      "expectancy_r": 0.2109068542654206,
+      "experiment_id": "BTX-0035",
+      "mae_r": -1.030692941940826,
+      "max_drawdown_pct": -30.503820183825397,
+      "mfe_r": 1.3572614782538646,
+      "permission_mode": "price_structure_only",
+      "profit_factor": 1.3604777714240877,
+      "rr": 2.0,
+      "side": "SHORT",
+      "status": "VALID_SAMPLE",
+      "status_reason": "minimum sample satisfied",
+      "timeframe": "4h",
+      "total_trades": 199,
+      "trade_frequency_per_day": 2.3596837944664033,
+      "win_rate": 0.4020100502512563
+    },
+    {
+      "average_r": 0.24454869929243847,
+      "by_market_regime": {
+        "RANGE": {
+          "average_r": 0.5230884485870907,
+          "trades": 107,
+          "win_rate": 0.5046728971962616
+        },
+        "TREND_DOWN": {
+          "average_r": -0.5833333333333334,
+          "trades": 36,
+          "win_rate": 0.1388888888888889
+        }
+      },
+      "by_side": {
+        "SHORT": {
+          "average_r": 0.24454869929243847,
+          "trades": 143,
+          "win_rate": 0.4125874125874126
+        }
+      },
+      "comparison_group": "4h_RR2_SHORT",
+      "expectancy_r": 0.24454869929243847,
+      "experiment_id": "BTX-0036",
+      "mae_r": -0.9964079549493187,
+      "max_drawdown_pct": -25.30505629525145,
+      "mfe_r": 1.366393731696498,
+      "permission_mode": "research_signal_v2_permission_gate",
+      "profit_factor": 1.4294537619224277,
+      "rr": 2.0,
+      "side": "SHORT",
+      "status": "VALID_SAMPLE",
+      "status_reason": "minimum sample satisfied",
+      "timeframe": "4h",
+      "total_trades": 143,
+      "trade_frequency_per_day": 1.6956521739130437,
+      "win_rate": 0.4125874125874126
+    },
+    {
+      "average_r": 0.14965003946365865,
+      "by_market_regime": {
+        "RANGE": {
+          "average_r": 0.1982952521272432,
+          "trades": 135,
+          "win_rate": 0.34814814814814815
+        },
+        "TREND_DOWN": {
+          "average_r": 0.4318181818181818,
+          "trades": 22,
+          "win_rate": 0.4090909090909091
+        },
+        "TREND_UP": {
+          "average_r": -0.027777777777777776,
+          "trades": 72,
+          "win_rate": 0.2777777777777778
+        }
+      },
+      "by_side": {
+        "LONG": {
+          "average_r": 0.14965003946365865,
+          "trades": 229,
+          "win_rate": 0.3318777292576419
+        }
+      },
+      "comparison_group": "4h_RR2.5_LONG",
+      "expectancy_r": 0.14965003946365865,
+      "experiment_id": "BTX-0037",
+      "mae_r": -1.1871081110249886,
+      "max_drawdown_pct": -34.43407794258564,
+      "mfe_r": 1.5809906308177313,
+      "permission_mode": "price_structure_only",
+      "profit_factor": 1.2248843103123317,
+      "rr": 2.5,
+      "side": "LONG",
+      "status": "VALID_SAMPLE",
+      "status_reason": "minimum sample satisfied",
+      "timeframe": "4h",
+      "total_trades": 229,
+      "trade_frequency_per_day": 2.715415019762846,
+      "win_rate": 0.3318777292576419
+    },
+    {
+      "average_r": 0.09316875038465929,
+      "by_market_regime": {
+        "RANGE": {
+          "average_r": 0.12776588833938002,
+          "trades": 107,
+          "win_rate": 0.32710280373831774
+        },
+        "TREND_UP": {
+          "average_r": -0.034482758620689655,
+          "trades": 29,
+          "win_rate": 0.27586206896551724
+        }
+      },
+      "by_side": {
+        "LONG": {
+          "average_r": 0.09316875038465929,
+          "trades": 136,
+          "win_rate": 0.3161764705882353
+        }
+      },
+      "comparison_group": "4h_RR2.5_LONG",
+      "expectancy_r": 0.09316875038465929,
+      "experiment_id": "BTX-0038",
+      "mae_r": -1.2332993588714254,
+      "max_drawdown_pct": -19.97573597200786,
+      "mfe_r": 1.5226889195150684,
+      "permission_mode": "research_signal_v2_permission_gate",
+      "profit_factor": 1.1371480596688908,
+      "rr": 2.5,
+      "side": "LONG",
+      "status": "VALID_SAMPLE",
+      "status_reason": "minimum sample satisfied",
+      "timeframe": "4h",
+      "total_trades": 136,
+      "trade_frequency_per_day": 1.6126482213438735,
+      "win_rate": 0.3161764705882353
+    },
+    {
+      "average_r": 0.22759234662466962,
+      "by_market_regime": {
+        "RANGE": {
+          "average_r": 0.5399239748192438,
+          "trades": 120,
+          "win_rate": 0.45
+        },
+        "TREND_DOWN": {
+          "average_r": -0.4262295081967213,
+          "trades": 61,
+          "win_rate": 0.16393442622950818
+        },
+        "TREND_UP": {
+          "average_r": 0.3611111111111111,
+          "trades": 18,
+          "win_rate": 0.3888888888888889
+        }
+      },
+      "by_side": {
+        "SHORT": {
+          "average_r": 0.22759234662466962,
+          "trades": 199,
+          "win_rate": 0.35678391959798994
+        }
+      },
+      "comparison_group": "4h_RR2.5_SHORT",
+      "expectancy_r": 0.22759234662466962,
+      "experiment_id": "BTX-0039",
+      "mae_r": -1.080204424139209,
+      "max_drawdown_pct": -33.77179590160164,
+      "mfe_r": 1.5402663020998952,
+      "permission_mode": "price_structure_only",
+      "profit_factor": 1.3610845877700026,
+      "rr": 2.5,
+      "side": "SHORT",
+      "status": "VALID_SAMPLE",
+      "status_reason": "minimum sample satisfied",
+      "timeframe": "4h",
+      "total_trades": 199,
+      "trade_frequency_per_day": 2.3596837944664033,
+      "win_rate": 0.35678391959798994
+    },
+    {
+      "average_r": 0.24329284600216264,
+      "by_market_regime": {
+        "RANGE": {
+          "average_r": 0.5307558596103669,
+          "trades": 107,
+          "win_rate": 0.4485981308411215
+        },
+        "TREND_DOWN": {
+          "average_r": -0.6111111111111112,
+          "trades": 36,
+          "win_rate": 0.1111111111111111
+        }
+      },
+      "by_side": {
+        "SHORT": {
+          "average_r": 0.24329284600216264,
+          "trades": 143,
+          "win_rate": 0.36363636363636365
+        }
+      },
+      "comparison_group": "4h_RR2.5_SHORT",
+      "expectancy_r": 0.24329284600216264,
+      "experiment_id": "BTX-0040",
+      "mae_r": -1.0539720525355325,
+      "max_drawdown_pct": -27.501966404214638,
+      "mfe_r": 1.5788158590192416,
+      "permission_mode": "research_signal_v2_permission_gate",
+      "profit_factor": 1.393427982785964,
+      "rr": 2.5,
+      "side": "SHORT",
+      "status": "VALID_SAMPLE",
+      "status_reason": "minimum sample satisfied",
+      "timeframe": "4h",
+      "total_trades": 143,
+      "trade_frequency_per_day": 1.6956521739130437,
+      "win_rate": 0.36363636363636365
+    },
+    {
+      "average_r": 0.04486832310159445,
+      "by_market_regime": {
+        "RANGE": {
+          "average_r": 0.03166552585381578,
+          "trades": 135,
+          "win_rate": 0.26666666666666666
+        },
+        "TREND_DOWN": {
+          "average_r": 0.6363636363636364,
+          "trades": 22,
+          "win_rate": 0.4090909090909091
+        },
+        "TREND_UP": {
+          "average_r": -0.1111111111111111,
+          "trades": 72,
+          "win_rate": 0.2222222222222222
+        }
+      },
+      "by_side": {
+        "LONG": {
+          "average_r": 0.04486832310159445,
+          "trades": 229,
+          "win_rate": 0.2663755458515284
+        }
+      },
+      "comparison_group": "4h_RR3_LONG",
+      "expectancy_r": 0.04486832310159445,
+      "experiment_id": "BTX-0041",
+      "mae_r": -1.27332548759375,
+      "max_drawdown_pct": -41.98651787632883,
+      "mfe_r": 1.6518637822247477,
+      "permission_mode": "price_structure_only",
+      "profit_factor": 1.0613831007490404,
+      "rr": 3.0,
+      "side": "LONG",
+      "status": "VALID_SAMPLE",
+      "status_reason": "minimum sample satisfied",
+      "timeframe": "4h",
+      "total_trades": 229,
+      "trade_frequency_per_day": 2.715415019762846,
+      "win_rate": 0.2663755458515284
+    },
+    {
+      "average_r": 0.06379365445147765,
+      "by_market_regime": {
+        "RANGE": {
+          "average_r": 0.16519567294767254,
+          "trades": 107,
+          "win_rate": 0.29906542056074764
+        },
+        "TREND_UP": {
+          "average_r": -0.3103448275862069,
+          "trades": 29,
+          "win_rate": 0.1724137931034483
+        }
+      },
+      "by_side": {
+        "LONG": {
+          "average_r": 0.06379365445147765,
+          "trades": 136,
+          "win_rate": 0.27205882352941174
+        }
+      },
+      "comparison_group": "4h_RR3_LONG",
+      "expectancy_r": 0.06379365445147765,
+      "experiment_id": "BTX-0042",
+      "mae_r": -1.2909678836766623,
+      "max_drawdown_pct": -21.571646830548506,
+      "mfe_r": 1.5923152882603435,
+      "permission_mode": "research_signal_v2_permission_gate",
+      "profit_factor": 1.0881800930111654,
+      "rr": 3.0,
+      "side": "LONG",
+      "status": "VALID_SAMPLE",
+      "status_reason": "minimum sample satisfied",
+      "timeframe": "4h",
+      "total_trades": 136,
+      "trade_frequency_per_day": 1.6126482213438735,
+      "win_rate": 0.27205882352941174
+    },
+    {
+      "average_r": 0.2340612508792299,
+      "by_market_regime": {
+        "RANGE": {
+          "average_r": 0.6056877385636347,
+          "trades": 120,
+          "win_rate": 0.45
+        },
+        "TREND_DOWN": {
+          "average_r": -0.5666668772845459,
+          "trades": 61,
+          "win_rate": 0.11475409836065574
+        },
+        "TREND_UP": {
+          "average_r": 0.47012998953821555,
+          "trades": 18,
+          "win_rate": 0.3888888888888889
+        }
+      },
+      "by_side": {
+        "SHORT": {
+          "average_r": 0.2340612508792299,
+          "trades": 199,
+          "win_rate": 0.3417085427135678
+        }
+      },
+      "comparison_group": "4h_RR3_SHORT",
+      "expectancy_r": 0.2340612508792299,
+      "experiment_id": "BTX-0043",
+      "mae_r": -1.0961607065694525,
+      "max_drawdown_pct": -38.960614574947634,
+      "mfe_r": 1.680575057568358,
+      "permission_mode": "price_structure_only",
+      "profit_factor": 1.3626734534551768,
+      "rr": 3.0,
+      "side": "SHORT",
+      "status": "VALID_SAMPLE",
+      "status_reason": "minimum sample satisfied",
+      "timeframe": "4h",
+      "total_trades": 199,
+      "trade_frequency_per_day": 2.3596837944664033,
+      "win_rate": 0.3417085427135678
+    },
+    {
+      "average_r": 0.2805304133795725,
+      "by_market_regime": {
+        "RANGE": {
+          "average_r": 0.576472230164824,
+          "trades": 107,
+          "win_rate": 0.4485981308411215
+        },
+        "TREND_DOWN": {
+          "average_r": -0.5990744309543693,
+          "trades": 36,
+          "win_rate": 0.1111111111111111
+        }
+      },
+      "by_side": {
+        "SHORT": {
+          "average_r": 0.2805304133795725,
+          "trades": 143,
+          "win_rate": 0.36363636363636365
+        }
+      },
+      "comparison_group": "4h_RR3_SHORT",
+      "expectancy_r": 0.2805304133795725,
+      "experiment_id": "BTX-0044",
+      "mae_r": -1.055587919060065,
+      "max_drawdown_pct": -27.501966404214638,
+      "mfe_r": 1.7088377491968443,
+      "permission_mode": "research_signal_v2_permission_gate",
+      "profit_factor": 1.453644718534209,
+      "rr": 3.0,
+      "side": "SHORT",
+      "status": "VALID_SAMPLE",
+      "status_reason": "minimum sample satisfied",
+      "timeframe": "4h",
+      "total_trades": 143,
+      "trade_frequency_per_day": 1.6956521739130437,
+      "win_rate": 0.36363636363636365
+    },
+    {
+      "average_r": -0.007855484190267006,
+      "by_market_regime": {
+        "RANGE": {
+          "average_r": -0.0951012390324267,
+          "trades": 135,
+          "win_rate": 0.2222222222222222
+        },
+        "TREND_DOWN": {
+          "average_r": 0.6851398432516618,
+          "trades": 22,
+          "win_rate": 0.36363636363636365
+        },
+        "TREND_UP": {
+          "average_r": -0.05601826613514024,
+          "trades": 72,
+          "win_rate": 0.2222222222222222
+        }
+      },
+      "by_side": {
+        "LONG": {
+          "average_r": -0.007855484190267006,
+          "trades": 229,
+          "win_rate": 0.23580786026200873
+        }
+      },
+      "comparison_group": "4h_RR4_LONG",
+      "expectancy_r": -0.007855484190267006,
+      "experiment_id": "BTX-0045",
+      "mae_r": -1.299049869972565,
+      "max_drawdown_pct": -48.486288257619684,
+      "mfe_r": 1.798765717814928,
+      "permission_mode": "price_structure_only",
+      "profit_factor": 0.9896482573605488,
+      "rr": 4.0,
+      "side": "LONG",
+      "status": "VALID_SAMPLE",
+      "status_reason": "minimum sample satisfied",
+      "timeframe": "4h",
+      "total_trades": 229,
+      "trade_frequency_per_day": 2.715415019762846,
+      "win_rate": 0.23580786026200873
+    },
+    {
+      "average_r": -0.08929510843032228,
+      "by_market_regime": {
+        "RANGE": {
+          "average_r": -0.022781086488240877,
+          "trades": 107,
+          "win_rate": 0.24299065420560748
+        },
+        "TREND_UP": {
+          "average_r": -0.3347089135269674,
+          "trades": 29,
+          "win_rate": 0.1724137931034483
+        }
+      },
+      "by_side": {
+        "LONG": {
+          "average_r": -0.08929510843032228,
+          "trades": 136,
+          "win_rate": 0.22794117647058823
+        }
+      },
+      "comparison_group": "4h_RR4_LONG",
+      "expectancy_r": -0.08929510843032228,
+      "experiment_id": "BTX-0046",
+      "mae_r": -1.3329825339099006,
+      "max_drawdown_pct": -30.604673483138313,
+      "mfe_r": 1.7302807042905795,
+      "permission_mode": "research_signal_v2_permission_gate",
+      "profit_factor": 0.88366443365208,
+      "rr": 4.0,
+      "side": "LONG",
+      "status": "VALID_SAMPLE",
+      "status_reason": "minimum sample satisfied",
+      "timeframe": "4h",
+      "total_trades": 136,
+      "trade_frequency_per_day": 1.6126482213438735,
+      "win_rate": 0.22794117647058823
+    },
+    {
+      "average_r": 0.3411692433908645,
+      "by_market_regime": {
+        "RANGE": {
+          "average_r": 0.8026567570719982,
+          "trades": 120,
+          "win_rate": 0.44166666666666665
+        },
+        "TREND_DOWN": {
+          "average_r": -0.6795892980737656,
+          "trades": 61,
+          "win_rate": 0.09836065573770492
+        },
+        "TREND_UP": {
+          "average_r": 0.723823098257887,
+          "trades": 18,
+          "win_rate": 0.3888888888888889
+        }
+      },
+      "by_side": {
+        "SHORT": {
+          "average_r": 0.3411692433908645,
+          "trades": 199,
+          "win_rate": 0.3316582914572864
+        }
+      },
+      "comparison_group": "4h_RR4_SHORT",
+      "expectancy_r": 0.3411692433908645,
+      "experiment_id": "BTX-0047",
+      "mae_r": -1.1066718327932537,
+      "max_drawdown_pct": -40.76147494237546,
+      "mfe_r": 1.8525827759936058,
+      "permission_mode": "price_structure_only",
+      "profit_factor": 1.5205292179944125,
+      "rr": 4.0,
+      "side": "SHORT",
+      "status": "VALID_SAMPLE",
+      "status_reason": "minimum sample satisfied",
+      "timeframe": "4h",
+      "total_trades": 199,
+      "trade_frequency_per_day": 2.3596837944664033,
+      "win_rate": 0.3316582914572864
+    },
+    {
+      "average_r": 0.39507269692940045,
+      "by_market_regime": {
+        "RANGE": {
+          "average_r": 0.7752368490037754,
+          "trades": 107,
+          "win_rate": 0.4392523364485981
+        },
+        "TREND_DOWN": {
+          "average_r": -0.734859643958325,
+          "trades": 36,
+          "win_rate": 0.1111111111111111
+        }
+      },
+      "by_side": {
+        "SHORT": {
+          "average_r": 0.39507269692940045,
+          "trades": 143,
+          "win_rate": 0.35664335664335667
+        }
+      },
+      "comparison_group": "4h_RR4_SHORT",
+      "expectancy_r": 0.39507269692940045,
+      "experiment_id": "BTX-0048",
+      "mae_r": -1.0609524037073315,
+      "max_drawdown_pct": -30.323147127645058,
+      "mfe_r": 1.8776699132164452,
+      "permission_mode": "research_signal_v2_permission_gate",
+      "profit_factor": 1.631726833204227,
+      "rr": 4.0,
+      "side": "SHORT",
+      "status": "VALID_SAMPLE",
+      "status_reason": "minimum sample satisfied",
+      "timeframe": "4h",
+      "total_trades": 143,
+      "trade_frequency_per_day": 1.6956521739130437,
+      "win_rate": 0.35664335664335667
+    }
+  ]
+}

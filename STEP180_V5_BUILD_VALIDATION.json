@@ -1,0 +1,41 @@
+{
+  "auto_live_apply": false,
+  "daily_operation_status": "STEP179_V5_DAILY_OPERATION_OK",
+  "files": {
+    "daily_result": "storage/latest/v5_daily_operation_result.json",
+    "report": "data/reports/v5_daily_operation_report.md",
+    "summary": "storage/latest/v5_daily_operation_summary.json",
+    "telegram_dry_run": "data/telegram/v5_daily_operation_telegram_dry_run.json"
+  },
+  "live_order_executed": false,
+  "report_contains_required_sections": true,
+  "status": "STEP180_V5_DAILY_REPORT_TELEGRAM_OK",
+  "summary": {
+    "auto_live_apply": false,
+    "candidate_count": 3,
+    "cold_path_status": "CONSUMED",
+    "cutover_status": "READY_FOR_V5_CUTOVER",
+    "event_bus_path": "data/events/hot_path_events.jsonl",
+    "event_count": 7,
+    "feedback_status": "FEEDBACK_EVALUATED",
+    "generated_at_utc": "2026-06-25T06:25:57.645256+00:00",
+    "hot_path_status": "HOT_PATH_COMPLETED",
+    "live_order_executed": false,
+    "parallel_gate_count": 4,
+    "parallel_gate_passed": true,
+    "parallel_gate_status": "PARALLEL_GATES_PASSED",
+    "performance_count": 3,
+    "promotion_decision": "approved_live",
+    "readiness_status": "READY",
+    "safety_status": "SAFE_DRY_RUN",
+    "selected_venue": "hyperliquid",
+    "shadow_lifecycle_state": "UNKNOWN",
+    "shadow_status": "SHADOW_RECONCILED",
+    "status": "STEP179_V5_DAILY_OPERATION_OK",
+    "telegram_real_send": false,
+    "worker_written_events": 7
+  },
+  "summary_status": "STEP179_V5_DAILY_OPERATION_OK",
+  "telegram_real_send": false,
+  "telegram_status": "V5_TELEGRAM_DAILY_SUMMARY_DRY_RUN"
+}

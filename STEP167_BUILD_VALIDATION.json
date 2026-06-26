@@ -1,0 +1,24 @@
+{
+  "step": "167",
+  "name": "telegram_send_approval_production_cutover",
+  "status": "PASSED",
+  "pytest": "61 passed",
+  "validated_runners": [
+    "python run_step165_daily_operation.py",
+    "python run_step166_production_readiness_validation.py",
+    "python run_step166_daily_operation_production_check.py",
+    "python run_step167_telegram_approval_validation.py",
+    "python run_step167_production_cutover_check.py"
+  ],
+  "new_outputs": [
+    "storage/latest/telegram_send_approval_status.json",
+    "storage/latest/production_cutover_checklist.json"
+  ],
+  "safe_defaults": {
+    "TELEGRAM_DELIVERY_MODE": "dry_run",
+    "TELEGRAM_SEND_APPROVED": "false",
+    "TELEGRAM_SEND_REQUIRE_PRODUCTION_READY": "true",
+    "LIVE_TRADING_ENABLED": "false"
+  },
+  "generated_at_utc": "2026-06-25T02:48:20.030100+00:00"
+}

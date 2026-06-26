@@ -1,0 +1,51 @@
+{
+  "total_trades": 18,
+  "win_rate": 0.2777777777777778,
+  "profit_factor": 0.442341133523068,
+  "total_return_pct": -7.780171761506138,
+  "max_drawdown_pct": -9.515159813916863,
+  "expectancy_r": -0.44306276868117905,
+  "average_r": -0.443062768681179,
+  "average_win_r": 1.2556466818130236,
+  "average_loss_r": -1.0964125573327954,
+  "consecutive_losses": 9,
+  "by_side": {
+    "LONG": {
+      "trades": 17,
+      "win_rate": 0.29411764705882354,
+      "avg_r": -0.4062992053291432,
+      "pnl": -671.2128415840311
+    },
+    "SHORT": {
+      "trades": 1,
+      "win_rate": 0.0,
+      "avg_r": -1.0680433456657883,
+      "pnl": -106.80433456657883
+    }
+  },
+  "by_regime": {
+    "RANGE": {
+      "trades": 1,
+      "win_rate": 0.0,
+      "avg_r": -1.088986295710974,
+      "pnl": -106.22460363131928
+    },
+    "TREND_DOWN": {
+      "trades": 1,
+      "win_rate": 0.0,
+      "avg_r": -1.0680433456657883,
+      "pnl": -106.80433456657883
+    },
+    "TREND_UP": {
+      "trades": 16,
+      "win_rate": 0.3125,
+      "avg_r": -0.3636312621802788,
+      "pnl": -564.9882379527119
+    }
+  },
+  "tp1_hit_rate": 0.2777777777777778,
+  "breakeven_stop_rate": 0.2222222222222222,
+  "source": "price_data_binance_tradingview",
+  "exchange": "extended",
+  "settlement_asset": "USDC"
+}
