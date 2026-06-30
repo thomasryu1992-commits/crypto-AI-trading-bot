@@ -1,9 +1,0 @@
-{
-  "name": "SCHEDULER_FAILURE_ALERT_PAYLOAD",
-  "alert_required": false,
-  "delivery_mode": "dry_run",
-  "telegram_enabled": false,
-  "message": "[Crypto AI System Production Readiness]\nStatus: READY\nGenerated: 2026-06-25T02:59:53.898820+00:00\nNo recovery action required.",
-  "storage_dir": "/mnt/data/step168_work/crypto_ai_system_step167_telegram_send_approval_cutover/storage",
-  "timestamp_utc": "2026-06-25T02:59:53.898883+00:00"
-}

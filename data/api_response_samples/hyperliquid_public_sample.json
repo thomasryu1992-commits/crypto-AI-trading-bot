@@ -1,4 +1,0 @@
-{
-  "universe": [{"name": "BTC", "szDecimals": 5}],
-  "assetCtxs": [{"coin": "BTC", "markPx": "107500.2", "midPx": "107500.0", "openInterest": "12345.6"}]
-}

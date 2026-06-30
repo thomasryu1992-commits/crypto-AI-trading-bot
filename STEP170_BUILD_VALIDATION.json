@@ -1,9 +1,0 @@
-{
-  "step": "Step170",
-  "name": "v4 Production Entry Gate",
-  "pytest": "76 passed",
-  "validation_runner": "STEP170_PRODUCTION_ENTRY_GATE_VALIDATION_OK",
-  "order_placement_enabled": false,
-  "order_intent_status": "CREATED",
-  "next_step": "Step171 Execution Adapter Base + Paper Multi-Venue"
-}

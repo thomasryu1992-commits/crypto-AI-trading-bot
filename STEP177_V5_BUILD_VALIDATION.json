@@ -1,9 +1,0 @@
-{
-  "approved_live_auto_applied": false,
-  "candidate_count": 1,
-  "performance_count": 1,
-  "promotion_decision": "approved_live",
-  "report_path": "data/feedback/daily_strategy_feedback_report.md",
-  "status": "STEP177_STRATEGY_FEEDBACK_VALIDATION_OK",
-  "telegram_sent": false
-}

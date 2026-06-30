@@ -1,6 +1,0 @@
-{
-  "peggedAssets": [
-    {"id": "tether", "symbol": "USDT", "name": "Tether", "circulating": {"peggedUSD": 112000000000}, "pegType": "peggedUSD"},
-    {"id": "usd-coin", "symbol": "USDC", "name": "USD Coin", "circulating": {"peggedUSD": 33000000000}, "pegType": "peggedUSD"}
-  ]
-}
