@@ -4,15 +4,22 @@ import csv
 import hashlib
 import json
 from dataclasses import asdict, dataclass, field
-from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List
 
 from crypto_ai_system.backtest.paper_signal_replay import (
     execute_paper_signal_replay,
 )
+from crypto_ai_system.trading.order_id_chain import (
+    ORDER_ID_CHAIN_VERSION,
+    decision_id_from_signal,
+    order_intent_id_from_payload,
+    chain_complete,
+)
+from crypto_ai_system.utils.audit import stable_id, utc_now_canonical
 
 STEP211_STATUS_OK = "STEP211_V5_PAPER_EXECUTION_DRY_RUN_BRIDGE_OK"
+STEP211_ID_CHAIN_VERSION = ORDER_ID_CHAIN_VERSION
 STEP211_VALIDATION_OK = "STEP211_V5_PAPER_EXECUTION_DRY_RUN_BRIDGE_VALIDATION_OK"
 
 ELIGIBLE_REPLAY_STATUSES = {
@@ -27,6 +34,13 @@ DEFAULT_DRY_RUN_NOTIONAL_USD = 100.0
 @dataclass
 class PaperDryRunOrderIntent:
     dry_run_order_intent_id: str
+    order_intent_id: str
+    decision_id: str
+    risk_gate_id: str
+    research_signal_id: str
+    profile_id: str
+    order_id_chain_version: str
+    order_id_chain_source: str
     idempotency_key: str
     source_event_id: str
     observation_id: str
@@ -124,7 +138,7 @@ class Step211PaperExecutionDryRunBridgeResult:
     summaries: List[Dict[str, Any]]
     sample_dry_run_order_intents: List[Dict[str, Any]]
     blocker_summary: Dict[str, int]
-    timestamp_utc: str = field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
+    timestamp_utc: str = field(default_factory=utc_now_canonical)
     result_sha256: str = ""
 
     def to_dict(self) -> Dict[str, Any]:
@@ -145,6 +159,7 @@ class Step211ValidationResult:
     dry_run_intents_present: bool
     idempotency_keys_unique: bool
     dry_run_bridge_created: bool
+    canonical_order_id_chain_complete: bool
     no_paper_order_execution: bool
     no_adapter_routing: bool
     no_shadow_execution: bool
@@ -161,7 +176,7 @@ class Step211ValidationResult:
 
 
 def _utc_now() -> str:
-    return datetime.now(timezone.utc).isoformat()
+    return utc_now_canonical()
 
 
 def _canonical_json(value: Any) -> str:
@@ -236,12 +251,103 @@ def _quantity_from_notional(entry_price: float) -> float:
     return round(DEFAULT_DRY_RUN_NOTIONAL_USD / entry_price, 8)
 
 
+def _source_research_signal_id(event: Dict[str, Any], summary: Dict[str, Any]) -> str:
+    existing = str(event.get("research_signal_id") or summary.get("research_signal_id") or "").strip()
+    if existing:
+        return existing
+    return stable_id(
+        "research_signal_backfill",
+        {
+            "source": "step211_step210_replay_backfill_review_only",
+            "observation_id": event.get("observation_id") or summary.get("observation_id"),
+            "registry_id": event.get("registry_id") or summary.get("registry_id"),
+            "comparison_group": event.get("comparison_group") or summary.get("comparison_group"),
+            "side": event.get("side") or summary.get("side"),
+        },
+        24,
+    )
+
+
+def _source_profile_id(event: Dict[str, Any], summary: Dict[str, Any]) -> str:
+    existing = str(event.get("profile_id") or summary.get("profile_id") or "").strip()
+    if existing:
+        return existing
+    return stable_id(
+        "profile_backfill",
+        {
+            "source": "step211_step210_replay_backfill_review_only",
+            "registry_id": event.get("registry_id") or summary.get("registry_id"),
+            "comparison_group": event.get("comparison_group") or summary.get("comparison_group"),
+            "permission_mode": event.get("permission_mode") or summary.get("permission_mode"),
+        },
+        24,
+    )
+
+
+def _source_decision_id(event: Dict[str, Any], summary: Dict[str, Any], research_signal_id: str, profile_id: str) -> str:
+    existing = str(event.get("decision_id") or summary.get("decision_id") or "").strip()
+    if existing:
+        return existing
+    return decision_id_from_signal(
+        {"research_signal_id": research_signal_id, "profile_id": profile_id, "entry_side": event.get("side") or summary.get("side")},
+        {
+            "side": event.get("side") or summary.get("side"),
+            "source_event_id": event.get("event_id"),
+            "observation_id": event.get("observation_id") or summary.get("observation_id"),
+            "created_from": "step271_step210_replay_backfill_decision",
+        },
+    )
+
+
+def _source_risk_gate_id(event: Dict[str, Any], summary: Dict[str, Any], decision_id: str, research_signal_id: str, profile_id: str) -> str:
+    existing = str(event.get("risk_gate_id") or summary.get("risk_gate_id") or "").strip()
+    if existing:
+        return existing
+    return stable_id(
+        "risk_gate",
+        {
+            "chain_version": STEP211_ID_CHAIN_VERSION,
+            "source": "step211_step210_replay_backfill_review_only",
+            "decision_id": decision_id,
+            "research_signal_id": research_signal_id,
+            "profile_id": profile_id,
+            "permission_mode": event.get("permission_mode") or summary.get("permission_mode"),
+        },
+        24,
+    )
+
+
 def _build_intent(event: Dict[str, Any], summary: Dict[str, Any]) -> PaperDryRunOrderIntent:
     entry_price = float(event.get("entry_price", 0.0))
     quantity = _quantity_from_notional(entry_price)
     key = _idempotency_key(event, summary)
+    research_signal_id = _source_research_signal_id(event, summary)
+    profile_id = _source_profile_id(event, summary)
+    decision_id = _source_decision_id(event, summary, research_signal_id, profile_id)
+    risk_gate_id = _source_risk_gate_id(event, summary, decision_id, research_signal_id, profile_id)
+    legacy_intent_id = _dry_run_order_intent_id(key, entry_price, quantity)
+    canonical_intent_payload = {
+        "dry_run_order_intent_id": legacy_intent_id,
+        "decision_id": decision_id,
+        "risk_gate_id": risk_gate_id,
+        "research_signal_id": research_signal_id,
+        "source_event_id": event.get("event_id", ""),
+        "observation_id": event.get("observation_id", ""),
+        "idempotency_key": key,
+        "side": event.get("side", summary.get("side", "")),
+        "entry_price": entry_price,
+        "quantity": quantity,
+    }
+    order_intent_id = order_intent_id_from_payload(canonical_intent_payload)
     return PaperDryRunOrderIntent(
-        dry_run_order_intent_id=_dry_run_order_intent_id(key, entry_price, quantity),
+        dry_run_order_intent_id=legacy_intent_id,
+        order_intent_id=order_intent_id,
+        decision_id=decision_id,
+        risk_gate_id=risk_gate_id,
+        research_signal_id=research_signal_id,
+        profile_id=profile_id,
+        order_id_chain_version=STEP211_ID_CHAIN_VERSION,
+        order_id_chain_source="source_research_signal_or_step210_replay_backfill_review_only",
         idempotency_key=key,
         source_event_id=str(event.get("event_id", "")),
         observation_id=str(event.get("observation_id", "")),
@@ -493,6 +599,7 @@ def validate_paper_execution_dry_run_bridge(root: str | Path) -> Step211Validati
         "dry_run_intents_present": int(payload.get("dry_run_intent_count", 0)) > 0 and bool(intents),
         "idempotency_keys_unique": bool(keys) and len(keys) == len(set(keys)),
         "dry_run_bridge_created": payload.get("paper_execution_dry_run_bridge_created") is True,
+        "canonical_order_id_chain_complete": bool(intents) and all(chain_complete(intent, through="order_intent") for intent in intents),
         "no_paper_order_execution": payload.get("paper_order_execution_enabled") is False
         and all(intent.get("execution_allowed") is False for intent in intents)
         and all(intent.get("paper_order_created") is False for intent in intents)

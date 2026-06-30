@@ -341,6 +341,51 @@ def extract_trade_permission(
     }
 
 
+
+def format_signed_score(value: Any) -> str:
+    try:
+        return f"{float(value):+.2f}"
+    except Exception:
+        return "-"
+
+
+def format_ratio_pct(value: Any) -> str:
+    try:
+        return f"{float(value) * 100:+.2f}%"
+    except Exception:
+        return "-"
+
+
+def extract_extra_data_summary(research_cycle_result: Dict[str, Any]) -> Dict[str, Any]:
+    research_cycle_result = research_cycle_result if isinstance(research_cycle_result, dict) else {}
+    signal = research_cycle_result.get("research_signal", {})
+    if not isinstance(signal, dict):
+        signal = {}
+    snapshot = research_cycle_result.get("snapshot", {})
+    if not isinstance(snapshot, dict):
+        snapshot = {}
+    features = signal.get("features", {})
+    if not isinstance(features, dict):
+        features = {}
+    components = signal.get("score_components", {})
+    if not isinstance(components, dict):
+        components = {}
+
+    return {
+        "binance_derivatives_score": first_non_empty(features.get("binance_derivatives_score"), snapshot.get("binance_derivatives_score"), default="-"),
+        "exchange_flow_score": first_non_empty(features.get("exchange_flow_score"), snapshot.get("exchange_flow_score"), default="-"),
+        "etf_flow_score": first_non_empty(features.get("etf_flow_score"), snapshot.get("etf_flow_score"), default="-"),
+        "stablecoin_liquidity_score": first_non_empty(features.get("stablecoin_liquidity_score"), snapshot.get("stablecoin_liquidity_score"), default="-"),
+        "exchange_netflow_zscore_30d": first_non_empty(features.get("exchange_netflow_zscore_30d"), snapshot.get("exchange_netflow_zscore_30d"), default="-"),
+        "etf_flow_5d": first_non_empty(features.get("etf_flow_5d"), snapshot.get("etf_flow_5d_sum"), default="-"),
+        "stablecoin_supply_change_7d": first_non_empty(features.get("stablecoin_supply_change_7d"), snapshot.get("stablecoin_total_mcap_7d_change"), default="-"),
+        "score_derivatives": first_non_empty(components.get("derivatives"), snapshot.get("score_derivatives"), default="-"),
+        "score_exchange_flow": first_non_empty(components.get("exchange_flow"), snapshot.get("score_exchange_flow"), default="-"),
+        "score_etf_flow": first_non_empty(components.get("etf_flow"), snapshot.get("score_etf_flow"), default="-"),
+        "score_stablecoin_liquidity": first_non_empty(components.get("stablecoin_liquidity"), snapshot.get("score_stablecoin_liquidity"), default="-"),
+        "score_risk": first_non_empty(components.get("risk"), snapshot.get("score_risk"), default="-"),
+    }
+
 def _format_list_for_telegram(values: Any) -> str:
     if not values:
         return "-"
@@ -464,6 +509,7 @@ def build_daily_telegram_message(
 
     signal_quality = extract_signal_quality(signal_quality_report)
     calibration_advice = extract_calibration_advice(signal_calibration_advice)
+    extra_data = extract_extra_data_summary(research_cycle_result)
 
     message_lines = [
         "[Crypto AI Daily Report]",
@@ -481,6 +527,15 @@ def build_daily_telegram_message(
         f"Confidence: {format_confidence(signal_confidence)}",
         f"Position Opened: {format_bool(position_opened)}",
         f"Mode: {paper_mode}",
+        "",
+        "[Extra Data Summary]",
+        f"Derivatives Score: {format_signed_score(extra_data['binance_derivatives_score'])}",
+        f"Exchange Flow Score: {format_signed_score(extra_data['exchange_flow_score'])}",
+        f"ETF Flow Score: {format_signed_score(extra_data['etf_flow_score'])}",
+        f"Stablecoin Liquidity Score: {format_signed_score(extra_data['stablecoin_liquidity_score'])}",
+        f"Exchange Netflow Z 30D: {format_signed_score(extra_data['exchange_netflow_zscore_30d'])}",
+        f"ETF Flow 5D: {extra_data['etf_flow_5d']}",
+        f"Stablecoin Supply 7D: {format_ratio_pct(extra_data['stablecoin_supply_change_7d'])}",
         "",
         "[Trade Permission]",
         f"Gate Applied: {format_bool(trade_permission['applied'])}",

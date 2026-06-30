@@ -1,3 +1,8 @@
+
+from scripts.common import bootstrap
+
+bootstrap()
+
 from pathlib import Path
 
 from crypto_ai_system.execution.paper_execution_dry_run_bridge import (

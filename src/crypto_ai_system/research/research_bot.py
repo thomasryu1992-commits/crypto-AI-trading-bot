@@ -9,7 +9,7 @@ from crypto_ai_system.analysis.market_condition import classify_market_condition
 from crypto_ai_system.analysis.market_report import render_market_report
 from crypto_ai_system.analysis.score_engine import ScoreEngine
 from crypto_ai_system.features.feature_store import build_feature_frame, latest_feature_snapshot
-from crypto_ai_system.features.research_feature_matrix import build_research_feature_matrices
+from crypto_ai_system.features.research_feature_matrix import build_feature_store_manifest, build_research_feature_matrices
 from crypto_ai_system.data.price_data_loader import build_multi_timeframe_context
 from crypto_ai_system.research.research_signal_builder import build_research_signal
 
@@ -51,8 +51,12 @@ class ResearchBot:
     def analyze(self, ohlcv: pd.DataFrame, derivatives: pd.DataFrame, mark=None, index=None, orderbook=None, source: str | None = None) -> ResearchResult:
         base_features = build_feature_frame(ohlcv, derivatives, self.cfg, mark=mark, index=index, orderbook=orderbook)
         additional_feature_frames = {}
+        data_snapshot_manifest = {}
+        optional_data_health = {}
         if isinstance(orderbook, dict):
             additional_feature_frames = orderbook.get('additional_feature_frames') or {}
+            data_snapshot_manifest = orderbook.get('data_snapshot_manifest') or {}
+            optional_data_health = orderbook.get('optional_data_health') or data_snapshot_manifest.get('optional_data_health', {})
         matrices = build_research_feature_matrices(base_features, additional_feature_frames, self.cfg)
         features = matrices.get('live', pd.DataFrame())
         backtest_features = matrices.get('backtest', pd.DataFrame())
@@ -60,7 +64,22 @@ class ResearchBot:
         self.latest_feature_matrix = scored
         self.latest_feature_matrix_live = scored
         self.latest_feature_matrix_backtest = self.score_engine.score_frame(backtest_features) if not backtest_features.empty else pd.DataFrame()
+        feature_snapshot_manifest = build_feature_store_manifest(
+            scored,
+            data_snapshot_manifest=data_snapshot_manifest,
+        ) if not scored.empty else {}
         snapshot = latest_feature_snapshot(scored)
+        if feature_snapshot_manifest:
+            snapshot['feature_snapshot_manifest'] = feature_snapshot_manifest
+            snapshot['feature_snapshot_id'] = feature_snapshot_manifest.get('feature_snapshot_id')
+            snapshot['feature_matrix_sha256'] = feature_snapshot_manifest.get('feature_matrix_sha256')
+            snapshot['source_bundle_sha256'] = feature_snapshot_manifest.get('source_bundle_sha256')
+            snapshot['data_snapshot_id'] = feature_snapshot_manifest.get('data_snapshot_id')
+            snapshot['data_snapshot_manifest_sha256'] = feature_snapshot_manifest.get('data_snapshot_manifest_sha256')
+            snapshot['optional_data_health'] = feature_snapshot_manifest.get('optional_data_health', {})
+            snapshot['missing_optional_source_count'] = feature_snapshot_manifest.get('missing_optional_source_count')
+            snapshot['stale_optional_source_count'] = feature_snapshot_manifest.get('stale_optional_source_count')
+            snapshot['live_candidate_eligible'] = feature_snapshot_manifest.get('live_candidate_eligible')
         if source:
             snapshot['data_source'] = source
             snapshot['source'] = source
@@ -73,6 +92,14 @@ class ResearchBot:
         snapshot['mtf_bias'] = price_context.get('bias', snapshot.get('mtf_bias', 'UNKNOWN'))
         snapshot['mtf_available'] = price_context.get('available', snapshot.get('mtf_available', False))
         snapshot['data_freshness_sec'] = _data_freshness_sec(snapshot.get('timestamp'))
+        if data_snapshot_manifest:
+            snapshot['data_snapshot_id'] = data_snapshot_manifest.get('data_snapshot_id')
+            snapshot['data_snapshot_manifest_sha256'] = data_snapshot_manifest.get('data_snapshot_sha256')
+            snapshot['source_bundle_sha256'] = data_snapshot_manifest.get('source_bundle_sha256')
+            snapshot['optional_data_health'] = optional_data_health
+            snapshot['missing_optional_source_count'] = data_snapshot_manifest.get('missing_optional_source_count')
+            snapshot['stale_optional_source_count'] = data_snapshot_manifest.get('stale_optional_source_count')
+            snapshot['live_candidate_eligible'] = data_snapshot_manifest.get('live_candidate_eligible')
 
         condition = classify_market_condition(snapshot).to_dict()
         snapshot.update({

@@ -4,6 +4,10 @@ from dataclasses import asdict, dataclass, field
 from typing import Any
 
 
+RESEARCH_SIGNAL_V2_VERSION = 'research_signal_v2_step259_weight_calibration_permission_distribution'
+RESEARCH_SIGNAL_LINEAGE_VERSION = 'research_signal_lineage_step268_auditable_chain'
+
+
 @dataclass
 class ResearchSignal:
     signal_id: str
@@ -26,17 +30,9 @@ class ResearchSignal:
     mtf_bias: str
     mtf_alignment_score: float
 
-    preferred_venue: str | None = None
-    backup_venue: str | None = None
-    venue_rank: list[dict[str, Any]] = field(default_factory=list)
-    venue_health_score: float = 0.0
-    exchange_execution_score: float = 0.0
-    venue_block_reasons: dict[str, list[str]] = field(default_factory=dict)
-    venue_execution_allowed: bool = True
-
-    entry_side: str = 'FLAT'
-    entry_allowed: bool = False
-    entry_confidence: float = 0.0
+    entry_side: str
+    entry_allowed: bool
+    entry_confidence: float
     block_reasons: list[str] = field(default_factory=list)
 
     score_components: dict[str, Any] = field(default_factory=dict)
@@ -45,7 +41,17 @@ class ResearchSignal:
     price_context: dict[str, Any] = field(default_factory=dict)
     scenarios: dict[str, Any] = field(default_factory=dict)
     snapshot: dict[str, Any] = field(default_factory=dict)
-    version: str = 'research_signal_v2_step169_venue_extension'
+    research_signal_id: str | None = None
+    signal_version: str = RESEARCH_SIGNAL_LINEAGE_VERSION
+    profile_id: str | None = None
+    profile_version: str | None = None
+    config_version: str | None = None
+    data_snapshot_id: str | None = None
+    feature_snapshot_id: str | None = None
+    feature_matrix_sha256: str | None = None
+    source_bundle_sha256: str | None = None
+    created_at_utc: str | None = None
+    version: str = RESEARCH_SIGNAL_V2_VERSION
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)

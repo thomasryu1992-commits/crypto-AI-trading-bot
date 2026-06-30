@@ -19,6 +19,28 @@ from crypto_ai_system.storage.jsonl import append_jsonl
 from crypto_ai_system.storage.paths import ensure_storage_dirs
 
 
+
+def _active_fallback_profile(cfg: AppConfig) -> dict[str, Any]:
+    profiles = cfg.get('fallback_data_profiles.profiles', {}) or {}
+    profile_id = str(cfg.get('data.fallback_profile', cfg.get('fallback_data_profiles.default_profile', 'price_data_research')))
+    profile = dict(profiles.get(profile_id, {}) or {})
+    if not profile:
+        profile = {
+            'profile_id': profile_id,
+            'source': profile_id,
+            'role': 'RESEARCH_BACKTEST_ONLY',
+            'allow_live_execution': False,
+            'allow_paper_order_execution': False,
+            'use_for_ohlcv': True,
+            'use_for_derivatives_proxy': True,
+        }
+    profile.setdefault('profile_id', profile_id)
+    profile.setdefault('role', 'RESEARCH_BACKTEST_ONLY')
+    profile.setdefault('allow_live_execution', False)
+    profile.setdefault('allow_paper_order_execution', False)
+    return profile
+
+
 def _try_collect_extended(cfg: AppConfig, limit: int) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, pd.DataFrame, dict, str]:
     market = get_market_identity(cfg)
     client = ExtendedClient.from_config(cfg)
@@ -96,6 +118,7 @@ def collect_extended_market_bundle(cfg: AppConfig) -> Tuple[pd.DataFrame, pd.Dat
     limit = int(cfg.get('data.limit', 500))
     allow_fallback = bool(cfg.get('data.allow_sample_fallback', True))
     use_coinalyze = bool(cfg.get('data.use_coinalyze_enrichment', True)) and bool(cfg.get('coinalyze.enabled', True))
+    fallback_profile = _active_fallback_profile(cfg)
     contract_reports: list[dict[str, Any]] = []
 
     try:
@@ -106,7 +129,7 @@ def collect_extended_market_bundle(cfg: AppConfig) -> Tuple[pd.DataFrame, pd.Dat
             raise
 
         price_bundle = load_price_history_bundle(cfg)
-        use_price_fallback = bool(cfg.get('price_data.use_as_fallback_for_ohlcv', True))
+        use_price_fallback = bool(cfg.get('price_data.use_as_fallback_for_ohlcv', True)) and bool(fallback_profile.get('use_for_ohlcv', True))
         price_ohlcv = select_primary_ohlcv_from_price_bundle(cfg, price_bundle) if use_price_fallback else pd.DataFrame()
 
         if not price_ohlcv.empty:
@@ -126,13 +149,19 @@ def collect_extended_market_bundle(cfg: AppConfig) -> Tuple[pd.DataFrame, pd.Dat
                 'spread_bps': 4.0,
                 'source': 'price_data_proxy',
             }
-            source = 'price_data_binance_tradingview'
+            source = str(fallback_profile.get('source') or 'price_data_binance_tradingview')
+            orderbook['fallback_profile_id'] = fallback_profile.get('profile_id')
+            orderbook['fallback_profile_role'] = fallback_profile.get('role')
+            orderbook['fallback_allows_live_execution'] = bool(fallback_profile.get('allow_live_execution', False))
             append_jsonl(paths['logs'] / 'event_log.jsonl', {
                 'type': 'data_collect_fallback',
                 'source': source,
                 'reason': str(exc),
                 'rows': len(ohlcv),
                 'price_timeframes_loaded': sorted(price_bundle.keys()),
+                'fallback_profile_id': fallback_profile.get('profile_id'),
+                'fallback_profile_role': fallback_profile.get('role'),
+                'fallback_allows_live_execution': bool(fallback_profile.get('allow_live_execution', False)),
             })
         else:
             ohlcv = generate_mock_ohlcv(symbol=market.canonical_symbol, timeframe=market.timeframe, periods=limit)
@@ -141,7 +170,11 @@ def collect_extended_market_bundle(cfg: AppConfig) -> Tuple[pd.DataFrame, pd.Dat
             derivatives = generate_mock_derivatives(ohlcv)
             orderbook = {'bid_price': float(ohlcv.iloc[-1]['close']) * 0.9998, 'ask_price': float(ohlcv.iloc[-1]['close']) * 1.0002, 'spread_bps': 4.0, 'source': 'sample_proxy'}
             source = 'sample_extended'
-            append_jsonl(paths['logs'] / 'event_log.jsonl', {'type': 'data_collect_fallback', 'source': 'sample_extended', 'reason': str(exc), 'rows': len(ohlcv)})
+            sample_profile = dict((cfg.get('fallback_data_profiles.profiles.sample_extended_research', {}) or {}))
+            orderbook['fallback_profile_id'] = sample_profile.get('profile_id', 'sample_extended_research')
+            orderbook['fallback_profile_role'] = sample_profile.get('role', 'RESEARCH_BACKTEST_ONLY')
+            orderbook['fallback_allows_live_execution'] = bool(sample_profile.get('allow_live_execution', False))
+            append_jsonl(paths['logs'] / 'event_log.jsonl', {'type': 'data_collect_fallback', 'source': 'sample_extended', 'reason': str(exc), 'rows': len(ohlcv), 'fallback_profile_id': sample_profile.get('profile_id', 'sample_extended_research'), 'fallback_profile_role': sample_profile.get('role', 'RESEARCH_BACKTEST_ONLY'), 'fallback_allows_live_execution': bool(sample_profile.get('allow_live_execution', False))})
 
     ohlcv, report = validate_ohlcv(ohlcv, name=f'{source}_ohlcv')
     contract_reports.append(report.to_dict())

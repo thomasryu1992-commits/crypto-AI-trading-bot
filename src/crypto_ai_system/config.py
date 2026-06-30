@@ -31,6 +31,37 @@ def _to_bool(value: Any) -> bool:
     return str(value).strip().lower() in {'1', 'true', 'yes', 'y', 'on'}
 
 
+
+def _load_fallback_profiles(root: Path) -> Dict[str, Any]:
+    """Load optional fallback data profile definitions.
+
+    Fallback profiles are intentionally separated from the main runtime settings so
+    synthetic/local fallback data cannot be confused with live execution data.
+    Missing profile files keep backward-compatible defaults.
+    """
+    profile_path = root / 'config' / 'fallback_data_profiles.yaml'
+    if not profile_path.exists():
+        return {
+            'profiles': {},
+            'default_profile': 'price_data_research',
+            'loaded': False,
+            'path': str(profile_path),
+        }
+    data = yaml.safe_load(profile_path.read_text(encoding='utf-8')) or {}
+    if not isinstance(data, dict):
+        data = {}
+    profiles = data.get('profiles') or {}
+    if not isinstance(profiles, dict):
+        profiles = {}
+    default_profile = str(data.get('default_profile') or 'price_data_research')
+    return {
+        'profiles': profiles,
+        'default_profile': default_profile,
+        'loaded': True,
+        'path': str(profile_path),
+    }
+
+
 def load_config(project_root: str | Path | None = None) -> AppConfig:
     root = Path(project_root or Path.cwd()).resolve()
     env_path = root / '.env'
@@ -41,7 +72,12 @@ def load_config(project_root: str | Path | None = None) -> AppConfig:
         raise FileNotFoundError(f'Missing settings file: {settings_path}')
     settings = yaml.safe_load(settings_path.read_text(encoding='utf-8')) or {}
 
+    fallback_profiles = _load_fallback_profiles(root)
+    settings['fallback_data_profiles'] = fallback_profiles
+
     data = settings.setdefault('data', {})
+    data['fallback_profile'] = os.getenv('FALLBACK_DATA_PROFILE', data.get('fallback_profile', fallback_profiles.get('default_profile', 'price_data_research')))
+    data['fallback_profiles_path'] = fallback_profiles.get('path')
     data['exchange'] = os.getenv('DEFAULT_EXCHANGE', data.get('exchange', 'extended'))
     data['canonical_symbol'] = os.getenv('DEFAULT_CANONICAL_SYMBOL', data.get('canonical_symbol', 'BTC-PERP'))
     data['exchange_market'] = os.getenv('DEFAULT_EXCHANGE_MARKET', data.get('exchange_market', 'BTC-USD'))
@@ -106,75 +142,5 @@ def load_config(project_root: str | Path | None = None) -> AppConfig:
     safety = settings.setdefault('safety', {})
     safety['live_trading_enabled'] = _to_bool(os.getenv('LIVE_TRADING_ENABLED', safety.get('live_trading_enabled', False)))
     safety['testnet_signed_order_enabled'] = _to_bool(os.getenv('TESTNET_SIGNED_ORDER_ENABLED', safety.get('testnet_signed_order_enabled', False)))
-
-    venue = settings.setdefault('venue', {})
-    venues_raw = os.getenv('SUPPORTED_EXECUTION_VENUES')
-    if venues_raw:
-        venue['supported_execution_venues'] = [x.strip().lower() for x in venues_raw.split(',') if x.strip()]
-    venue['schema_enabled'] = _to_bool(os.getenv('VENUE_SCHEMA_ENABLED', venue.get('schema_enabled', True)))
-    venue['default_execution_venue'] = os.getenv('DEFAULT_EXECUTION_VENUE', venue.get('default_execution_venue', 'extended'))
-
-    venue_policy = venue.setdefault('source_policy', {})
-    venue_policy['price_csv_live_order_source_allowed'] = _to_bool(os.getenv('PRICE_CSV_LIVE_ORDER_SOURCE_ALLOWED', venue_policy.get('price_csv_live_order_source_allowed', False)))
-    venue_policy['sample_live_order_source_allowed'] = _to_bool(os.getenv('SAMPLE_LIVE_ORDER_SOURCE_ALLOWED', venue_policy.get('sample_live_order_source_allowed', False)))
-    venue_policy['fallback_live_order_source_allowed'] = _to_bool(os.getenv('FALLBACK_LIVE_ORDER_SOURCE_ALLOWED', venue_policy.get('fallback_live_order_source_allowed', False)))
-    venue_policy['optional_research_collectors_live_order_source_allowed'] = _to_bool(os.getenv('OPTIONAL_RESEARCH_COLLECTORS_LIVE_ORDER_SOURCE_ALLOWED', venue_policy.get('optional_research_collectors_live_order_source_allowed', False)))
-
-    venue_health = venue.setdefault('health', {})
-    venue_health['max_source_freshness_sec'] = float(os.getenv('VENUE_HEALTH_MAX_SOURCE_FRESHNESS_SEC', venue_health.get('max_source_freshness_sec', 180)))
-    venue_health['max_orderbook_age_sec'] = float(os.getenv('VENUE_HEALTH_MAX_ORDERBOOK_AGE_SEC', venue_health.get('max_orderbook_age_sec', 30)))
-    venue_health['max_websocket_lag_sec'] = float(os.getenv('VENUE_HEALTH_MAX_WEBSOCKET_LAG_SEC', venue_health.get('max_websocket_lag_sec', 10)))
-    venue_health['max_last_trade_age_sec'] = float(os.getenv('VENUE_HEALTH_MAX_LAST_TRADE_AGE_SEC', venue_health.get('max_last_trade_age_sec', 30)))
-    venue_health['max_spread_bps'] = float(os.getenv('VENUE_HEALTH_MAX_SPREAD_BPS', venue_health.get('max_spread_bps', 5)))
-    venue_health['min_depth_notional'] = float(os.getenv('VENUE_HEALTH_MIN_DEPTH_NOTIONAL', venue_health.get('min_depth_notional', 10000)))
-
-    production_gate = settings.setdefault('production_entry_gate', {})
-    production_gate['enabled'] = _to_bool(os.getenv('PRODUCTION_ENTRY_GATE_ENABLED', production_gate.get('enabled', True)))
-    production_gate['max_price_divergence_bps'] = float(os.getenv('PRODUCTION_ENTRY_GATE_MAX_PRICE_DIVERGENCE_BPS', production_gate.get('max_price_divergence_bps', 15)))
-    production_gate['max_daily_loss_pct'] = float(os.getenv('PRODUCTION_ENTRY_GATE_MAX_DAILY_LOSS_PCT', production_gate.get('max_daily_loss_pct', 3.0)))
-    production_gate['max_open_positions'] = int(os.getenv('PRODUCTION_ENTRY_GATE_MAX_OPEN_POSITIONS', production_gate.get('max_open_positions', 1)))
-    production_gate['max_consecutive_losses'] = int(os.getenv('PRODUCTION_ENTRY_GATE_MAX_CONSECUTIVE_LOSSES', production_gate.get('max_consecutive_losses', 3)))
-    production_gate['max_leverage'] = float(os.getenv('PRODUCTION_ENTRY_GATE_MAX_LEVERAGE', production_gate.get('max_leverage', 3.0)))
-
-    standx = venue.setdefault('standx', {})
-    standx['dusd_max_peg_deviation_pct'] = float(os.getenv('STANDX_DUSD_MAX_PEG_DEVIATION_PCT', standx.get('dusd_max_peg_deviation_pct', 0.50)))
-    standx['dusd_min_available_balance'] = float(os.getenv('STANDX_DUSD_MIN_AVAILABLE_BALANCE', standx.get('dusd_min_available_balance', 0)))
-
-
-    # Step172 v5 Hot/Cold Path settings
-    event_bus = settings.setdefault('event_bus', {})
-    event_bus['backend'] = os.getenv('EVENT_BUS_BACKEND', event_bus.get('backend', 'local_jsonl'))
-    event_bus['local_jsonl_path'] = os.getenv('EVENT_BUS_LOCAL_JSONL_PATH', event_bus.get('local_jsonl_path', 'data/events/hot_path_events.jsonl'))
-    event_bus['dead_letter_path'] = os.getenv('EVENT_BUS_DEAD_LETTER_PATH', event_bus.get('dead_letter_path', 'data/events/dead_letter.jsonl'))
-    event_bus['redis_stream_name'] = os.getenv('EVENT_BUS_REDIS_STREAM_NAME', event_bus.get('redis_stream_name', 'crypto_ai_events'))
-    event_bus['publish_timeout_ms'] = float(os.getenv('EVENT_BUS_PUBLISH_TIMEOUT_MS', event_bus.get('publish_timeout_ms', 20)))
-
-    hot_path = settings.setdefault('hot_path', {})
-    hot_path['enabled'] = _to_bool(os.getenv('HOT_PATH_ENABLED', hot_path.get('enabled', True)))
-    hot_path['allow_live_execution'] = _to_bool(os.getenv('HOT_PATH_ALLOW_LIVE_EXECUTION', hot_path.get('allow_live_execution', False)))
-    hot_path['total_hot_path_budget_ms'] = float(os.getenv('HOT_PATH_TOTAL_BUDGET_MS', hot_path.get('total_hot_path_budget_ms', 300)))
-    hot_path['publish_events'] = _to_bool(os.getenv('HOT_PATH_PUBLISH_EVENTS', hot_path.get('publish_events', True)))
-
-    cold_path = settings.setdefault('cold_path', {})
-    cold_path['enabled'] = _to_bool(os.getenv('COLD_PATH_ENABLED', cold_path.get('enabled', True)))
-    cold_path['store_dir'] = os.getenv('COLD_PATH_STORE_DIR', cold_path.get('store_dir', 'data/stores'))
-    cold_path['worker_batch_size'] = int(os.getenv('COLD_PATH_WORKER_BATCH_SIZE', cold_path.get('worker_batch_size', 500)))
-
-    # Step175 v5 StandX AuthDaemon settings
-    standx_auth = settings.setdefault('standx_auth', {})
-    standx_auth['enabled'] = _to_bool(os.getenv('STANDX_AUTH_ENABLED', standx_auth.get('enabled', False)))
-    standx_auth['refresh_before_expiry_ratio'] = float(os.getenv('STANDX_AUTH_REFRESH_BEFORE_EXPIRY_RATIO', standx_auth.get('refresh_before_expiry_ratio', 0.75)))
-    standx_auth['min_token_ttl_sec_for_order'] = float(os.getenv('STANDX_AUTH_MIN_TOKEN_TTL_SEC_FOR_ORDER', standx_auth.get('min_token_ttl_sec_for_order', 60)))
-    standx_auth['adapter_refresh_allowed'] = _to_bool(os.getenv('STANDX_AUTH_ADAPTER_REFRESH_ALLOWED', standx_auth.get('adapter_refresh_allowed', False)))
-    standx_auth['token_missing_behavior'] = os.getenv('STANDX_AUTH_TOKEN_MISSING_BEHAVIOR', standx_auth.get('token_missing_behavior', 'block_order'))
-    standx_auth['refresh_failure_behavior'] = os.getenv('STANDX_AUTH_REFRESH_FAILURE_BEHAVIOR', standx_auth.get('refresh_failure_behavior', 'mark_venue_degraded'))
-    standx_auth['token_cache_source'] = os.getenv('STANDX_AUTH_TOKEN_CACHE_SOURCE', standx_auth.get('token_cache_source', 'memory'))
-
-
-    # Step185 v5 Venue Control Gate settings
-    venue_control = settings.setdefault('venue_control', {})
-    venue_control['enabled'] = _to_bool(os.getenv('VENUE_CONTROL_ENABLED', venue_control.get('enabled', True)))
-    venue_control['status_path'] = os.getenv('VENUE_CONTROL_STATUS_PATH', venue_control.get('status_path', 'storage/latest/venue_control_status.json'))
-    venue_control['fail_closed_on_corrupt_file'] = _to_bool(os.getenv('VENUE_CONTROL_FAIL_CLOSED_ON_CORRUPT_FILE', venue_control.get('fail_closed_on_corrupt_file', True)))
 
     return AppConfig(root=root, settings=settings)

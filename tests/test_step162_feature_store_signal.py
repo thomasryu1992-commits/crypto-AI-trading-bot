@@ -27,7 +27,7 @@ def test_research_feature_matrix_asof_merges_extra_data() -> None:
     assert matrix['etf_flow_score'].iloc[-1] == 0.5
     assert 'stablecoin_liquidity_score' in matrix.columns
     assert matrix['stablecoin_liquidity_score'].iloc[-1] == 0.0
-    assert matrix['feature_matrix_version'].iloc[-1] == 'step162_2_timestamp_safe_feature_matrix'
+    assert matrix['feature_matrix_version'].iloc[-1] == 'step259_weight_calibration_permission_distribution_matrix'
 
 
 def test_research_signal_v2_allows_reduced_risk_permission() -> None:
@@ -61,7 +61,7 @@ def test_research_signal_v2_allows_reduced_risk_permission() -> None:
         'stablecoin_liquidity_score': 0.10,
     }
     signal = build_research_signal(snapshot, {'final_condition': 'BULLISH_TREND_OPPORTUNITY'}, cfg, source='extended')
-    assert signal['version'] == 'research_signal_v2_step169_venue_extension'
+    assert signal['version'] == 'research_signal_v2_step259_weight_calibration_permission_distribution'
     assert signal['entry_side'] == 'LONG'
     assert signal['entry_allowed'] is True
     assert signal['trade_permission']['allow_long'] is True

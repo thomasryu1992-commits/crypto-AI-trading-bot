@@ -1,0 +1,68 @@
+name: review-only-chain-validation
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dev dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-dev.txt
+          python -m pip install -e ".[dev]"
+      - name: Compile
+        run: python -m compileall -q src config tests
+      - name: Step280 chunked full regression
+        run: python scripts/run_step280_full_regression.py --durations 10
+
+      - name: Step258-282 and Step286 focused regression
+        run: |
+          # Compatibility marker: tests/test_step280_*.py tests/test_step281_*.py tests/test_step282_*.py tests/test_step286_*.py
+          python -m pytest -q tests/test_step258_*.py tests/test_step259_*.py tests/test_step260_*.py tests/test_step261_*.py tests/test_step262_*.py tests/test_step263_*.py tests/test_step264_*.py tests/test_step265_*.py tests/test_step266_*.py tests/test_step267_*.py tests/test_step268_*.py tests/test_step269_*.py tests/test_step270_*.py tests/test_step271_*.py tests/test_step272_*.py tests/test_step273_*.py tests/test_step274_*.py tests/test_step275_*.py tests/test_step276_*.py tests/test_step277_*.py tests/test_step278_*.py tests/test_step279_*.py tests/test_step280_*.py tests/test_step281_*.py tests/test_step282_*.py tests/test_step283_*.py tests/test_step284_*.py tests/test_step285_*.py tests/test_step286_*.py
+      - name: Step209-237 chain smoke
+        run: python run_step209_237_v5_chain_bootstrap.py
+      - name: Step237 direct runner smoke
+        run: python run_step237_v5_enablement_submit_dry_run_review.py
+      - name: Legacy root package boundary audit
+        run: python scripts/audit_legacy_root_packages.py --fail-on-unmarked-legacy-init
+      - name: Legacy root import retirement plan
+        run: python scripts/plan_legacy_root_import_retirement.py
+      - name: Step241 import rewrite candidate report
+        run: python scripts/report_step241_import_rewrite_candidates.py
+      - name: Step242 manual mapping review
+        run: python scripts/review_legacy_root_manual_mappings.py
+      - name: Step243 canonical port plan
+        run: python scripts/plan_canonical_ports_for_root_only_features.py
+      - name: Step244 canonical port batch 1 report
+        run: python scripts/report_step244_canonical_port_batch1.py
+      - name: Step245 canonical port batch 2 report
+        run: python scripts/report_step245_canonical_port_batch2.py
+      - name: Step246 canonical port batch 3 report
+        run: python scripts/report_step246_canonical_port_batch3.py
+      - name: Step247 canonical port batch 4 report
+        run: python scripts/report_step247_canonical_port_batch4.py
+      - name: Step248 canonical port batch 5 report
+        run: python scripts/report_step248_canonical_port_batch5.py
+      - name: Step249 execution reconciler canonical port report
+        run: python scripts/report_step249_execution_reconciler_port.py
+      - name: Step250 research engine canonical port report
+        run: python scripts/report_step250_research_engine_port.py
+      - name: Step251 trading cycle canonical port report
+        run: python scripts/report_step251_trading_cycle_port.py
+      - name: Step252 thin wrapper conversion plan
+        run: python scripts/plan_thin_wrapper_conversion.py
+      - name: Step253 thin wrapper batch 1 report
+        run: python scripts/report_step253_thin_wrapper_batch1.py
+      - name: Step254 missing canonical disposition plan
+        run: python scripts/plan_missing_canonical_module_disposition.py
+      - name: Step255 execution support canonical port report
+        run: python scripts/report_step255_execution_support_port.py
+      - name: Step256 paper research v1 canonical port report
+        run: python scripts/report_step256_paper_research_v1_port.py

@@ -8,8 +8,8 @@ from crypto_ai_system.backtest.paper_signal_replay import (
 )
 
 
-def test_step210_creates_paper_signal_replay_outputs():
-    root = Path(__file__).resolve().parents[1]
+def test_step210_creates_paper_signal_replay_outputs(isolated_project_root):
+    root = isolated_project_root
     result = execute_paper_signal_replay(root, write_output=True)
     assert result.status == STEP210_STATUS_OK
     assert result.paper_signal_replay_performed is True
@@ -18,8 +18,8 @@ def test_step210_creates_paper_signal_replay_outputs():
     assert result.replay_event_count > 0
 
 
-def test_step210_keeps_execution_and_live_boundaries_disabled():
-    root = Path(__file__).resolve().parents[1]
+def test_step210_keeps_execution_and_live_boundaries_disabled(isolated_project_root):
+    root = isolated_project_root
     result = execute_paper_signal_replay(root, write_output=True)
     assert result.paper_order_execution_enabled is False
     assert result.paper_trade_execution_enabled is False
@@ -37,8 +37,8 @@ def test_step210_keeps_execution_and_live_boundaries_disabled():
         assert summary["live_trading_allowed"] is False
 
 
-def test_step210_validation_artifacts_exist_and_hash_is_valid():
-    root = Path(__file__).resolve().parents[1]
+def test_step210_validation_artifacts_exist_and_hash_is_valid(isolated_project_root):
+    root = isolated_project_root
     execute_paper_signal_replay(root, write_output=True)
     validation = validate_paper_signal_replay(root)
     assert validation.status == STEP210_VALIDATION_OK

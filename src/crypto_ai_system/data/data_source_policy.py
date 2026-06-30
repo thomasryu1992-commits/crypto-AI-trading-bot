@@ -4,23 +4,13 @@ from dataclasses import asdict, dataclass
 from typing import Any, Iterable
 
 
-# Step168 v4: live-capable venue data sources are limited to these three.
-LIVE_EXECUTION_SOURCES = {'extended', 'hyperliquid', 'standx'}
+LIVE_EXECUTION_SOURCES = {'extended'}
 RESEARCH_ONLY_PREFIXES = (
     'price_data',
-    'price_csv',
-    'tradingview',
     'sample',
     'synthetic',
     'mock',
     'fallback',
-)
-OPTIONAL_RESEARCH_PREFIXES = (
-    'binance_futures',
-    'coinmetrics',
-    'defillama',
-    'farside',
-    'coinalyze',
 )
 
 
@@ -37,7 +27,7 @@ class DataSourceDecision:
 
 def classify_data_source(source: str | None, extra_block_reasons: Iterable[str] | None = None) -> DataSourceDecision:
     src = str(source or 'UNKNOWN').strip()
-    low = src.lower().replace('_live', '').replace('_market', '')
+    low = src.lower()
     block_reasons = list(extra_block_reasons or [])
 
     if low in LIVE_EXECUTION_SOURCES:
@@ -47,15 +37,12 @@ def classify_data_source(source: str | None, extra_block_reasons: Iterable[str] 
         role = 'RESEARCH_BACKTEST_ONLY'
         allowed = False
         block_reasons.append(f'NON_LIVE_EXECUTION_DATA_SOURCE:{src}')
-    elif low.startswith(OPTIONAL_RESEARCH_PREFIXES):
-        role = 'OPTIONAL_RESEARCH_ONLY'
-        allowed = False
-        block_reasons.append(f'OPTIONAL_RESEARCH_COLLECTOR_NOT_EXECUTION_SOURCE:{src}')
     elif low == 'unknown' or not low:
         role = 'UNKNOWN_SOURCE'
         allowed = False
         block_reasons.append('UNKNOWN_DATA_SOURCE')
     else:
+        # Conservative default: a new source must be explicitly approved before order routing.
         role = 'RESEARCH_ONLY_UNAPPROVED_SOURCE'
         allowed = False
         block_reasons.append(f'UNAPPROVED_EXECUTION_DATA_SOURCE:{src}')

@@ -90,3 +90,16 @@ def write_permission_gate_audit_record(record: Mapping[str, Any], *, audit_path:
     append_jsonl(audit_path, row)
     atomic_write_json(latest_path, row)
     return row
+
+
+# Step241 compatibility export for legacy root trading.permission_audit callers.
+def log_permission_gate_audit(
+    signal_payload: Mapping[str, Any] | None,
+    paper_result: Mapping[str, Any] | None,
+    market_snapshot: Mapping[str, Any] | None = None,
+    *,
+    audit_path: str | Path = "data/stores/permission_gate_audit.jsonl",
+    latest_path: str | Path = "data/reports/permission_gate_audit_latest.json",
+) -> dict[str, Any]:
+    record = build_permission_gate_audit_record(signal_payload, paper_result, market_snapshot)
+    return write_permission_gate_audit_record(record, audit_path=audit_path, latest_path=latest_path)

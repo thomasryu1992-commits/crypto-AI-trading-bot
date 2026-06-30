@@ -4,15 +4,26 @@ import csv
 import hashlib
 import json
 from dataclasses import asdict, dataclass, field
-from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List
 
 from crypto_ai_system.execution.simulated_paper_order_lifecycle import (
     execute_simulated_paper_order_lifecycle,
 )
+from crypto_ai_system.utils.audit import utc_now_canonical
+from crypto_ai_system.trading.order_id_chain import (
+    ORDER_ID_CHAIN_VERSION,
+    chain_complete,
+    execution_id_from_order_intent,
+    feedback_cycle_id_from_outcome,
+    missing_chain_fields,
+    outcome_id_from_reconciliation,
+    reconciliation_id_from_execution,
+)
 
 STEP213_STATUS_OK = "STEP213_V5_PAPER_LIFECYCLE_OUTCOME_STORE_OK"
+STEP213_ID_CHAIN_VERSION = ORDER_ID_CHAIN_VERSION
+STEP213_RECONCILIATION_EVIDENCE_VERSION = "step272_paper_reconciliation_evidence_v1"
 STEP213_VALIDATION_OK = "STEP213_V5_PAPER_LIFECYCLE_OUTCOME_STORE_VALIDATION_OK"
 
 MIN_REVIEW_OUTCOMES = 3
@@ -48,6 +59,47 @@ class PaperLifecycleOutcomeRecord:
     live_order_executed: bool
     stored_at_utc: str
     evidence_version: str
+    decision_id: str = ""
+    risk_gate_id: str = ""
+    order_intent_id: str = ""
+    execution_id: str = ""
+    reconciliation_id: str = ""
+    feedback_cycle_id: str = ""
+    order_id_chain_version: str = STEP213_ID_CHAIN_VERSION
+    order_id_chain_complete: bool = False
+    missing_order_id_chain_fields: List[str] = field(default_factory=list)
+    expected_order_intent: Dict[str, Any] = field(default_factory=dict)
+    simulated_execution: Dict[str, Any] = field(default_factory=dict)
+    simulated_fill: Dict[str, Any] = field(default_factory=dict)
+    position_delta: Dict[str, Any] = field(default_factory=dict)
+    fee_model: Dict[str, Any] = field(default_factory=dict)
+    slippage_model: Dict[str, Any] = field(default_factory=dict)
+    reconciliation_status: str = ""
+    reconciliation_mismatch: bool = False
+    mismatch_reasons: List[str] = field(default_factory=list)
+    reconciliation_evidence_hash: str = ""
+    reconciliation_evidence_version: str = STEP213_RECONCILIATION_EVIDENCE_VERSION
+    reconciliation_evidence_complete: bool = False
+    reconciliation_evidence_hash_valid: bool = False
+    research_signal_id: str = ""
+    profile_id: str = ""
+    market_regime: str = "unknown"
+    timeframe: str = "unknown"
+    risk_level: str = "normal"
+    data_quality: str = "unknown"
+    expectancy: float = 0.0
+    win_loss_ratio: float = 0.0
+    average_r: float = 0.0
+    max_drawdown: float = 0.0
+    slippage_bps: float = 0.0
+    fill_latency_ms: float = 0.0
+    order_rejection_rate: float = 0.0
+    stale_data_rate: float = 0.0
+    signal_to_outcome_drift: float = 0.0
+    paper_live_gap: str | None = "not_applicable"
+    api_error_rate: float = 0.0
+    manual_override_count: int = 0
+    reconciliation_mismatch_count: int = 0
 
     def to_dict(self) -> Dict[str, Any]:
         return asdict(self)
@@ -77,6 +129,20 @@ class PaperLifecycleOutcomeCandidateAggregate:
     promotion_allowed: bool
     paper_order_execution_enabled: bool
     live_trading_allowed: bool
+    expectancy: float = 0.0
+    win_loss_ratio: float = 0.0
+    average_r: float = 0.0
+    max_drawdown: float = 0.0
+    slippage_bps: float = 0.0
+    fill_latency_ms: float = 0.0
+    order_rejection_rate: float = 0.0
+    stale_data_rate: float = 0.0
+    signal_to_outcome_drift: float = 0.0
+    paper_live_gap: str | None = "not_applicable"
+    api_error_rate: float = 0.0
+    manual_override_count: int = 0
+    reconciliation_mismatch_count: int = 0
+    reconciliation_matched_count: int = 0
 
     def to_dict(self) -> Dict[str, Any]:
         return asdict(self)
@@ -116,7 +182,7 @@ class Step213PaperLifecycleOutcomeStoreResult:
     aggregates: List[Dict[str, Any]]
     sample_outcome_records: List[Dict[str, Any]]
     blocker_summary: Dict[str, int]
-    timestamp_utc: str = field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
+    timestamp_utc: str = field(default_factory=utc_now_canonical)
     result_sha256: str = ""
 
     def to_dict(self) -> Dict[str, Any]:
@@ -139,6 +205,10 @@ class Step213ValidationResult:
     candidate_aggregates_present: bool
     outcome_store_created: bool
     feedback_input_ready: bool
+    canonical_order_id_chain_complete: bool
+    reconciliation_evidence_complete: bool
+    reconciliation_evidence_hash_valid: bool
+    no_reconciliation_mismatch: bool
     no_paper_order_execution: bool
     no_adapter_routing: bool
     no_shadow_execution: bool
@@ -154,7 +224,7 @@ class Step213ValidationResult:
 
 
 def _utc_now() -> str:
-    return datetime.now(timezone.utc).isoformat()
+    return utc_now_canonical()
 
 
 def _canonical_json(value: Any) -> str:
@@ -163,6 +233,47 @@ def _canonical_json(value: Any) -> str:
 
 def _sha256_text(value: str) -> str:
     return hashlib.sha256(value.encode("utf-8")).hexdigest()
+
+
+def _evidence_hash_payload_from_summary(summary: Dict[str, Any]) -> Dict[str, Any]:
+    return {
+        "reconciliation_evidence_version": summary.get("reconciliation_evidence_version"),
+        "reconciliation_id": summary.get("reconciliation_id"),
+        "order_intent_id": summary.get("order_intent_id"),
+        "execution_id": summary.get("execution_id"),
+        "expected_order_intent": summary.get("expected_order_intent"),
+        "simulated_execution": summary.get("simulated_execution"),
+        "simulated_fill": summary.get("simulated_fill"),
+        "position_delta": summary.get("position_delta"),
+        "fee_model": summary.get("fee_model"),
+        "slippage_model": summary.get("slippage_model"),
+        "reconciliation_status": summary.get("reconciliation_status"),
+        "reconciliation_mismatch": summary.get("reconciliation_mismatch"),
+        "mismatch_reasons": summary.get("mismatch_reasons"),
+    }
+
+
+def _evidence_hash_valid(summary: Dict[str, Any]) -> bool:
+    expected = str(summary.get("reconciliation_evidence_hash", ""))
+    actual = _sha256_text(_canonical_json(_evidence_hash_payload_from_summary(summary)))
+    return bool(expected) and expected == actual
+
+
+def _evidence_complete(summary: Dict[str, Any]) -> bool:
+    required_fields = (
+        "expected_order_intent",
+        "simulated_execution",
+        "simulated_fill",
+        "position_delta",
+        "fee_model",
+        "slippage_model",
+        "reconciliation_status",
+        "reconciliation_mismatch",
+        "mismatch_reasons",
+        "reconciliation_evidence_hash",
+        "reconciliation_evidence_version",
+    )
+    return all(field in summary and summary.get(field) not in (None, "") for field in required_fields)
 
 
 def _write_json(path: Path, payload: Dict[str, Any]) -> None:
@@ -189,14 +300,23 @@ def _write_csv(path: Path, rows: List[Dict[str, Any]]) -> None:
         writer.writeheader()
         for row in rows:
             out = dict(row)
-            out["blockers"] = "|".join(out.get("blockers", []))
+            for key, value in list(out.items()):
+                if isinstance(value, (dict, list)):
+                    out[key] = json.dumps(value, sort_keys=True, ensure_ascii=False)
+            out["blockers"] = "|".join(row.get("blockers", []))
             writer.writerow(out)
 
 
-def _ensure_step212(root: Path) -> Dict[str, Any]:
+def _ensure_step212(root: Path, *, allow_regeneration: bool = False) -> Dict[str, Any]:
     path = root / "storage/latest/step212_simulated_paper_order_lifecycle_latest.json"
     if not path.exists():
-        execute_simulated_paper_order_lifecycle(root, write_output=True)
+        if allow_regeneration:
+            execute_simulated_paper_order_lifecycle(root, write_output=True)
+        else:
+            raise FileNotFoundError(
+                f"Missing required Step212 source artifact: {path}. Step268 outcome store fails closed; "
+                "run explicit regeneration command before outcome generation."
+            )
     return _load_json(path)
 
 
@@ -235,22 +355,38 @@ def _full_sequence_observed(summary: Dict[str, Any]) -> bool:
 
 
 def _record_id(summary: Dict[str, Any]) -> str:
-    raw = "|".join(
-        [
-            "step213_outcome",
-            str(summary.get("dry_run_order_intent_id", "")),
-            str(summary.get("simulated_order_id", "")),
-            str(summary.get("simulated_close_r", "")),
-        ]
-    )
-    return "out_" + hashlib.sha1(raw.encode("utf-8")).hexdigest()[:20]
+    order_intent_id = str(summary.get("order_intent_id") or summary.get("dry_run_order_intent_id", ""))
+    execution_id = str(summary.get("execution_id") or "")
+    if not execution_id:
+        execution_id = execution_id_from_order_intent(order_intent_id, str(summary.get("idempotency_key", "")), str(summary.get("simulated_order_id", "")))
+    reconciliation_id = str(summary.get("reconciliation_id") or reconciliation_id_from_execution(order_intent_id, execution_id))
+    return outcome_id_from_reconciliation(reconciliation_id, summary.get("simulated_close_r", ""), summary.get("simulated_close_reason", ""))
 
 
 def _build_outcome_record(summary: Dict[str, Any]) -> PaperLifecycleOutcomeRecord:
     label = _outcome_label(summary)
     quality = _quality_score(summary)
+    order_intent_id = str(summary.get("order_intent_id") or summary.get("dry_run_order_intent_id", ""))
+    execution_id = str(summary.get("execution_id") or "")
+    if not execution_id:
+        execution_id = execution_id_from_order_intent(order_intent_id, str(summary.get("idempotency_key", "")), str(summary.get("simulated_order_id", "")))
+    reconciliation_id = str(summary.get("reconciliation_id") or reconciliation_id_from_execution(order_intent_id, execution_id))
+    decision_id = str(summary.get("decision_id") or summary.get("source_decision_id") or "")
+    risk_gate_id = str(summary.get("risk_gate_id") or "")
+    outcome_id = _record_id(summary)
+    feedback_cycle_id = feedback_cycle_id_from_outcome(outcome_id, str(summary.get("profile_id", "")), str(summary.get("research_signal_id", "")))
+    chain_payload = {
+        "research_signal_id": str(summary.get("research_signal_id", "")),
+        "decision_id": decision_id,
+        "risk_gate_id": risk_gate_id,
+        "order_intent_id": order_intent_id,
+        "execution_id": execution_id,
+        "reconciliation_id": reconciliation_id,
+        "outcome_id": outcome_id,
+        "feedback_cycle_id": feedback_cycle_id,
+    }
     return PaperLifecycleOutcomeRecord(
-        outcome_id=_record_id(summary),
+        outcome_id=outcome_id,
         source_step="step212_simulated_paper_order_lifecycle",
         dry_run_order_intent_id=str(summary.get("dry_run_order_intent_id", "")),
         idempotency_key=str(summary.get("idempotency_key", "")),
@@ -275,7 +411,48 @@ def _build_outcome_record(summary: Dict[str, Any]) -> PaperLifecycleOutcomeRecor
         paper_order_execution_enabled=bool(summary.get("paper_order_execution_enabled", False)),
         live_order_executed=bool(summary.get("live_order_executed", False)),
         stored_at_utc=_utc_now(),
-        evidence_version="step213_v5_paper_lifecycle_outcome_store",
+        evidence_version="step271_canonical_id_chain_paper_lifecycle_outcome_store",
+        decision_id=decision_id,
+        risk_gate_id=risk_gate_id,
+        order_intent_id=order_intent_id,
+        execution_id=execution_id,
+        reconciliation_id=reconciliation_id,
+        feedback_cycle_id=feedback_cycle_id,
+        order_id_chain_version=STEP213_ID_CHAIN_VERSION,
+        order_id_chain_complete=chain_complete(chain_payload, through="outcome"),
+        missing_order_id_chain_fields=missing_chain_fields(chain_payload, through="outcome"),
+        expected_order_intent=dict(summary.get("expected_order_intent", {}) or {}),
+        simulated_execution=dict(summary.get("simulated_execution", {}) or {}),
+        simulated_fill=dict(summary.get("simulated_fill", {}) or {}),
+        position_delta=dict(summary.get("position_delta", {}) or {}),
+        fee_model=dict(summary.get("fee_model", {}) or {}),
+        slippage_model=dict(summary.get("slippage_model", {}) or {}),
+        reconciliation_status=str(summary.get("reconciliation_status", "")),
+        reconciliation_mismatch=bool(summary.get("reconciliation_mismatch", False)),
+        mismatch_reasons=list(summary.get("mismatch_reasons", []) or []),
+        reconciliation_evidence_hash=str(summary.get("reconciliation_evidence_hash", "")),
+        reconciliation_evidence_version=str(summary.get("reconciliation_evidence_version", STEP213_RECONCILIATION_EVIDENCE_VERSION)),
+        reconciliation_evidence_complete=_evidence_complete(summary),
+        reconciliation_evidence_hash_valid=_evidence_hash_valid(summary),
+        research_signal_id=str(summary.get("research_signal_id", "")),
+        profile_id=str(summary.get("profile_id", "")),
+        market_regime=str(summary.get("market_regime", "unknown")),
+        timeframe=str(summary.get("timeframe", "unknown")),
+        risk_level=str(summary.get("risk_level", "normal")),
+        data_quality=str(summary.get("data_quality", "unknown")),
+        expectancy=float(summary.get("simulated_close_r", 0.0)),
+        win_loss_ratio=1.0 if label == "WIN" else 0.0,
+        average_r=float(summary.get("simulated_close_r", 0.0)),
+        max_drawdown=min(0.0, float(summary.get("simulated_close_r", 0.0))),
+        slippage_bps=float(summary.get("slippage_bps", summary.get("slippage_model", {}).get("actual_slippage_bps", 0.0) if isinstance(summary.get("slippage_model"), dict) else 0.0)),
+        fill_latency_ms=float(summary.get("fill_latency_ms", summary.get("simulated_fill", {}).get("fill_latency_ms", 0.0) if isinstance(summary.get("simulated_fill"), dict) else 0.0)),
+        order_rejection_rate=1.0 if label == "REJECTED" else 0.0,
+        stale_data_rate=1.0 if summary.get("stale_data") is True else 0.0,
+        signal_to_outcome_drift=float(summary.get("signal_to_outcome_drift", 0.0)),
+        paper_live_gap="not_applicable",
+        api_error_rate=float(summary.get("api_error_rate", 0.0)),
+        manual_override_count=int(summary.get("manual_override_count", 0)),
+        reconciliation_mismatch_count=1 if bool(summary.get("reconciliation_mismatch", False)) else 0,
     )
 
 
@@ -295,6 +472,14 @@ def _aggregate_blockers(records: List[PaperLifecycleOutcomeRecord]) -> List[str]
         return ["NO_OUTCOME_RECORDS"]
     if len(records) < MIN_REVIEW_OUTCOMES:
         blockers.append("OUTCOME_SAMPLE_TOO_LOW")
+    if any(not r.order_id_chain_complete for r in records):
+        blockers.append("ORDER_ID_CHAIN_INCOMPLETE")
+    if any(not r.reconciliation_evidence_complete for r in records):
+        blockers.append("RECONCILIATION_EVIDENCE_INCOMPLETE")
+    if any(not r.reconciliation_evidence_hash_valid for r in records):
+        blockers.append("RECONCILIATION_EVIDENCE_HASH_INVALID")
+    if any(r.reconciliation_mismatch for r in records):
+        blockers.append("RECONCILIATION_MISMATCH_PRESENT")
     closed = [r for r in records if r.outcome_label != "REJECTED"]
     rejected = [r for r in records if r.outcome_label == "REJECTED"]
     if not closed:
@@ -314,7 +499,14 @@ def _aggregate_blockers(records: List[PaperLifecycleOutcomeRecord]) -> List[str]
 def _aggregate_status(blockers: List[str], records: List[PaperLifecycleOutcomeRecord]) -> str:
     if not records or "NO_CLOSED_SIMULATED_OUTCOMES" in blockers:
         return "PAPER_OUTCOME_BLOCKED"
-    hard = {"REJECTED_SIMULATED_OUTCOMES_PRESENT", "OUTCOME_EXPECTANCY_BELOW_ZERO", "LIFECYCLE_QUALITY_BELOW_THRESHOLD"}
+    hard = {
+        "REJECTED_SIMULATED_OUTCOMES_PRESENT",
+        "OUTCOME_EXPECTANCY_BELOW_ZERO",
+        "LIFECYCLE_QUALITY_BELOW_THRESHOLD",
+        "RECONCILIATION_EVIDENCE_INCOMPLETE",
+        "RECONCILIATION_EVIDENCE_HASH_INVALID",
+        "RECONCILIATION_MISMATCH_PRESENT",
+    }
     if any(b in hard for b in blockers):
         return "PAPER_OUTCOME_BLOCKED"
     if blockers:
@@ -358,6 +550,20 @@ def _aggregate_records(records: List[PaperLifecycleOutcomeRecord]) -> PaperLifec
         promotion_allowed=False,
         paper_order_execution_enabled=False,
         live_trading_allowed=False,
+        expectancy=float(expectancy),
+        win_loss_ratio=(len(wins) / len(losses)) if losses else (999.0 if wins else 0.0),
+        average_r=float(expectancy),
+        max_drawdown=min(0.0, min(r_values) if r_values else 0.0),
+        slippage_bps=sum(r.slippage_bps for r in records) / len(records) if records else 0.0,
+        fill_latency_ms=sum(r.fill_latency_ms for r in records) / len(records) if records else 0.0,
+        order_rejection_rate=len(rejected) / len(records) if records else 0.0,
+        stale_data_rate=sum(r.stale_data_rate for r in records) / len(records) if records else 0.0,
+        signal_to_outcome_drift=sum(r.signal_to_outcome_drift for r in records) / len(records) if records else 0.0,
+        paper_live_gap="not_applicable",
+        api_error_rate=sum(r.api_error_rate for r in records) / len(records) if records else 0.0,
+        manual_override_count=sum(r.manual_override_count for r in records),
+        reconciliation_mismatch_count=sum(1 for r in records if r.reconciliation_mismatch),
+        reconciliation_matched_count=sum(1 for r in records if r.reconciliation_status == "RECONCILIATION_MATCHED"),
     )
 
 
@@ -400,6 +606,9 @@ def _render_markdown(result: Step213PaperLifecycleOutcomeStoreResult) -> str:
         f"- watchlist_candidate_count: {result.watchlist_candidate_count}",
         f"- blocked_candidate_count: {result.blocked_candidate_count}",
         f"- outcome_evidence_store_enabled: {result.outcome_evidence_store_enabled}",
+        f"- reconciliation_evidence_version: `{STEP213_RECONCILIATION_EVIDENCE_VERSION}`",
+        f"- reconciliation_matched_count: {sum(1 for r in result.sample_outcome_records if r.get('reconciliation_status') == 'RECONCILIATION_MATCHED')}",
+        f"- reconciliation_mismatch_count: {sum(1 for r in result.sample_outcome_records if r.get('reconciliation_mismatch') is True)}",
         f"- feedback_engine_input_ready: {result.feedback_engine_input_ready}",
         f"- paper_order_execution_enabled: {result.paper_order_execution_enabled}",
         f"- live_order_executed: {result.live_order_executed}",
@@ -435,10 +644,10 @@ def _render_markdown(result: Step213PaperLifecycleOutcomeStoreResult) -> str:
     return "\n".join(lines)
 
 
-def execute_paper_lifecycle_outcome_store(root: str | Path, *, write_output: bool = True) -> Step213PaperLifecycleOutcomeStoreResult:
+def execute_paper_lifecycle_outcome_store(root: str | Path, *, write_output: bool = True, allow_source_regeneration: bool = False) -> Step213PaperLifecycleOutcomeStoreResult:
     root_path = Path(root).resolve()
     step212_path = root_path / "storage/latest/step212_simulated_paper_order_lifecycle_latest.json"
-    step212 = _ensure_step212(root_path)
+    step212 = _ensure_step212(root_path, allow_regeneration=allow_source_regeneration)
     lifecycle_summaries = _load_step212_summaries(step212)
 
     records = [_build_outcome_record(summary) for summary in lifecycle_summaries]
@@ -502,11 +711,17 @@ def execute_paper_lifecycle_outcome_store(root: str | Path, *, write_output: boo
     return result
 
 
-def validate_paper_lifecycle_outcome_store(root: str | Path) -> Step213ValidationResult:
+def validate_paper_lifecycle_outcome_store(root: str | Path, *, allow_source_regeneration: bool = False) -> Step213ValidationResult:
     root_path = Path(root).resolve()
     result_path = root_path / "storage/latest/step213_paper_lifecycle_outcome_store_latest.json"
     if not result_path.exists():
-        execute_paper_lifecycle_outcome_store(root_path, write_output=True)
+        if allow_source_regeneration:
+            execute_paper_lifecycle_outcome_store(root_path, write_output=True, allow_source_regeneration=True)
+        else:
+            raise FileNotFoundError(
+                f"Missing required Step213 result artifact: {result_path}. Step268 validation fails closed; "
+                "run explicit outcome generation first."
+            )
 
     payload = _load_json(result_path)
     expected = payload.get("result_sha256", "")
@@ -524,6 +739,10 @@ def validate_paper_lifecycle_outcome_store(root: str | Path) -> Step213Validatio
         "markdown_report_exists": Path(payload.get("markdown_report_path", "")).exists(),
         "source_lifecycle_summaries_present": int(payload.get("source_lifecycle_summary_count", 0)) > 0,
         "outcome_records_present": int(payload.get("outcome_record_count", 0)) > 0 and bool(outcome_records),
+        "canonical_order_id_chain_complete": bool(outcome_records) and all(record.get("order_id_chain_complete") is True for record in outcome_records),
+        "reconciliation_evidence_complete": bool(outcome_records) and all(record.get("reconciliation_evidence_complete") is True for record in outcome_records),
+        "reconciliation_evidence_hash_valid": bool(outcome_records) and all(record.get("reconciliation_evidence_hash_valid") is True for record in outcome_records),
+        "no_reconciliation_mismatch": bool(outcome_records) and all(record.get("reconciliation_mismatch") is False for record in outcome_records),
         "candidate_aggregates_present": int(payload.get("candidate_aggregate_count", 0)) > 0 and bool(aggregates),
         "outcome_store_created": payload.get("outcome_store_created") is True and payload.get("outcome_evidence_store_enabled") is True,
         "feedback_input_ready": payload.get("feedback_engine_input_ready") is True,

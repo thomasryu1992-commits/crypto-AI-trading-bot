@@ -8,8 +8,8 @@ from crypto_ai_system.backtest.paper_observation_queue import (
 )
 
 
-def test_step209_creates_paper_observation_queue():
-    root = Path(__file__).resolve().parents[1]
+def test_step209_creates_paper_observation_queue(isolated_project_root):
+    root = isolated_project_root
     result = execute_paper_observation_queue(root, write_output=True)
     assert result.status == STEP209_STATUS_OK
     assert result.queue_item_count > 0
@@ -18,8 +18,8 @@ def test_step209_creates_paper_observation_queue():
     assert result.paper_signal_observation_enabled is True
 
 
-def test_step209_does_not_enable_paper_or_live_execution():
-    root = Path(__file__).resolve().parents[1]
+def test_step209_does_not_enable_paper_or_live_execution(isolated_project_root):
+    root = isolated_project_root
     result = execute_paper_observation_queue(root, write_output=True)
     assert result.paper_order_execution_enabled is False
     assert result.paper_trade_execution_enabled is False
@@ -34,8 +34,8 @@ def test_step209_does_not_enable_paper_or_live_execution():
     assert all(item["live_trading_allowed"] is False for item in result.queue_items)
 
 
-def test_step209_requires_operator_review_and_source_policy():
-    root = Path(__file__).resolve().parents[1]
+def test_step209_requires_operator_review_and_source_policy(isolated_project_root):
+    root = isolated_project_root
     result = execute_paper_observation_queue(root, write_output=True)
     assert result.source_policy_enforced is True
     assert result.operator_review_required is True
@@ -43,8 +43,8 @@ def test_step209_requires_operator_review_and_source_policy():
     assert all(item["observation_mode"] == "TRACK_SIGNALS_ONLY" for item in result.queue_items)
 
 
-def test_step209_validation_artifacts_exist():
-    root = Path(__file__).resolve().parents[1]
+def test_step209_validation_artifacts_exist(isolated_project_root):
+    root = isolated_project_root
     execute_paper_observation_queue(root, write_output=True)
     validation = validate_paper_observation_queue(root)
     assert validation.status == STEP209_VALIDATION_OK

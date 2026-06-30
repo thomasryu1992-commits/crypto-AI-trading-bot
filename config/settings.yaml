@@ -1,9 +1,190 @@
 project:
   name: crypto_ai_system
-  version: step194_v5_secrets_handling_local_override_policy
+  version: step286_researchsignal_feature_lineage_fix
 safety:
   live_trading_enabled: false
   testnet_signed_order_enabled: false
+execution:
+  testnet_secret_intake:
+    enabled: false
+    metadata_only: true
+    api_key_value_allowed: false
+    api_secret_value_allowed: false
+    secret_file_access_allowed: false
+    secret_file_creation_allowed: false
+    require_testnet_key_fingerprint_sha256: true
+    block_known_live_key_fingerprint: true
+    require_metadata_secret_reference: true
+  venue_capability_evidence:
+    enabled: false
+    evidence_artifact_required: true
+    balance_read_evidence_required: true
+    position_read_evidence_required: true
+    open_orders_read_evidence_required: true
+    orderbook_read_evidence_required: true
+    fee_estimate_evidence_required: true
+    slippage_estimate_evidence_required: true
+    min_order_size_evidence_required: true
+    place_order_probe_must_be_blocked: true
+    external_order_submission_allowed: false
+  signed_testnet_preflight_artifact:
+    enabled: false
+    persist_artifact: true
+    ready_for_signed_testnet_execution: false
+    testnet_order_submission_allowed: false
+    external_order_submission_performed: false
+  signed_testnet_execution_readiness_packet:
+    enabled: false
+    review_only: true
+    require_step275_signed_testnet_gate_artifact: true
+    require_gate_artifact_hash: true
+    require_operator_signed_execution_readiness: true
+    require_testnet_execution_session_id: true
+    require_per_order_hard_cap: true
+    require_daily_hard_cap: true
+    require_manual_kill_switch_recheck: true
+    require_venue_evidence_freshness: true
+    venue_evidence_max_age_sec: 600
+    require_reconciliation_mismatch_zero: true
+    require_reconciliation_evidence_hash_valid: true
+    ready_for_signed_testnet_execution: false
+    testnet_order_submission_allowed: false
+    external_order_submission_allowed: false
+    external_order_submission_performed: false
+    place_order_enabled: false
+    signed_order_executor_enabled: false
+  signed_testnet_gate:
+    enabled: false
+    review_only: true
+    require_step274_preflight_artifact: true
+    require_preflight_artifact_hash: true
+    require_testnet_key_metadata_intake_valid: true
+    require_venue_capability_evidence_valid: true
+    require_manual_signed_approval: true
+    require_risk_caps: true
+    max_order_notional_usdt: 5
+    max_daily_order_count: 3
+    max_daily_loss_usdt: 10
+    max_consecutive_losses: 2
+    manual_kill_switch_required: true
+    manual_kill_switch_active_blocks: true
+    reconciliation_mismatch_rate_must_be_zero: true
+    ready_for_signed_testnet_execution: false
+    testnet_order_submission_allowed: false
+    external_order_submission_allowed: false
+    external_order_submission_performed: false
+    place_order_enabled: false
+    signed_order_executor_enabled: false
+  signed_testnet_adapter_contract:
+    enabled: false
+    contract_review_only: true
+    place_order_enabled: false
+    require_manual_signed_approval: true
+    require_testnet_only_key_scope: true
+    live_key_allowed: false
+    secret_metadata_only: true
+    api_key_access_allowed: false
+    secret_file_creation_allowed: false
+    max_order_notional_usdt: 5
+    max_daily_order_count: 3
+    min_order_size_check_required: true
+    fee_model_required: true
+    slippage_estimate_required: true
+    balance_read_required: true
+    position_read_required: true
+    open_orders_read_required: true
+    orderbook_read_required: true
+    manual_kill_switch_required: true
+  signed_testnet_probe_result_validator:
+    enabled: false
+    review_only: true
+    require_step278_read_only_venue_probe_session: true
+    require_probe_session_hash: true
+    require_probe_evidence_freshness: true
+    probe_evidence_max_age_sec: 600
+    require_all_read_probes_valid: true
+    require_place_cancel_disabled_evidence: true
+    require_probe_close_report_hash_valid: true
+    require_operator_acknowledgement_valid: true
+    require_probe_result_summary_artifact: true
+    require_signed_testnet_promotion_blocker: true
+    signed_testnet_promotion_allowed: false
+    ready_for_signed_testnet_execution: false
+    testnet_order_submission_allowed: false
+    external_order_submission_allowed: false
+    external_order_submission_performed: false
+    place_order_enabled: false
+    cancel_order_enabled: false
+    signed_order_executor_enabled: false
+  signed_testnet_read_only_venue_probe_session:
+    enabled: false
+    review_only: true
+    require_step277_dry_run_session_recorder: true
+    require_dry_run_session_hash: true
+    require_operator_read_only_probe_acknowledgement: true
+    require_balance_read_probe: true
+    require_position_read_probe: true
+    require_open_orders_read_probe: true
+    require_orderbook_read_probe: true
+    require_fee_estimate_probe: true
+    require_slippage_estimate_probe: true
+    require_min_order_validation_probe: true
+    require_fetch_order_probe: true
+    require_probe_event_log: true
+    require_probe_close_report: true
+    require_probe_evidence_freshness: true
+    probe_evidence_max_age_sec: 600
+    place_order_probe_method_call_allowed: false
+    cancel_order_probe_method_call_allowed: false
+    adapter_place_order_call_allowed: false
+    adapter_cancel_order_call_allowed: false
+    place_order_enabled: false
+    cancel_order_enabled: false
+    signed_order_executor_enabled: false
+    ready_for_signed_testnet_execution: false
+    testnet_order_submission_allowed: false
+    external_order_submission_allowed: false
+    external_order_submission_performed: false
+  signed_testnet_dry_run_session_recorder:
+    enabled: false
+    review_only: true
+    require_step276_execution_readiness_packet: true
+    require_execution_readiness_packet_hash: true
+    require_operator_dry_run_acknowledgement: true
+    require_would_submit_order_payload: true
+    require_pre_submit_checklist: true
+    require_session_event_log: true
+    require_session_close_report: true
+    adapter_place_order_call_allowed: false
+    place_order_enabled: false
+    signed_order_executor_enabled: false
+    ready_for_signed_testnet_execution: false
+    testnet_order_submission_allowed: false
+    external_order_submission_allowed: false
+    external_order_submission_performed: false
+  explicit_signed_testnet_execution_approval_packet:
+    enabled: false
+    review_only: true
+    require_step279_probe_result_summary: true
+    require_probe_result_summary_hash: true
+    require_step280_full_regression_report: true
+    require_full_regression_report_hash: true
+    require_operator_signed_execution_approval: true
+    require_manual_risk_acceptance: true
+    require_testnet_execution_scope: true
+    require_manual_kill_switch_recheck: true
+    max_order_notional_usdt: 5
+    max_daily_order_count: 3
+    max_daily_loss_usdt: 10
+    max_consecutive_losses: 2
+    ready_for_signed_testnet_execution: false
+    testnet_order_submission_allowed: false
+    signed_testnet_promotion_allowed: false
+    external_order_submission_allowed: false
+    external_order_submission_performed: false
+    place_order_enabled: false
+    cancel_order_enabled: false
+    signed_order_executor_enabled: false
 data:
   exchange: extended
   canonical_symbol: BTC-PERP
@@ -81,8 +262,8 @@ entry_policy:
   spread_bps_block: 10
   spread_bps_reduce: 6
   exchange_flow_sell_pressure_block: 0.75
-  exchange_flow_sell_pressure_reduce: 0.40
-  binance_derivatives_crowding_block: 0.90
+  exchange_flow_sell_pressure_reduce: 0.4
+  binance_derivatives_crowding_block: 0.9
   binance_derivatives_crowding_reduce: 0.65
   etf_outflow_block: 0.85
   etf_outflow_reduce: 0.45
@@ -154,18 +335,155 @@ parameter_sweep:
 research:
   enabled: true
   score_weights:
-    structure: 0.20
-    momentum: 0.10
+    structure: 0.2
+    momentum: 0.1
     derivatives: 0.25
     exchange_flow: 0.15
     etf_flow: 0.15
-    stablecoin_liquidity: 0.10
+    stablecoin_liquidity: 0.1
     risk: 0.05
-    onchain: 0.00
+    onchain: 0.0
+  calibration_review:
+    mode: review_only
+    auto_apply_selected_profile: false
+    selected_profile_write_enabled: false
+    min_rows: 24
+    min_entry_allowed_ratio: 0.03
+    max_entry_allowed_ratio: 0.8
+    max_blocked_ratio: 0.7
+    max_reduced_ratio: 0.6
+    target_entry_allowed_ratio: 0.25
+    target_blocked_ratio: 0.35
+  score_weight_profiles:
+    baseline_step258:
+      structure: 0.2
+      momentum: 0.1
+      derivatives: 0.25
+      exchange_flow: 0.15
+      etf_flow: 0.15
+      stablecoin_liquidity: 0.1
+      risk: 0.05
+      onchain: 0.0
+    price_structure_dominant:
+      structure: 0.35
+      momentum: 0.15
+      derivatives: 0.2
+      exchange_flow: 0.1
+      etf_flow: 0.1
+      stablecoin_liquidity: 0.05
+      risk: 0.05
+      onchain: 0.0
+    flow_confirmed:
+      structure: 0.18
+      momentum: 0.08
+      derivatives: 0.18
+      exchange_flow: 0.22
+      etf_flow: 0.2
+      stablecoin_liquidity: 0.09
+      risk: 0.05
+      onchain: 0.0
+    liquidity_risk_guarded:
+      structure: 0.18
+      momentum: 0.08
+      derivatives: 0.18
+      exchange_flow: 0.16
+      etf_flow: 0.16
+      stablecoin_liquidity: 0.14
+      risk: 0.1
+      onchain: 0.0
   report_cadence:
     daily: true
     weekly: true
     monthly: true
+  calibration_approval:
+    mode: manual_approval_packet_review_only
+    manual_approval_required: true
+    approval_packet_write_enabled: true
+    auto_apply_approved_profile: false
+    runtime_score_weight_write_enabled: false
+    settings_score_weight_write_enabled: false
+    apply_approved_profile_enabled: false
+    accepted_decisions:
+    - APPROVE_FOR_REVIEW_ONLY_STAGING
+    - REJECT
+    - REQUEST_MORE_DATA
+  calibration_approval_intake:
+    mode: approval_intake_validator_review_only
+    approval_intake_write_enabled: true
+    manual_approval_required: true
+    auto_apply_approved_profile: false
+    runtime_score_weight_write_enabled: false
+    settings_score_weight_write_enabled: false
+    apply_approved_profile_enabled: false
+    accepted_decisions:
+    - APPROVE_FOR_REVIEW_ONLY_STAGING
+    - REJECT
+    - REQUEST_MORE_DATA
+  calibration_staging_handoff:
+    mode: review_only_staging_handoff_pre_apply_checklist
+    staging_handoff_write_enabled: true
+    manual_pre_apply_review_required: true
+    pre_apply_checklist_required: true
+    auto_apply_approved_profile: false
+    runtime_score_weight_write_enabled: false
+    settings_score_weight_write_enabled: false
+    apply_approved_profile_enabled: false
+    accepted_source_decisions:
+    - APPROVE_FOR_REVIEW_ONLY_STAGING
+  calibration_pre_apply_review:
+    mode: manual_pre_apply_review_record_validator_disabled_apply
+    pre_apply_review_record_write_enabled: true
+    manual_pre_apply_review_required: true
+    auto_apply_reviewed_profile: false
+    runtime_score_weight_write_enabled: false
+    settings_score_weight_write_enabled: false
+    apply_reviewed_profile_enabled: false
+    accepted_decisions:
+    - READY
+    - REJECT
+    - REQUEST_MORE_DATA
+    canonical_ready_decision: READY_FOR_DISABLED_PRE_APPLY_REVIEW
+  calibration_apply_dry_run:
+    mode: disabled_apply_candidate_dry_run_packet
+    dry_run_packet_write_enabled: true
+    manual_apply_approval_required: true
+    auto_apply_candidate_profile: false
+    runtime_score_weight_write_enabled: false
+    settings_score_weight_write_enabled: false
+    apply_candidate_profile_enabled: false
+    mutation_plan_write_enabled: true
+    diff_required: true
+    accepted_source_record_statuses:
+    - ready_for_disabled_pre_apply_review
+  calibration_final_apply_approval:
+    mode: final_manual_apply_approval_validator_disabled_apply
+    final_apply_approval_record_write_enabled: true
+    manual_final_apply_approval_required: true
+    auto_apply_approved_profile: false
+    runtime_score_weight_write_enabled: false
+    settings_score_weight_write_enabled: false
+    apply_approved_profile_enabled: false
+    accepted_decisions:
+    - APPROVE_DRY_RUN
+    - REJECT
+    - REQUEST_MORE_DATA
+    canonical_approve_decision: APPROVED_DISABLED_APPLY_DRY_RUN
+    accepted_source_dry_run_statuses:
+    - ready_disabled_apply_dry_run
+  calibration_settings_write_preview:
+    mode: disabled_settings_write_preview_export_only
+    settings_write_preview_export_enabled: true
+    manual_settings_write_review_required: true
+    auto_apply_approved_profile: false
+    runtime_score_weight_write_enabled: false
+    settings_score_weight_write_enabled: false
+    config_write_enabled: false
+    settings_file_write_enabled: false
+    apply_preview_enabled: false
+    accepted_source_record_statuses:
+    - approved_disabled_apply_dry_run
+    target_yaml_path: research.score_weights
+    target_settings_file: config/settings.yaml
 trading:
   mode: paper
   allow_live_orders: false
@@ -200,10 +518,19 @@ price_data:
     3d: 2.0
     1w: 2.5
     1m: 2.5
-
 additional_data:
   enabled: true
   network_enabled: false
+  health:
+    max_age_sec: 259200
+    binance_futures:
+      max_age_sec: 21600
+    coinmetrics_exchange_flow:
+      max_age_sec: 259200
+    farside_etf_flow:
+      max_age_sec: 604800
+    defillama_stablecoins:
+      max_age_sec: 259200
   timeout_seconds: 1.5
   binance_futures:
     enabled: true
@@ -245,248 +572,35 @@ additional_data:
   defillama:
     enabled: true
     base_url: https://stablecoins.llama.fi
-
 feature_store:
   extra_data_asof_tolerance: 3D
   research_matrix_mode: live
-
-
 audit:
   permission_gate_audit_enabled: true
   permission_gate_audit_path: storage/logs/permission_gate_audit.jsonl
   latest_permission_gate_audit_path: storage/latest/permission_gate_audit_latest.json
-
 paper_report:
   risk_level_report_enabled: true
   risk_level_report_path: storage/latest/paper_risk_level_report.json
-
-
-step165:
-  daily_operation_enabled: true
-  telegram_delivery_mode: dry_run
-  telegram_dry_run: true
-  scheduler_enabled: false
-  scheduler_daily_time: '09:00'
-  scheduler_timezone: Asia/Seoul
-  scheduler_command: python run_step165_daily_operation.py
-
-# Step166 production readiness
-production_readiness:
-  enabled: true
-  max_output_age_minutes: 180
-  telegram_min_message_length: 80
-  telegram_required_phrases:
-    - BTC
-    - Trade Permission
-    - Risk Level
-  scheduler_failure_alert_mode: dry_run
-
-step167:
-  telegram_send_approval:
-    send_approved: false
-    required_phrase: APPROVE_TELEGRAM_SEND
-    require_production_ready: true
-  production_cutover:
-    target: telegram_send
-    allow_local_mode: true
-    output_path: storage/latest/production_cutover_checklist.json
-
-
-venue:
-  schema_enabled: true
-  supported_execution_venues:
-    - extended
-    - hyperliquid
-    - standx
-  default_execution_venue: extended
-  source_policy:
-    price_csv_live_order_source_allowed: false
-    sample_live_order_source_allowed: false
-    fallback_live_order_source_allowed: false
-    optional_research_collectors_live_order_source_allowed: false
-  health:
-    max_source_freshness_sec: 180
-    max_orderbook_age_sec: 30
-    max_websocket_lag_sec: 10
-    max_last_trade_age_sec: 30
-    max_spread_bps: 5
-    min_depth_notional: 10000
-  standx:
-    dusd_max_peg_deviation_pct: 0.50
-    dusd_min_available_balance: 0
-  symbol_mapping:
-    BTC-PERP:
-      extended:
-        execution_symbol: BTC-USD
-        market_id: BTC-USD
-        settlement_asset: USDC
-      hyperliquid:
-        execution_symbol: BTC
-        market_id: BTC
-        settlement_asset: USDC
-      standx:
-        execution_symbol: BTC-USD
-        market_id: BTC-USD
-        settlement_asset: DUSD
-
-
-production_entry_gate:
-  enabled: true
-  max_price_divergence_bps: 15
-  max_daily_loss_pct: 3.0
-  max_open_positions: 1
-  max_consecutive_losses: 3
-  max_leverage: 3.0
-
-
-# Step172 v5 Hot/Cold Path Foundation
-event_bus:
-  backend: local_jsonl
-  local_jsonl_path: data/events/hot_path_events.jsonl
-  dead_letter_path: data/events/dead_letter.jsonl
-  redis_stream_name: crypto_ai_events
-  publish_timeout_ms: 20
-
-hot_path:
-  enabled: true
-  allow_live_execution: false
-  publish_events: true
-  total_hot_path_budget_ms: 300
-  forbidden_direct_calls:
-    - telegram
-    - spreadsheet
-    - feedback_engine
-    - store_writer
-
-cold_path:
-  enabled: true
-  store_dir: data/stores
-  worker_batch_size: 500
-
-# Step173 v5 Parallel Gate Runner
-parallel_gate_runner:
-  enabled: true
-
-hot_path_timeouts:
-  data_quality_gate_ms: 50
-  research_signal_gate_ms: 20
-  liquidity_gate_ms: 100
-  venue_control_gate_ms: 30
-  venue_health_gate_ms: 50
-  strategy_condition_gate_ms: 30
-  risk_guard_ms: 50
-  execution_guard_ms: 50
-  total_hot_path_budget_ms: 300
-
-# Step174 v5 Shadow Execution + Order Lifecycle
-shadow_execution:
-  enabled: true
-  allow_live_order: false
-  ack_simulation_enabled: true
-  lifecycle_store_path: data/stores/order_lifecycle_store.jsonl
-
-# Step175 v5 StandX AuthDaemon
-standx_auth:
-  enabled: false
-  refresh_before_expiry_ratio: 0.75
-  min_token_ttl_sec_for_order: 60
-  adapter_refresh_allowed: false
-  token_missing_behavior: block_order
-  refresh_failure_behavior: mark_venue_degraded
-  token_cache_source: memory
-
-
-incident_response:
-  enabled: true
-  runbook_output_path: storage/latest/incident_runbook_latest.json
-  recovery_plan_path: storage/latest/recovery_plan_latest.json
-  recovery_auto_execute: false
-  venue_control_path: storage/latest/venue_control_status.json
-  require_confirmation_for_recovery_commands: true
-
-# Step185 v5 Venue Control Gate Integration
-venue_control:
-  enabled: true
-  status_path: storage/latest/venue_control_status.json
-  fail_closed_on_corrupt_file: true
-  local_flag_only: true
-
-
-# Step193 v5 Release Runtime Config Validation + Env Template Hardening
-runtime_config_validation:
-  enabled: true
-  env_template_hardened: true
-  release_config_validation_required: true
-  operator_allowlist_fail_closed: true
-  operator_allowlist_example_only_in_release: true
-  required_live_disabled_defaults:
-    - safety.live_trading_enabled
-    - trading.allow_live_orders
-    - hot_path.allow_live_execution
-    - shadow_execution.allow_live_order
-    - telegram.enabled
-    - incident_response.recovery_auto_execute
-
-# Step194 v5 Secrets Handling + Local Override Policy
-secrets_policy:
-  enabled: true
-  fail_on_release_leak: true
-  fail_on_secret_pattern_match: true
-  env_secret_scan_enabled: true
-  allow_placeholder_values: true
-  allow_real_secret_values_in_package: false
-  release_include_secrets: false
-  release_include_local_overrides: false
-  local_override_file: config/local_overrides.yaml
-  local_override_example_file: config/local_overrides.example.yaml
-  operator_allowlist_file: config/operator_allowlist.json
-  venue_credentials_file: secrets/venue_credentials.json
-  telegram_bot_token_file: secrets/telegram_bot_token.txt
-  standx_auth_token_file: secrets/standx_auth_token.json
-  release_forbidden_paths:
-    - .env
-    - .env.local
-    - .env.production
-    - config/local_overrides.yaml
-    - config/operator_allowlist.json
-    - config/venue_credentials.json
-    - config/secrets.yaml
-    - secrets/venue_credentials.json
-    - secrets/telegram_bot_token.txt
-    - secrets/standx_auth_token.json
-
-# Step195 v5 Production Cutover Preflight Checklist
-production_cutover:
-  enabled: false
-  live_cutover_allowed: false
-  preflight_required: true
-  preflight_mode: dry_run
-  require_manual_ack: true
-  require_confirmation_phrase: true
-  confirmation_phrase: CONFIRM_PRODUCTION_CUTOVER
-  require_release_smoke: true
-  require_runtime_config_validation: true
-  require_secrets_policy_validation: true
-  require_safety_boundary_regression: true
-  require_local_env_file: true
-  require_local_overrides: true
-  require_operator_allowlist: true
-  require_venue_credentials: true
-  require_telegram_token: true
-  fail_closed_on_missing_local_inputs: true
-  dry_run_cannot_approve_cutover: true
-  local_only_inputs:
-    - .env
-    - config/local_overrides.yaml
-    - config/operator_allowlist.json
-    - secrets/venue_credentials.json
-    - secrets/telegram_bot_token.txt
-
-# Step196 v5 Production Cutover Simulation Mode
-production_cutover_simulation:
-  enabled: false
-  use_placeholder_inputs: true
-  apply_cutover: false
-  cleanup_fixture: true
-  fixture_policy: temporary_local_only_files
-  require_preflight_ready: true
+validation:
+  full_regression_runtime_hygiene:
+    step: 280
+    strategy: chunked_pytest_suites_with_progress_and_runtime_report
+    single_pytest_tests_command_replaced_in_ci: true
+    focused_regression_latest_step: 280
+    full_pytest_completed_green_required_before_signed_testnet_execution: true
+    live_trading_enabled: false
+    testnet_order_submission_allowed: false
+    external_order_submission_allowed: false
+    settings_write_enabled: false
+    score_weights_mutation_allowed: false
+  explicit_signed_testnet_execution_approval_packet:
+    step: 281
+    stage: review_only_explicit_signed_testnet_execution_approval_packet
+    require_step279_probe_result_summary: true
+    require_step280_full_regression_report: true
+    signed_testnet_execution_allowed: false
+    testnet_order_submission_allowed: false
+    external_order_submission_allowed: false
+    settings_write_enabled: false
+    score_weights_mutation_allowed: false

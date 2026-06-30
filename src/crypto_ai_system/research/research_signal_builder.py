@@ -6,7 +6,11 @@ from typing import Any
 from crypto_ai_system.analysis.scenario_builder import build_scenarios
 from crypto_ai_system.config import AppConfig
 from crypto_ai_system.data.data_source_policy import classify_data_source
-from crypto_ai_system.venue.research_signal_venue_context import build_venue_execution_context
+from crypto_ai_system.utils.audit import utc_now_canonical
+
+
+RESEARCH_SIGNAL_V2_VERSION = 'research_signal_v2_step259_weight_calibration_permission_distribution'
+RESEARCH_SIGNAL_LINEAGE_VERSION = 'research_signal_lineage_step270_data_snapshot_health_chain'
 
 
 def _float(value: Any, default: float = 0.0) -> float:
@@ -21,7 +25,7 @@ def _float(value: Any, default: float = 0.0) -> float:
 def _risk_policy(snapshot: dict[str, Any], cfg: AppConfig) -> tuple[list[str], list[str], str]:
     """Return hard blocks, soft reductions, and final risk level.
 
-    Step162 keeps the Trading Bot connection as a permission signal instead of
+    Step258 keeps the Trading Bot connection as a permission signal instead of
     changing entry/SL/TP generation. Hard blocks prevent new entries. Soft
     reductions allow a setup but tell the Trading Bot to reduce size later.
     """
@@ -177,33 +181,44 @@ def build_research_signal(snapshot: dict[str, Any], condition: dict[str, Any], c
     timeframe = str(snapshot.get('timeframe') or cfg.get('data.timeframe', 'PT1H'))
     exchange_market = str(snapshot.get('exchange_market') or cfg.get('data.exchange_market', 'BTC-USD'))
     decision = _entry_decision(snapshot, cfg, policy.trading_allowed, policy.block_reasons)
-    venue_mode = str(snapshot.get('venue_mode') or snapshot.get('execution_mode') or cfg.get('venue.mode', 'paper'))
-    require_venue_data = bool(cfg.get('venue.require_venue_data_for_signal', False))
-    venue_context = build_venue_execution_context(snapshot, mode=venue_mode, require_venue_data=require_venue_data).to_dict()
-
-    # Step169: venue data enriches ResearchSignal but does not replace the
-    # Step170 Production Entry Gate. If venue data is present and no venue is
-    # eligible, prevent new entries so Trading Bot cannot route an unsafe order.
-    venue_hard_blocks = []
-    if venue_context.get('venue_rank') and not venue_context.get('venue_execution_allowed'):
-        venue_hard_blocks.append('NO_ELIGIBLE_EXECUTION_VENUE')
-    if require_venue_data and not venue_context.get('venue_execution_allowed'):
-        venue_hard_blocks.append('VENUE_DATA_MISSING')
-    if venue_hard_blocks:
-        decision['blocks'] = sorted(set((decision.get('blocks') or []) + venue_hard_blocks))
-        decision['risk_level'] = 'blocked'
-        decision['entry_allowed'] = False
-        decision['allow_long'] = False
-        decision['allow_short'] = False
-        decision['allow_new_position'] = False
-
     side = decision['side']
-    raw_id = f'{symbol}|{timeframe}|{timestamp}|{src}|{side}|{venue_context.get('preferred_venue')}'
-    signal_id = hashlib.sha1(raw_id.encode('utf-8')).hexdigest()[:16]
+    profile_id = str(snapshot.get('profile_id') or snapshot.get('research_profile_id') or cfg.get('research.active_profile_id', 'default_review_profile'))
+    profile_version = str(snapshot.get('profile_version') or cfg.get('research.profile_version', 'unknown'))
+    config_version = str(snapshot.get('config_version') or cfg.get('project.version', 'unknown'))
+    data_snapshot_id = snapshot.get('data_snapshot_id')
+    feature_snapshot_id = snapshot.get('feature_snapshot_id')
+    feature_matrix_sha256 = snapshot.get('feature_matrix_sha256')
+    source_bundle_sha256 = snapshot.get('source_bundle_sha256')
+    data_snapshot_manifest_sha256 = snapshot.get('data_snapshot_manifest_sha256')
+    optional_data_health = snapshot.get('optional_data_health') if isinstance(snapshot.get('optional_data_health'), dict) else {}
+    manifest = snapshot.get('feature_snapshot_manifest') if isinstance(snapshot.get('feature_snapshot_manifest'), dict) else {}
+    data_snapshot_id = data_snapshot_id or manifest.get('data_snapshot_id')
+    feature_snapshot_id = feature_snapshot_id or manifest.get('feature_snapshot_id')
+    feature_matrix_sha256 = feature_matrix_sha256 or manifest.get('feature_matrix_sha256')
+    source_bundle_sha256 = source_bundle_sha256 or manifest.get('source_bundle_sha256')
+    data_snapshot_manifest_sha256 = data_snapshot_manifest_sha256 or manifest.get('data_snapshot_manifest_sha256')
+    optional_data_health = optional_data_health or manifest.get('optional_data_health', {})
+    raw_id = f'{symbol}|{timeframe}|{timestamp}|{src}|{side}|{profile_id}|{feature_snapshot_id}|{feature_matrix_sha256}'
+    signal_id = hashlib.sha256(raw_id.encode('utf-8')).hexdigest()[:24]
     scenarios = build_scenarios(snapshot).to_dict()
     score_total = _float(snapshot.get('score_total_score') or snapshot.get('total_score'))
     return {
         'signal_id': signal_id,
+        'research_signal_id': signal_id,
+        'signal_version': RESEARCH_SIGNAL_LINEAGE_VERSION,
+        'profile_id': profile_id,
+        'profile_version': profile_version,
+        'config_version': config_version,
+        'data_snapshot_id': data_snapshot_id,
+        'feature_snapshot_id': feature_snapshot_id,
+        'feature_matrix_sha256': feature_matrix_sha256,
+        'source_bundle_sha256': source_bundle_sha256,
+        'data_snapshot_manifest_sha256': data_snapshot_manifest_sha256,
+        'optional_data_health': optional_data_health,
+        'missing_optional_source_count': snapshot.get('missing_optional_source_count') or manifest.get('missing_optional_source_count'),
+        'stale_optional_source_count': snapshot.get('stale_optional_source_count') or manifest.get('stale_optional_source_count'),
+        'live_candidate_eligible': bool(snapshot.get('live_candidate_eligible', manifest.get('live_candidate_eligible', False))),
+        'created_at_utc': utc_now_canonical(),
         'timestamp': timestamp,
         'symbol': symbol,
         'timeframe': timeframe,
@@ -212,6 +227,8 @@ def build_research_signal(snapshot: dict[str, Any], condition: dict[str, Any], c
         'data_source_role': policy.role,
         'data_quality_status': str(snapshot.get('data_quality_status') or 'UNKNOWN'),
         'data_freshness_sec': snapshot.get('data_freshness_sec'),
+        'stale_optional_data': bool(snapshot.get('stale_optional_data', False)),
+        'missing_optional_data_neutral': bool(snapshot.get('missing_optional_data_neutral', False)),
         'trading_allowed_by_data_source': policy.trading_allowed,
         'close': snapshot.get('close'),
         'score_total': score_total,
@@ -220,13 +237,6 @@ def build_research_signal(snapshot: dict[str, Any], condition: dict[str, Any], c
         'market_condition': str(snapshot.get('market_condition') or condition.get('final_condition') or 'UNKNOWN'),
         'mtf_bias': str(snapshot.get('mtf_bias') or 'UNKNOWN'),
         'mtf_alignment_score': _float(snapshot.get('mtf_alignment_score')),
-        'preferred_venue': venue_context.get('preferred_venue'),
-        'backup_venue': venue_context.get('backup_venue'),
-        'venue_rank': venue_context.get('venue_rank'),
-        'venue_health_score': venue_context.get('venue_health_score'),
-        'exchange_execution_score': venue_context.get('exchange_execution_score'),
-        'venue_block_reasons': venue_context.get('venue_block_reasons'),
-        'venue_execution_allowed': venue_context.get('venue_execution_allowed'),
         'entry_side': side,
         'entry_allowed': bool(decision['entry_allowed']),
         'entry_confidence': decision['confidence'],
@@ -241,8 +251,6 @@ def build_research_signal(snapshot: dict[str, Any], condition: dict[str, Any], c
             'etf_flow': snapshot.get('score_etf_flow'),
             'stablecoin_liquidity': snapshot.get('score_stablecoin_liquidity'),
             'risk': snapshot.get('score_risk'),
-            'venue_health': venue_context.get('venue_health_score'),
-            'exchange_execution': venue_context.get('exchange_execution_score'),
             'onchain': snapshot.get('score_onchain'),
         },
         'features': {
@@ -262,30 +270,20 @@ def build_research_signal(snapshot: dict[str, Any], condition: dict[str, Any], c
             'stablecoin_supply_change_7d': snapshot.get('stablecoin_total_mcap_7d_change'),
             'taker_buy_sell_ratio': snapshot.get('taker_buy_sell_ratio'),
             'top_trader_long_short_ratio': snapshot.get('top_trader_position_long_short_ratio'),
-            'preferred_venue': venue_context.get('preferred_venue'),
-            'backup_venue': venue_context.get('backup_venue'),
-            'eligible_venues': venue_context.get('eligible_venues'),
-            'venue_health_score': venue_context.get('venue_health_score'),
-            'exchange_execution_score': venue_context.get('exchange_execution_score'),
         },
         'trade_permission': {
             'allow_long': bool(decision['allow_long']),
             'allow_short': bool(decision['allow_short']),
             'allow_new_position': bool(decision['allow_new_position']),
             'risk_level': decision['risk_level'],
-            'preferred_venue': venue_context.get('preferred_venue'),
-            'backup_venue': venue_context.get('backup_venue'),
-            'venue_rank': venue_context.get('venue_rank'),
-            'venue_health_score': venue_context.get('venue_health_score'),
-            'exchange_execution_score': venue_context.get('exchange_execution_score'),
-            'venue_execution_allowed': venue_context.get('venue_execution_allowed'),
-            'venue_block_reasons': venue_context.get('venue_block_reasons'),
             'risk_warnings': decision['warnings'],
             'block_reasons': decision['blocks'],
+            'live_candidate_eligible': bool(snapshot.get('live_candidate_eligible', False)),
+            'missing_optional_data_neutral': bool(snapshot.get('missing_optional_data_neutral', False)),
+            'stale_optional_data': bool(snapshot.get('stale_optional_data', False)),
         },
         'price_context': snapshot.get('price_context') or {},
         'scenarios': scenarios,
-        'venue_context': venue_context,
         'snapshot': snapshot,
-        'version': 'research_signal_v2_step169_venue_extension',
+        'version': RESEARCH_SIGNAL_V2_VERSION,
     }

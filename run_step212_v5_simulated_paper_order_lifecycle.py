@@ -1,3 +1,8 @@
+
+from scripts.common import bootstrap
+
+bootstrap()
+
 from pathlib import Path
 
 from crypto_ai_system.execution.simulated_paper_order_lifecycle import (

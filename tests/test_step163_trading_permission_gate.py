@@ -3,13 +3,13 @@ from __future__ import annotations
 from crypto_ai_system.config import load_config
 from crypto_ai_system.trading.permission_gate import evaluate_trade_permission, trading_signal_payload_from_research_signal
 from crypto_ai_system.trading.trading_bot import TradingBot
-from trading.permission_gate import signal_payload_from_research_signal
+from crypto_ai_system.trading.permission_gate import signal_payload_from_research_signal
 
 
 def _base_research_signal(**overrides):
     payload = {
         'signal_id': 'sig_step163_unit',
-        'version': 'research_signal_v2_step163_permission_gate',
+        'version': 'research_signal_v2_step258_feature_store_permission_gate',
         'symbol': 'BTC-PERP',
         'entry_side': 'LONG',
         'entry_allowed': True,

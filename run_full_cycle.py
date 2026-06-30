@@ -1,18 +1,22 @@
 from __future__ import annotations
 
+from scripts.common import bootstrap
+
+bootstrap()
+
 from collectors.market_data_collector import collect_market_data
 from builders.market_snapshot import build_market_snapshot
 from builders.market_context import build_market_context
-from research.research_engine import run_research_cycle
-from research.decision_engine import run_research_decision
+from crypto_ai_system.research.research_engine import run_research_cycle
+from crypto_ai_system.research.decision_engine import run_research_decision
 from data_health.health_check import run_data_health_check
 from risk.risk_guard import run_risk_guard
-from trading.trading_cycle import run_trading_cycle
+from crypto_ai_system.trading.trading_cycle import run_trading_cycle
 from bridge.research_trading_bridge import run_research_trading_bridge
-from execution.order_executor import run_order_executor
-from execution.reconciler import run_reconciler
+from crypto_ai_system.execution.order_executor import run_order_executor
+from crypto_ai_system.execution.reconciler import run_reconciler
 from analysis.live_shadow import run_live_shadow_report
-from reports.limited_live_readiness import build_limited_live_readiness_report
+from crypto_ai_system.reports.limited_live_readiness import build_limited_live_readiness_report
 from integrations.spreadsheet_exporter import export_spreadsheet_schema_v3
 
 

@@ -8,8 +8,8 @@ from crypto_ai_system.execution.paper_execution_dry_run_bridge import (
 )
 
 
-def test_step211_creates_dry_run_order_intent_artifacts():
-    root = Path(__file__).resolve().parents[1]
+def test_step211_creates_dry_run_order_intent_artifacts(isolated_project_root):
+    root = isolated_project_root
     result = execute_paper_execution_dry_run_bridge(root, write_output=True)
     assert result.status == STEP211_STATUS_OK
     assert result.paper_execution_dry_run_bridge_created is True
@@ -19,8 +19,8 @@ def test_step211_creates_dry_run_order_intent_artifacts():
     assert result.candidate_summary_count > 0
 
 
-def test_step211_keeps_all_execution_boundaries_disabled():
-    root = Path(__file__).resolve().parents[1]
+def test_step211_keeps_all_execution_boundaries_disabled(isolated_project_root):
+    root = isolated_project_root
     result = execute_paper_execution_dry_run_bridge(root, write_output=True)
     assert result.paper_order_execution_enabled is False
     assert result.paper_trade_execution_enabled is False
@@ -42,8 +42,8 @@ def test_step211_keeps_all_execution_boundaries_disabled():
         assert intent["live_order_executed"] is False
 
 
-def test_step211_validation_artifacts_exist_and_idempotency_is_unique():
-    root = Path(__file__).resolve().parents[1]
+def test_step211_validation_artifacts_exist_and_idempotency_is_unique(isolated_project_root):
+    root = isolated_project_root
     execute_paper_execution_dry_run_bridge(root, write_output=True)
     validation = validate_paper_execution_dry_run_bridge(root)
     assert validation.status == STEP211_VALIDATION_OK

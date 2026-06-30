@@ -8,9 +8,9 @@ from crypto_ai_system.feedback.paper_lifecycle_outcome_store import (
 )
 
 
-def test_step213_creates_outcome_store_and_aggregates():
-    root = Path(__file__).resolve().parents[1]
-    result = execute_paper_lifecycle_outcome_store(root, write_output=True)
+def test_step213_creates_outcome_store_and_aggregates(isolated_project_root):
+    root = isolated_project_root
+    result = execute_paper_lifecycle_outcome_store(root, write_output=True, allow_source_regeneration=True)
     assert result.status == STEP213_STATUS_OK
     assert result.outcome_store_created is True
     assert result.outcome_evidence_store_enabled is True
@@ -20,9 +20,9 @@ def test_step213_creates_outcome_store_and_aggregates():
     assert result.candidate_aggregate_count > 0
 
 
-def test_step213_keeps_execution_and_live_boundaries_disabled():
-    root = Path(__file__).resolve().parents[1]
-    result = execute_paper_lifecycle_outcome_store(root, write_output=True)
+def test_step213_keeps_execution_and_live_boundaries_disabled(isolated_project_root):
+    root = isolated_project_root
+    result = execute_paper_lifecycle_outcome_store(root, write_output=True, allow_source_regeneration=True)
     assert result.paper_order_execution_enabled is False
     assert result.paper_trade_execution_enabled is False
     assert result.adapter_routing_enabled is False
@@ -45,9 +45,9 @@ def test_step213_keeps_execution_and_live_boundaries_disabled():
         assert aggregate["live_trading_allowed"] is False
 
 
-def test_step213_validation_artifacts_are_valid():
-    root = Path(__file__).resolve().parents[1]
-    execute_paper_lifecycle_outcome_store(root, write_output=True)
+def test_step213_validation_artifacts_are_valid(isolated_project_root):
+    root = isolated_project_root
+    execute_paper_lifecycle_outcome_store(root, write_output=True, allow_source_regeneration=True)
     validation = validate_paper_lifecycle_outcome_store(root)
     assert validation.status == STEP213_VALIDATION_OK
     assert validation.result_hash_valid is True

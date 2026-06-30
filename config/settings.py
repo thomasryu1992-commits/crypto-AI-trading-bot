@@ -10,7 +10,9 @@ except Exception:
     def load_dotenv(*args: Any, **kwargs: Any) -> bool:
         return False
 
-load_dotenv()
+# Dotenv loading is explicit; importing this module must not mutate process state.
+def load_project_dotenv(path: str | Path | None = None) -> bool:
+    return load_dotenv(path) if path is not None else load_dotenv()
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 STORAGE_DIR = PROJECT_ROOT / os.getenv("STORAGE_DIR", "storage")
@@ -22,8 +24,13 @@ DATA_DIR = PROJECT_ROOT / os.getenv("DATA_DIR", "data")
 REPORTS_DIR = PROJECT_ROOT / os.getenv("REPORTS_DIR", "reports")
 SECRETS_DIR = PROJECT_ROOT / os.getenv("SECRETS_DIR", "secrets")
 
-for _d in [STORAGE_DIR, LATEST_DIR, BACKUP_DIR, QUEUE_DIR, LOGS_DIR, DATA_DIR, REPORTS_DIR, SECRETS_DIR]:
-    _d.mkdir(parents=True, exist_ok=True)
+RUNTIME_DIRECTORIES = [STORAGE_DIR, LATEST_DIR, BACKUP_DIR, QUEUE_DIR, LOGS_DIR, DATA_DIR, REPORTS_DIR, SECRETS_DIR]
+
+def ensure_runtime_directories() -> list[Path]:
+    """Create runtime directories explicitly from runner/bootstrap code, not at import time."""
+    for directory in RUNTIME_DIRECTORIES:
+        directory.mkdir(parents=True, exist_ok=True)
+    return list(RUNTIME_DIRECTORIES)
 
 
 def _first_env(names: list[str], default: str = "") -> str:
@@ -150,6 +157,13 @@ MAX_ORDER_NOTIONAL_USDC = env_float("MAX_ORDER_NOTIONAL_USDC", MAX_ORDER_NOTIONA
 MAX_DAILY_LOSS_USDC = env_float("MAX_DAILY_LOSS_USDC", MAX_DAILY_LOSS_USDT)
 MAX_WEEKLY_LOSS_USDC = env_float("MAX_WEEKLY_LOSS_USDC", MAX_WEEKLY_LOSS_USDT)
 TESTNET_SIGNED_ORDER_ENABLED = env_bool("TESTNET_SIGNED_ORDER_ENABLED", False)
+SIGNED_TESTNET_ADAPTER_CONTRACT_ENABLED = env_bool("SIGNED_TESTNET_ADAPTER_CONTRACT_ENABLED", False)
+SIGNED_TESTNET_PLACE_ORDER_ENABLED = env_bool("SIGNED_TESTNET_PLACE_ORDER_ENABLED", False)
+SIGNED_TESTNET_MANUAL_APPROVAL_REQUIRED = env_bool("SIGNED_TESTNET_MANUAL_APPROVAL_REQUIRED", True)
+SIGNED_TESTNET_REQUIRE_TESTNET_KEY_SCOPE = env_bool("SIGNED_TESTNET_REQUIRE_TESTNET_KEY_SCOPE", True)
+SIGNED_TESTNET_LIVE_KEY_ALLOWED = env_bool("SIGNED_TESTNET_LIVE_KEY_ALLOWED", False)
+SIGNED_TESTNET_MAX_ORDER_NOTIONAL_USDT = env_float("SIGNED_TESTNET_MAX_ORDER_NOTIONAL_USDT", 5.0)
+SIGNED_TESTNET_MAX_DAILY_ORDER_COUNT = env_int("SIGNED_TESTNET_MAX_DAILY_ORDER_COUNT", 3)
 MAX_LIVE_TRADES_PER_DAY = env_int("MAX_LIVE_TRADES_PER_DAY", 3)
 
 LIVE_SHADOW_MODE = env_bool("LIVE_SHADOW_MODE", True)
@@ -179,38 +193,6 @@ SCHEDULER_HEALTH_PATH = LATEST_DIR / "scheduler_health_result.json"
 PERMISSION_GATE_AUDIT_PATH = LOGS_DIR / "permission_gate_audit.jsonl"
 LATEST_PERMISSION_GATE_AUDIT_PATH = LATEST_DIR / "permission_gate_audit_latest.json"
 PAPER_RISK_LEVEL_REPORT_PATH = LATEST_DIR / "paper_risk_level_report.json"
-
-# Step165 scheduler / Telegram dry-run delivery
-TELEGRAM_DRY_RUN = env_bool("TELEGRAM_DRY_RUN", True)
-TELEGRAM_DELIVERY_MODE = env_str("TELEGRAM_DELIVERY_MODE", "dry_run")  # dry_run | send | disabled
-DAILY_OPERATION_ENABLED = env_bool("DAILY_OPERATION_ENABLED", True)
-SCHEDULER_ENABLED = env_bool("SCHEDULER_ENABLED", False)
-SCHEDULER_DAILY_TIME = env_str("SCHEDULER_DAILY_TIME", "09:00")
-SCHEDULER_TIMEZONE = env_str("SCHEDULER_TIMEZONE", REPORT_TIMEZONE)
-SCHEDULER_COMMAND = env_str("SCHEDULER_COMMAND", "python run_step165_daily_operation.py")
-TELEGRAM_DELIVERY_RESULT_PATH = LATEST_DIR / "telegram_delivery_latest.json"
-DAILY_OPERATION_RESULT_PATH = LATEST_DIR / "daily_operation_result.json"
-SCHEDULER_PLAN_PATH = LATEST_DIR / "scheduler_plan.json"
-
-
-# Step166 production readiness / recovery / alert dry-run
-PRODUCTION_READINESS_ENABLED = env_bool("PRODUCTION_READINESS_ENABLED", True)
-PRODUCTION_MAX_OUTPUT_AGE_MINUTES = env_int("PRODUCTION_MAX_OUTPUT_AGE_MINUTES", 180)
-TELEGRAM_MIN_MESSAGE_LENGTH = env_int("TELEGRAM_MIN_MESSAGE_LENGTH", 80)
-TELEGRAM_REQUIRED_PHRASES = env_str("TELEGRAM_REQUIRED_PHRASES", "Crypto,Trade Permission,Risk Level")
-SCHEDULER_FAILURE_ALERT_MODE = env_str("SCHEDULER_FAILURE_ALERT_MODE", "dry_run")
-PRODUCTION_READINESS_RESULT_PATH = LATEST_DIR / "production_readiness_result.json"
-SCHEDULER_FAILURE_ALERT_PAYLOAD_PATH = LATEST_DIR / "scheduler_failure_alert_payload.json"
-
-# Step167 Telegram send approval / production cutover
-TELEGRAM_SEND_APPROVED = env_bool("TELEGRAM_SEND_APPROVED", False)
-TELEGRAM_SEND_APPROVAL_REQUIRED_PHRASE = env_str("TELEGRAM_SEND_APPROVAL_REQUIRED_PHRASE", "APPROVE_TELEGRAM_SEND")
-TELEGRAM_SEND_APPROVAL_PHRASE = env_str("TELEGRAM_SEND_APPROVAL_PHRASE", "")
-TELEGRAM_SEND_REQUIRE_PRODUCTION_READY = env_bool("TELEGRAM_SEND_REQUIRE_PRODUCTION_READY", True)
-PRODUCTION_CUTOVER_TARGET = env_str("PRODUCTION_CUTOVER_TARGET", "telegram_send")
-PRODUCTION_CUTOVER_ALLOW_LOCAL_MODE = env_bool("PRODUCTION_CUTOVER_ALLOW_LOCAL_MODE", True)
-TELEGRAM_SEND_APPROVAL_STATUS_PATH = LATEST_DIR / "telegram_send_approval_status.json"
-PRODUCTION_CUTOVER_CHECKLIST_PATH = LATEST_DIR / "production_cutover_checklist.json"
 
 # History / backup / queue
 EVENT_LOG_PATH = LOGS_DIR / "event_log.jsonl"
@@ -256,26 +238,6 @@ class RuntimeSettings:
     telegram_enabled = TELEGRAM_ENABLED
     telegram_bot_token = TELEGRAM_BOT_TOKEN
     telegram_chat_id = TELEGRAM_CHAT_ID
-    telegram_dry_run = TELEGRAM_DRY_RUN
-    telegram_delivery_mode = TELEGRAM_DELIVERY_MODE
-
-    # Step165 scheduler/daily operation
-    daily_operation_enabled = DAILY_OPERATION_ENABLED
-    scheduler_enabled = SCHEDULER_ENABLED
-    scheduler_daily_time = SCHEDULER_DAILY_TIME
-    scheduler_timezone = SCHEDULER_TIMEZONE
-    scheduler_command = SCHEDULER_COMMAND
-    production_readiness_enabled = PRODUCTION_READINESS_ENABLED
-    production_max_output_age_minutes = PRODUCTION_MAX_OUTPUT_AGE_MINUTES
-    telegram_min_message_length = TELEGRAM_MIN_MESSAGE_LENGTH
-    telegram_required_phrases = TELEGRAM_REQUIRED_PHRASES
-    scheduler_failure_alert_mode = SCHEDULER_FAILURE_ALERT_MODE
-    telegram_send_approved = TELEGRAM_SEND_APPROVED
-    telegram_send_approval_required_phrase = TELEGRAM_SEND_APPROVAL_REQUIRED_PHRASE
-    telegram_send_approval_phrase = TELEGRAM_SEND_APPROVAL_PHRASE
-    telegram_send_require_production_ready = TELEGRAM_SEND_REQUIRE_PRODUCTION_READY
-    production_cutover_target = PRODUCTION_CUTOVER_TARGET
-    production_cutover_allow_local_mode = PRODUCTION_CUTOVER_ALLOW_LOCAL_MODE
 
     # Spreadsheet
     spreadsheet_enabled = SPREADSHEET_ENABLED
@@ -297,10 +259,19 @@ class RuntimeSettings:
     live_trading_enabled = LIVE_TRADING_ENABLED
     enable_real_orders = ENABLE_REAL_ORDERS
     testnet_signed_order_enabled = TESTNET_SIGNED_ORDER_ENABLED
+    signed_testnet_adapter_contract_enabled = SIGNED_TESTNET_ADAPTER_CONTRACT_ENABLED
+    signed_testnet_place_order_enabled = SIGNED_TESTNET_PLACE_ORDER_ENABLED
+    signed_testnet_manual_approval_required = SIGNED_TESTNET_MANUAL_APPROVAL_REQUIRED
+    signed_testnet_require_testnet_key_scope = SIGNED_TESTNET_REQUIRE_TESTNET_KEY_SCOPE
+    signed_testnet_live_key_allowed = SIGNED_TESTNET_LIVE_KEY_ALLOWED
+    signed_testnet_max_order_notional_usdt = SIGNED_TESTNET_MAX_ORDER_NOTIONAL_USDT
+    signed_testnet_max_daily_order_count = SIGNED_TESTNET_MAX_DAILY_ORDER_COUNT
 
 
 settings = RuntimeSettings()
 
-if LIVE_TRADING_ENABLED and TRADING_MODE == "live":
-    if LIVE_TRADING_CONFIRMATION != LIVE_TRADING_CONFIRMATION_PHRASE:
-        raise RuntimeError("LIVE_TRADING_CONFIRMATION mismatch. Real live trading remains blocked.")
+def validate_live_trading_confirmation() -> None:
+    """Validate live-trading confirmation explicitly at runtime, not during import."""
+    if LIVE_TRADING_ENABLED and TRADING_MODE == "live":
+        if LIVE_TRADING_CONFIRMATION != LIVE_TRADING_CONFIRMATION_PHRASE:
+            raise RuntimeError("LIVE_TRADING_CONFIRMATION mismatch. Real live trading remains blocked.")

@@ -12,15 +12,15 @@ storage/logs/*
 !storage/logs/.gitkeep
 reports/*.json
 reports/*.csv
-# Step194 local-only secrets and runtime overrides
-.env.local
-.env.production
-.env.*
-!.env.example
-config/local_overrides.yaml
-config/operator_allowlist.json
-config/venue_credentials.json
-config/secrets.yaml
-!secrets/*.example.json
-!secrets/*.example.yaml
-!secrets/*.example.yml
+
+# Step238 generated/runtime artifacts
+.pytest_cache/
+__pycache__/
+*.pyc
+data/reports/
+data/stores/
+storage/latest/
+storage/logs/
+storage/tmp/
+dist/
+*.log

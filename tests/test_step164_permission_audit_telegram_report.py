@@ -4,8 +4,8 @@ import json
 from pathlib import Path
 
 from notify.telegram_summary_builder import build_daily_telegram_message
-from trading.permission_audit import build_permission_gate_audit_record, log_permission_gate_audit
-from trading.paper_report import build_paper_risk_level_report_from_rows, build_and_save_paper_risk_level_report
+from crypto_ai_system.trading.permission_audit import build_permission_gate_audit_record, log_permission_gate_audit
+from crypto_ai_system.trading.paper_report import build_paper_risk_level_report_from_rows, build_and_save_paper_risk_level_report
 
 
 def _signal(risk_level: str = 'reduced') -> dict:

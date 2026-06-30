@@ -83,11 +83,6 @@ class TradePermissionDecision:
     reasons: list[str]
     research_signal_id: str | None = None
     signal_version: str | None = None
-    preferred_venue: str | None = None
-    backup_venue: str | None = None
-    venue_rank: list[dict[str, Any]] | None = None
-    venue_block_reasons: dict[str, list[str]] | None = None
-    exchange_execution_score: float = 0.0
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -120,12 +115,6 @@ def evaluate_trade_permission(payload: Mapping[str, Any] | None, cfg: Any = None
     warnings = []
     warnings.extend(_as_list(signal.get('risk_warnings')))
     warnings.extend(_as_list(permission.get('risk_warnings')))
-
-    preferred_venue = permission.get('preferred_venue') or signal.get('preferred_venue')
-    backup_venue = permission.get('backup_venue') or signal.get('backup_venue')
-    venue_rank = permission.get('venue_rank') or signal.get('venue_rank') or []
-    venue_block_reasons = permission.get('venue_block_reasons') or signal.get('venue_block_reasons') or {}
-    exchange_execution_score = _to_float(permission.get('exchange_execution_score') or signal.get('exchange_execution_score'), 0.0)
 
     if risk_level == 'blocked':
         blocks.append('RESEARCH_SIGNAL_RISK_LEVEL_BLOCKED')
@@ -184,11 +173,6 @@ def evaluate_trade_permission(payload: Mapping[str, Any] | None, cfg: Any = None
         reasons=reasons,
         research_signal_id=str(signal.get('signal_id')) if signal.get('signal_id') else None,
         signal_version=str(signal.get('version')) if signal.get('version') else None,
-        preferred_venue=str(preferred_venue) if preferred_venue else None,
-        backup_venue=str(backup_venue) if backup_venue else None,
-        venue_rank=list(venue_rank) if isinstance(venue_rank, list) else [],
-        venue_block_reasons=dict(venue_block_reasons) if isinstance(venue_block_reasons, Mapping) else {},
-        exchange_execution_score=exchange_execution_score,
     )
 
 
@@ -218,10 +202,10 @@ def trading_signal_payload_from_research_signal(payload: Mapping[str, Any] | Non
         'position_size_multiplier': decision.position_size_multiplier,
         'block_reasons': decision.block_reasons,
         'risk_warnings': decision.risk_warnings,
-        'preferred_venue': decision.preferred_venue,
-        'backup_venue': decision.backup_venue,
-        'venue_rank': decision.venue_rank or [],
-        'venue_block_reasons': decision.venue_block_reasons or {},
-        'exchange_execution_score': decision.exchange_execution_score,
         'trade_permission': decision.to_dict(),
     }
+
+
+# Step241 compatibility export for legacy root trading.permission_gate callers.
+def signal_payload_from_research_signal(payload: Mapping[str, Any] | None, cfg: Any = None) -> dict[str, Any]:
+    return trading_signal_payload_from_research_signal(payload, cfg=cfg)

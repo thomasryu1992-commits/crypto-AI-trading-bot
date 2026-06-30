@@ -16,20 +16,6 @@ DEFAULT_SYMBOL_MAP = {
         'coinalyze': {
             'symbol': 'BTCUSDT_PERP.A',
         },
-        'hyperliquid': {
-            'exchange_market': 'BTC',
-            'base_asset': 'BTC',
-            'quote_asset': 'USD',
-            'settlement_asset': 'USDC',
-            'contract_type': 'PERPETUAL',
-        },
-        'standx': {
-            'exchange_market': 'BTC-USD',
-            'base_asset': 'BTC',
-            'quote_asset': 'USD',
-            'settlement_asset': 'DUSD',
-            'contract_type': 'PERPETUAL',
-        },
     },
     'ETH-PERP': {
         'extended': {
@@ -41,20 +27,6 @@ DEFAULT_SYMBOL_MAP = {
         },
         'coinalyze': {
             'symbol': 'ETHUSDT_PERP.A',
-        },
-        'hyperliquid': {
-            'exchange_market': 'ETH',
-            'base_asset': 'ETH',
-            'quote_asset': 'USD',
-            'settlement_asset': 'USDC',
-            'contract_type': 'PERPETUAL',
-        },
-        'standx': {
-            'exchange_market': 'ETH-USD',
-            'base_asset': 'ETH',
-            'quote_asset': 'USD',
-            'settlement_asset': 'DUSD',
-            'contract_type': 'PERPETUAL',
         },
     },
 }

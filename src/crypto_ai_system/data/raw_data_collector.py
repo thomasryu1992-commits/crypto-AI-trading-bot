@@ -16,6 +16,7 @@ from crypto_ai_system.storage.latest import write_latest
 from crypto_ai_system.storage.normalized_store import store_normalized_frames
 from crypto_ai_system.storage.paths import ensure_storage_dirs
 from crypto_ai_system.storage.raw_store import store_raw_bundle
+from crypto_ai_system.data.data_snapshot_manifest import build_data_snapshot_manifest, persist_data_snapshot_registries, write_data_snapshot_manifest
 
 
 def collect_raw_market_package(cfg: AppConfig) -> Dict[str, Any]:
@@ -57,6 +58,15 @@ def collect_raw_market_package(cfg: AppConfig) -> Dict[str, Any]:
         bundle[f'price_data_{tf}_raw'] = price_df
     bundle.update(additional_package.raw_frames)
     raw_files = store_raw_bundle(cfg, bundle)
+    data_snapshot_manifest = build_data_snapshot_manifest(
+        bundle,
+        additional_package.source_status,
+        cfg,
+        source_files=raw_files,
+        optional_data_health=additional_package.optional_data_health,
+    )
+    data_snapshot_manifest_path = write_data_snapshot_manifest(paths['raw'] / 'data_snapshot_manifest_latest.json', data_snapshot_manifest)
+    data_snapshot_registry_outputs = persist_data_snapshot_registries(cfg, data_snapshot_manifest)
     normalized_payload = {
         'candles': ohlcv,
         'derivatives': derivatives,
@@ -88,6 +98,13 @@ def collect_raw_market_package(cfg: AppConfig) -> Dict[str, Any]:
         'contracts': snapshot['data_contract'],
         'additional_data': additional_package.to_summary(),
         'additional_feature_rows': {k: len(v) for k, v in additional_package.feature_frames.items()},
+        'data_snapshot_registry': data_snapshot_registry_outputs,
+        'data_snapshot': {
+            'data_snapshot_id': data_snapshot_manifest.get('data_snapshot_id'),
+            'data_snapshot_sha256': data_snapshot_manifest.get('data_snapshot_sha256'),
+            'source_bundle_sha256': data_snapshot_manifest.get('source_bundle_sha256'),
+            'path': data_snapshot_manifest_path,
+        },
     }
 
     write_latest(paths['latest'] / 'price_context_snapshot.json', price_context)
@@ -95,6 +112,8 @@ def collect_raw_market_package(cfg: AppConfig) -> Dict[str, Any]:
     write_latest(paths['latest'] / 'market_snapshot.json', snapshot)
     write_latest(paths['latest'] / 'additional_data_snapshot.json', additional_package.to_summary())
     write_latest(paths['latest'] / 'additional_feature_snapshot.json', additional_package.feature_snapshot)
+    write_latest(paths['latest'] / 'optional_data_health.json', additional_package.optional_data_health or {})
+    write_latest(paths['latest'] / 'data_snapshot_manifest.json', data_snapshot_manifest)
     write_latest(paths['latest'] / 'data_health_snapshot.json', data_health)
     return {
         'snapshot': snapshot,
@@ -103,4 +122,7 @@ def collect_raw_market_package(cfg: AppConfig) -> Dict[str, Any]:
         'source': source,
         'rows': len(ohlcv),
         'data_health': data_health,
+        'data_snapshot_manifest': data_snapshot_manifest,
+        'data_snapshot_manifest_path': data_snapshot_manifest_path,
+        'data_snapshot_registry': data_snapshot_registry_outputs,
     }

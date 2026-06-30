@@ -4,15 +4,26 @@ import csv
 import hashlib
 import json
 from dataclasses import asdict, dataclass, field
-from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Tuple
 
 from crypto_ai_system.execution.paper_execution_dry_run_bridge import (
     execute_paper_execution_dry_run_bridge,
 )
+from crypto_ai_system.trading.order_id_chain import (
+    ORDER_ID_CHAIN_VERSION,
+    execution_id_from_order_intent,
+    reconciliation_id_from_execution,
+    chain_complete,
+)
+from crypto_ai_system.utils.audit import utc_now_canonical
 
 STEP212_STATUS_OK = "STEP212_V5_SIMULATED_PAPER_ORDER_LIFECYCLE_OK"
+STEP212_ID_CHAIN_VERSION = ORDER_ID_CHAIN_VERSION
+STEP212_RECONCILIATION_EVIDENCE_VERSION = "step272_paper_reconciliation_evidence_v1"
+DEFAULT_REVIEW_ONLY_FEE_BPS = 4.0
+DEFAULT_REVIEW_ONLY_SLIPPAGE_TOLERANCE_BPS = 2.0
+DEFAULT_SIMULATED_FILL_LATENCY_MS = 0.0
 STEP212_VALIDATION_OK = "STEP212_V5_SIMULATED_PAPER_ORDER_LIFECYCLE_VALIDATION_OK"
 
 LIFECYCLE_EVENT_SEQUENCE = [
@@ -27,6 +38,14 @@ LIFECYCLE_EVENT_SEQUENCE = [
 class SimulatedPaperOrderLifecycleEvent:
     lifecycle_event_id: str
     dry_run_order_intent_id: str
+    order_intent_id: str
+    decision_id: str
+    risk_gate_id: str
+    research_signal_id: str
+    profile_id: str
+    execution_id: str
+    reconciliation_id: str
+    order_id_chain_version: str
     idempotency_key: str
     source_event_id: str
     observation_id: str
@@ -56,6 +75,14 @@ class SimulatedPaperOrderLifecycleEvent:
 @dataclass
 class SimulatedPaperOrderLifecycleSummary:
     dry_run_order_intent_id: str
+    order_intent_id: str
+    decision_id: str
+    risk_gate_id: str
+    research_signal_id: str
+    profile_id: str
+    execution_id: str
+    reconciliation_id: str
+    order_id_chain_version: str
     idempotency_key: str
     observation_id: str
     registry_id: str
@@ -69,6 +96,20 @@ class SimulatedPaperOrderLifecycleSummary:
     simulated_fill_price: float
     simulated_close_r: float
     simulated_close_reason: str
+    expected_order_intent: Dict[str, Any]
+    simulated_execution: Dict[str, Any]
+    simulated_fill: Dict[str, Any]
+    position_delta: Dict[str, Any]
+    fee_model: Dict[str, Any]
+    slippage_model: Dict[str, Any]
+    reconciliation_status: str
+    reconciliation_mismatch: bool
+    mismatch_reasons: List[str]
+    reconciliation_evidence_hash: str
+    reconciliation_evidence_version: str
+    fill_latency_ms: float
+    slippage_bps: float
+    fee_usd: float
     lifecycle_blockers: List[str]
     adapter_called: bool
     real_exchange_order_id: str
@@ -115,7 +156,7 @@ class Step212SimulatedPaperOrderLifecycleResult:
     summaries: List[Dict[str, Any]]
     sample_lifecycle_events: List[Dict[str, Any]]
     blocker_summary: Dict[str, int]
-    timestamp_utc: str = field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
+    timestamp_utc: str = field(default_factory=utc_now_canonical)
     result_sha256: str = ""
 
     def to_dict(self) -> Dict[str, Any]:
@@ -137,6 +178,10 @@ class Step212ValidationResult:
     lifecycle_events_present: bool
     lifecycle_summaries_present: bool
     lifecycle_simulation_enabled: bool
+    canonical_order_id_chain_complete: bool
+    reconciliation_evidence_complete: bool
+    reconciliation_evidence_hash_valid: bool
+    no_reconciliation_mismatch: bool
     event_sequence_valid: bool
     no_duplicate_simulated_order_ids: bool
     no_paper_order_execution: bool
@@ -154,7 +199,7 @@ class Step212ValidationResult:
 
 
 def _utc_now() -> str:
-    return datetime.now(timezone.utc).isoformat()
+    return utc_now_canonical()
 
 
 def _canonical_json(value: Any) -> str:
@@ -189,7 +234,11 @@ def _write_csv(path: Path, rows: List[Dict[str, Any]]) -> None:
         writer.writeheader()
         for row in rows:
             out = dict(row)
-            out["lifecycle_blockers"] = "|".join(out.get("lifecycle_blockers", []))
+            for key, value in list(out.items()):
+                if isinstance(value, (dict, list)):
+                    out[key] = json.dumps(value, sort_keys=True, ensure_ascii=False)
+            out["lifecycle_blockers"] = "|".join(row.get("lifecycle_blockers", []))
+            out["mismatch_reasons"] = "|".join(row.get("mismatch_reasons", []))
             writer.writerow(out)
 
 
@@ -210,8 +259,8 @@ def _load_step211_intents(step211: Dict[str, Any]) -> List[Dict[str, Any]]:
 def _simulated_order_id(intent: Dict[str, Any]) -> str:
     raw = "|".join(
         [
-            "step212_simulated_order",
-            str(intent.get("dry_run_order_intent_id", "")),
+            "step212_simulated_order_legacy_alias",
+            str(intent.get("order_intent_id") or intent.get("dry_run_order_intent_id", "")),
             str(intent.get("idempotency_key", "")),
             str(intent.get("entry_price", "")),
         ]
@@ -219,11 +268,26 @@ def _simulated_order_id(intent: Dict[str, Any]) -> str:
     return "spo_" + hashlib.sha1(raw.encode("utf-8")).hexdigest()[:20]
 
 
+def _order_intent_id(intent: Dict[str, Any]) -> str:
+    return str(intent.get("order_intent_id") or intent.get("dry_run_order_intent_id") or "")
+
+
+def _execution_id(intent: Dict[str, Any], simulated_order_id: str) -> str:
+    existing = str(intent.get("execution_id") or "").strip()
+    if existing:
+        return existing
+    return execution_id_from_order_intent(_order_intent_id(intent), str(intent.get("idempotency_key", "")), simulated_order_id)
+
+
 def _intent_is_valid(intent: Dict[str, Any]) -> bool:
     return (
         float(intent.get("quantity", 0.0)) > 0.0
         and float(intent.get("entry_price", 0.0)) > 0.0
         and str(intent.get("dry_run_order_intent_id", ""))
+        and str(intent.get("order_intent_id", intent.get("dry_run_order_intent_id", "")))
+        and str(intent.get("decision_id", ""))
+        and str(intent.get("risk_gate_id", ""))
+        and str(intent.get("research_signal_id", ""))
         and str(intent.get("idempotency_key", ""))
     )
 
@@ -238,9 +302,230 @@ def _close_reason_from_r(r_multiple: float, source_exit_reason: str) -> str:
     return "SIMULATED_TIME_EXIT"
 
 
-def _base_event_kwargs(intent: Dict[str, Any], simulated_order_id: str) -> Dict[str, Any]:
+def _safe_float(value: Any, default: float = 0.0) -> float:
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        return default
+
+
+def _round8(value: float) -> float:
+    return round(float(value), 8)
+
+
+def _expected_order_intent(intent: Dict[str, Any]) -> Dict[str, Any]:
+    return {
+        "order_intent_id": _order_intent_id(intent),
+        "dry_run_order_intent_id": str(intent.get("dry_run_order_intent_id", "")),
+        "decision_id": str(intent.get("decision_id", "")),
+        "risk_gate_id": str(intent.get("risk_gate_id", "")),
+        "research_signal_id": str(intent.get("research_signal_id", "")),
+        "profile_id": str(intent.get("profile_id", "")),
+        "idempotency_key": str(intent.get("idempotency_key", "")),
+        "side": str(intent.get("side", "")),
+        "order_type": str(intent.get("order_type", "")),
+        "quantity": _round8(_safe_float(intent.get("quantity"))),
+        "entry_price": _round8(_safe_float(intent.get("entry_price"))),
+        "stop_loss": _round8(_safe_float(intent.get("stop_loss"))),
+        "take_profit": _round8(_safe_float(intent.get("take_profit"))),
+        "dry_run_notional_usd": _round8(_safe_float(intent.get("dry_run_notional_usd"))),
+        "source_event_id": str(intent.get("source_event_id", "")),
+    }
+
+
+def _fill_notional(fill_price: float, quantity: float) -> float:
+    return _round8(abs(fill_price * quantity))
+
+
+def _simulated_execution_payload(intent: Dict[str, Any], simulated_order_id: str, execution_id: str, *, valid: bool, event_count: int) -> Dict[str, Any]:
+    return {
+        "execution_id": execution_id,
+        "order_intent_id": _order_intent_id(intent),
+        "simulated_order_id": simulated_order_id,
+        "execution_status": "SIMULATED_FILLED" if valid else "SIMULATED_REJECTED",
+        "event_count": int(event_count),
+        "local_simulation_only": True,
+        "adapter_called": False,
+        "real_exchange_order_id": "",
+        "paper_order_submitted": False,
+        "live_order_executed": False,
+    }
+
+
+def _simulated_fill_payload(intent: Dict[str, Any], *, valid: bool) -> Dict[str, Any]:
+    quantity = _round8(_safe_float(intent.get("quantity"))) if valid else 0.0
+    fill_price = _round8(_safe_float(intent.get("entry_price"))) if valid else 0.0
+    fill_notional = _fill_notional(fill_price, quantity) if valid else 0.0
+    return {
+        "fill_status": "FILLED" if valid else "NO_FILL",
+        "fill_price": fill_price,
+        "fill_quantity": quantity,
+        "fill_notional_usd": fill_notional,
+        "fill_latency_ms": DEFAULT_SIMULATED_FILL_LATENCY_MS if valid else 0.0,
+        "exchange_fill": False,
+    }
+
+
+def _position_delta_payload(intent: Dict[str, Any], fill: Dict[str, Any], source_r: float) -> Dict[str, Any]:
+    side = str(intent.get("side", "")).upper()
+    quantity = _safe_float(fill.get("fill_quantity"))
+    signed_quantity = quantity if side == "LONG" else -quantity if side == "SHORT" else 0.0
+    return {
+        "side": side,
+        "base_quantity_delta": _round8(signed_quantity),
+        "absolute_quantity": _round8(abs(quantity)),
+        "entry_notional_usd": _round8(_safe_float(fill.get("fill_notional_usd"))),
+        "close_r_multiple": _round8(source_r),
+        "position_opened": quantity > 0,
+        "position_closed_by_simulation": quantity > 0,
+    }
+
+
+def _fee_model_payload(fill: Dict[str, Any]) -> Dict[str, Any]:
+    notional = _safe_float(fill.get("fill_notional_usd"))
+    fee_usd = _round8(notional * DEFAULT_REVIEW_ONLY_FEE_BPS / 10000.0)
+    return {
+        "fee_model_version": "step272_static_review_only_fee_model_v1",
+        "fee_bps": DEFAULT_REVIEW_ONLY_FEE_BPS,
+        "fee_usd": fee_usd,
+        "fee_currency": "USD",
+        "source": "review_only_static_model",
+    }
+
+
+def _slippage_model_payload(intent: Dict[str, Any], fill: Dict[str, Any]) -> Dict[str, Any]:
+    expected_price = _safe_float(intent.get("entry_price"))
+    fill_price = _safe_float(fill.get("fill_price"))
+    if expected_price > 0 and fill_price > 0:
+        actual_slippage_bps = _round8(abs(fill_price - expected_price) / expected_price * 10000.0)
+    else:
+        actual_slippage_bps = 0.0
+    return {
+        "slippage_model_version": "step272_static_review_only_slippage_model_v1",
+        "expected_fill_price": _round8(expected_price),
+        "simulated_fill_price": _round8(fill_price),
+        "actual_slippage_bps": actual_slippage_bps,
+        "configured_slippage_tolerance_bps": DEFAULT_REVIEW_ONLY_SLIPPAGE_TOLERANCE_BPS,
+        "within_tolerance": actual_slippage_bps <= DEFAULT_REVIEW_ONLY_SLIPPAGE_TOLERANCE_BPS,
+        "source": "review_only_local_simulation",
+    }
+
+
+def _mismatch_reasons(intent: Dict[str, Any], execution: Dict[str, Any], fill: Dict[str, Any], slippage: Dict[str, Any], *, valid: bool) -> List[str]:
+    reasons: List[str] = []
+    expected = _expected_order_intent(intent)
+    if not valid:
+        reasons.append("INVALID_DRY_RUN_INTENT")
+    if str(execution.get("order_intent_id", "")) != str(expected.get("order_intent_id", "")):
+        reasons.append("ORDER_INTENT_ID_MISMATCH")
+    if valid and _round8(_safe_float(fill.get("fill_quantity"))) != _round8(_safe_float(expected.get("quantity"))):
+        reasons.append("FILL_QUANTITY_MISMATCH")
+    if valid and _round8(_safe_float(fill.get("fill_price"))) != _round8(_safe_float(expected.get("entry_price"))):
+        reasons.append("FILL_PRICE_MISMATCH")
+    if bool(execution.get("adapter_called", False)):
+        reasons.append("ADAPTER_CALLED_DURING_REVIEW_ONLY_SIMULATION")
+    if bool(execution.get("paper_order_submitted", False)):
+        reasons.append("PAPER_ORDER_SUBMITTED_DURING_REVIEW_ONLY_SIMULATION")
+    if bool(execution.get("live_order_executed", False)):
+        reasons.append("LIVE_ORDER_EXECUTED_DURING_REVIEW_ONLY_SIMULATION")
+    if not bool(slippage.get("within_tolerance", False)):
+        reasons.append("SLIPPAGE_TOLERANCE_EXCEEDED")
+    return reasons
+
+
+def _reconciliation_evidence_payload(
+    intent: Dict[str, Any],
+    simulated_order_id: str,
+    execution_id: str,
+    reconciliation_id: str,
+    *,
+    valid: bool,
+    event_count: int,
+    source_r: float,
+) -> Dict[str, Any]:
+    expected = _expected_order_intent(intent)
+    execution = _simulated_execution_payload(intent, simulated_order_id, execution_id, valid=valid, event_count=event_count)
+    fill = _simulated_fill_payload(intent, valid=valid)
+    position_delta = _position_delta_payload(intent, fill, source_r if valid else 0.0)
+    fee_model = _fee_model_payload(fill)
+    slippage_model = _slippage_model_payload(intent, fill)
+    mismatch_reasons = _mismatch_reasons(intent, execution, fill, slippage_model, valid=valid)
+    mismatch = bool([reason for reason in mismatch_reasons if reason != "INVALID_DRY_RUN_INTENT"])
+    if not valid:
+        status = "RECONCILIATION_REJECTED_INVALID_INTENT"
+    elif mismatch:
+        status = "RECONCILIATION_MISMATCH"
+    else:
+        status = "RECONCILIATION_MATCHED"
+    evidence = {
+        "reconciliation_evidence_version": STEP212_RECONCILIATION_EVIDENCE_VERSION,
+        "reconciliation_id": reconciliation_id,
+        "order_intent_id": expected.get("order_intent_id", ""),
+        "execution_id": execution_id,
+        "expected_order_intent": expected,
+        "simulated_execution": execution,
+        "simulated_fill": fill,
+        "position_delta": position_delta,
+        "fee_model": fee_model,
+        "slippage_model": slippage_model,
+        "reconciliation_status": status,
+        "reconciliation_mismatch": mismatch,
+        "mismatch_reasons": mismatch_reasons,
+    }
+    evidence["reconciliation_evidence_hash"] = _sha256_text(_canonical_json({k: v for k, v in evidence.items() if k != "reconciliation_evidence_hash"}))
+    return evidence
+
+
+def _evidence_hash_valid(summary: Dict[str, Any]) -> bool:
+    required = {
+        "reconciliation_evidence_version": summary.get("reconciliation_evidence_version"),
+        "reconciliation_id": summary.get("reconciliation_id"),
+        "order_intent_id": summary.get("order_intent_id"),
+        "execution_id": summary.get("execution_id"),
+        "expected_order_intent": summary.get("expected_order_intent"),
+        "simulated_execution": summary.get("simulated_execution"),
+        "simulated_fill": summary.get("simulated_fill"),
+        "position_delta": summary.get("position_delta"),
+        "fee_model": summary.get("fee_model"),
+        "slippage_model": summary.get("slippage_model"),
+        "reconciliation_status": summary.get("reconciliation_status"),
+        "reconciliation_mismatch": summary.get("reconciliation_mismatch"),
+        "mismatch_reasons": summary.get("mismatch_reasons"),
+    }
+    expected = str(summary.get("reconciliation_evidence_hash", ""))
+    actual = _sha256_text(_canonical_json(required))
+    return bool(expected) and expected == actual
+
+
+def _evidence_complete(summary: Dict[str, Any]) -> bool:
+    required_fields = (
+        "expected_order_intent",
+        "simulated_execution",
+        "simulated_fill",
+        "position_delta",
+        "fee_model",
+        "slippage_model",
+        "reconciliation_status",
+        "reconciliation_mismatch",
+        "mismatch_reasons",
+        "reconciliation_evidence_hash",
+        "reconciliation_evidence_version",
+    )
+    return all(field in summary and summary.get(field) not in (None, "") for field in required_fields)
+
+
+def _base_event_kwargs(intent: Dict[str, Any], simulated_order_id: str, execution_id: str, reconciliation_id: str) -> Dict[str, Any]:
+    order_intent_id = _order_intent_id(intent)
     return {
         "dry_run_order_intent_id": str(intent.get("dry_run_order_intent_id", "")),
+        "order_intent_id": order_intent_id,
+        "decision_id": str(intent.get("decision_id", "")),
+        "risk_gate_id": str(intent.get("risk_gate_id", "")),
+        "research_signal_id": str(intent.get("research_signal_id", "")),
+        "profile_id": str(intent.get("profile_id", "")),
+        "execution_id": execution_id,
+        "reconciliation_id": reconciliation_id,
+        "order_id_chain_version": STEP212_ID_CHAIN_VERSION,
         "idempotency_key": str(intent.get("idempotency_key", "")),
         "source_event_id": str(intent.get("source_event_id", "")),
         "observation_id": str(intent.get("observation_id", "")),
@@ -265,8 +550,8 @@ def _event_id(simulated_order_id: str, event_type: str, sequence: int) -> str:
     return "loev_" + hashlib.sha1(raw.encode("utf-8")).hexdigest()[:20]
 
 
-def _make_event(intent: Dict[str, Any], simulated_order_id: str, event_type: str, event_status: str, sequence: int, details: Dict[str, Any]) -> SimulatedPaperOrderLifecycleEvent:
-    base = _base_event_kwargs(intent, simulated_order_id)
+def _make_event(intent: Dict[str, Any], simulated_order_id: str, execution_id: str, reconciliation_id: str, event_type: str, event_status: str, sequence: int, details: Dict[str, Any]) -> SimulatedPaperOrderLifecycleEvent:
+    base = _base_event_kwargs(intent, simulated_order_id, execution_id, reconciliation_id)
     return SimulatedPaperOrderLifecycleEvent(
         lifecycle_event_id=_event_id(simulated_order_id, event_type, sequence),
         event_type=event_type,
@@ -278,8 +563,47 @@ def _make_event(intent: Dict[str, Any], simulated_order_id: str, event_type: str
     )
 
 
+def _summary_reconciliation_kwargs(
+    intent: Dict[str, Any],
+    simulated_order_id: str,
+    execution_id: str,
+    reconciliation_id: str,
+    *,
+    valid: bool,
+    event_count: int,
+    source_r: float,
+) -> Dict[str, Any]:
+    evidence = _reconciliation_evidence_payload(
+        intent,
+        simulated_order_id,
+        execution_id,
+        reconciliation_id,
+        valid=valid,
+        event_count=event_count,
+        source_r=source_r,
+    )
+    return {
+        "expected_order_intent": evidence["expected_order_intent"],
+        "simulated_execution": evidence["simulated_execution"],
+        "simulated_fill": evidence["simulated_fill"],
+        "position_delta": evidence["position_delta"],
+        "fee_model": evidence["fee_model"],
+        "slippage_model": evidence["slippage_model"],
+        "reconciliation_status": evidence["reconciliation_status"],
+        "reconciliation_mismatch": evidence["reconciliation_mismatch"],
+        "mismatch_reasons": evidence["mismatch_reasons"],
+        "reconciliation_evidence_hash": evidence["reconciliation_evidence_hash"],
+        "reconciliation_evidence_version": evidence["reconciliation_evidence_version"],
+        "fill_latency_ms": float(evidence["simulated_fill"].get("fill_latency_ms", 0.0)),
+        "slippage_bps": float(evidence["slippage_model"].get("actual_slippage_bps", 0.0)),
+        "fee_usd": float(evidence["fee_model"].get("fee_usd", 0.0)),
+    }
+
+
 def _simulate_intent_lifecycle(intent: Dict[str, Any]) -> Tuple[List[SimulatedPaperOrderLifecycleEvent], SimulatedPaperOrderLifecycleSummary]:
     simulated_order_id = _simulated_order_id(intent)
+    execution_id = _execution_id(intent, simulated_order_id)
+    reconciliation_id = reconciliation_id_from_execution(_order_intent_id(intent), execution_id)
     valid = _intent_is_valid(intent)
     events: List[SimulatedPaperOrderLifecycleEvent] = []
 
@@ -287,6 +611,8 @@ def _simulate_intent_lifecycle(intent: Dict[str, Any]) -> Tuple[List[SimulatedPa
         _make_event(
             intent,
             simulated_order_id,
+            execution_id,
+            reconciliation_id,
             "SIMULATED_SUBMIT",
             "SUBMIT_ACCEPTED_FOR_SIMULATION" if valid else "SUBMIT_REJECTED_BY_SIMULATION_VALIDATION",
             1,
@@ -301,6 +627,14 @@ def _simulate_intent_lifecycle(intent: Dict[str, Any]) -> Tuple[List[SimulatedPa
         close_reason = "SIMULATED_REJECTED_INVALID_INTENT"
         summary = SimulatedPaperOrderLifecycleSummary(
             dry_run_order_intent_id=str(intent.get("dry_run_order_intent_id", "")),
+            order_intent_id=_order_intent_id(intent),
+            decision_id=str(intent.get("decision_id", "")),
+            risk_gate_id=str(intent.get("risk_gate_id", "")),
+            research_signal_id=str(intent.get("research_signal_id", "")),
+            profile_id=str(intent.get("profile_id", "")),
+            execution_id=execution_id,
+            reconciliation_id=reconciliation_id,
+            order_id_chain_version=STEP212_ID_CHAIN_VERSION,
             idempotency_key=str(intent.get("idempotency_key", "")),
             observation_id=str(intent.get("observation_id", "")),
             registry_id=str(intent.get("registry_id", "")),
@@ -314,6 +648,7 @@ def _simulate_intent_lifecycle(intent: Dict[str, Any]) -> Tuple[List[SimulatedPa
             simulated_fill_price=0.0,
             simulated_close_r=0.0,
             simulated_close_reason=close_reason,
+            **_summary_reconciliation_kwargs(intent, simulated_order_id, execution_id, reconciliation_id, valid=False, event_count=len(events), source_r=0.0),
             lifecycle_blockers=blockers,
             adapter_called=False,
             real_exchange_order_id="",
@@ -331,6 +666,8 @@ def _simulate_intent_lifecycle(intent: Dict[str, Any]) -> Tuple[List[SimulatedPa
         _make_event(
             intent,
             simulated_order_id,
+            execution_id,
+            reconciliation_id,
             "SIMULATED_ACK",
             "ACK_SIMULATED",
             2,
@@ -341,6 +678,8 @@ def _simulate_intent_lifecycle(intent: Dict[str, Any]) -> Tuple[List[SimulatedPa
         _make_event(
             intent,
             simulated_order_id,
+            execution_id,
+            reconciliation_id,
             "SIMULATED_FILL",
             "FILL_SIMULATED",
             3,
@@ -351,6 +690,8 @@ def _simulate_intent_lifecycle(intent: Dict[str, Any]) -> Tuple[List[SimulatedPa
         _make_event(
             intent,
             simulated_order_id,
+            execution_id,
+            reconciliation_id,
             "SIMULATED_CLOSE",
             "CLOSE_SIMULATED",
             4,
@@ -360,6 +701,14 @@ def _simulate_intent_lifecycle(intent: Dict[str, Any]) -> Tuple[List[SimulatedPa
 
     summary = SimulatedPaperOrderLifecycleSummary(
         dry_run_order_intent_id=str(intent.get("dry_run_order_intent_id", "")),
+        order_intent_id=_order_intent_id(intent),
+        decision_id=str(intent.get("decision_id", "")),
+        risk_gate_id=str(intent.get("risk_gate_id", "")),
+        research_signal_id=str(intent.get("research_signal_id", "")),
+        profile_id=str(intent.get("profile_id", "")),
+        execution_id=execution_id,
+        reconciliation_id=reconciliation_id,
+        order_id_chain_version=STEP212_ID_CHAIN_VERSION,
         idempotency_key=str(intent.get("idempotency_key", "")),
         observation_id=str(intent.get("observation_id", "")),
         registry_id=str(intent.get("registry_id", "")),
@@ -373,6 +722,7 @@ def _simulate_intent_lifecycle(intent: Dict[str, Any]) -> Tuple[List[SimulatedPa
         simulated_fill_price=float(intent.get("entry_price", 0.0)),
         simulated_close_r=source_r,
         simulated_close_reason=close_reason,
+        **_summary_reconciliation_kwargs(intent, simulated_order_id, execution_id, reconciliation_id, valid=True, event_count=len(events), source_r=source_r),
         lifecycle_blockers=[],
         adapter_called=False,
         real_exchange_order_id="",
@@ -416,6 +766,9 @@ def _render_markdown(result: Step212SimulatedPaperOrderLifecycleResult) -> str:
         f"- simulated_filled_count: {result.simulated_filled_count}",
         f"- simulated_closed_count: {result.simulated_closed_count}",
         f"- simulated_rejected_count: {result.simulated_rejected_count}",
+        f"- reconciliation_evidence_version: `{STEP212_RECONCILIATION_EVIDENCE_VERSION}`",
+        f"- reconciliation_matched_count: {sum(1 for s in result.summaries if s.get('reconciliation_status') == 'RECONCILIATION_MATCHED')}",
+        f"- reconciliation_mismatch_count: {sum(1 for s in result.summaries if s.get('reconciliation_mismatch') is True)}",
         f"- paper_order_lifecycle_simulation_enabled: {result.paper_order_lifecycle_simulation_enabled}",
         f"- paper_order_execution_enabled: {result.paper_order_execution_enabled}",
         f"- adapter_routing_enabled: {result.adapter_routing_enabled}",
@@ -565,6 +918,10 @@ def validate_simulated_paper_order_lifecycle(root: str | Path) -> Step212Validat
         "lifecycle_events_present": int(payload.get("lifecycle_event_count", 0)) > 0 and bool(events),
         "lifecycle_summaries_present": int(payload.get("lifecycle_summary_count", 0)) > 0 and bool(summaries),
         "lifecycle_simulation_enabled": payload.get("paper_order_lifecycle_simulation_enabled") is True,
+        "canonical_order_id_chain_complete": bool(summaries) and all(chain_complete(summary, through="reconciliation") for summary in summaries),
+        "reconciliation_evidence_complete": bool(summaries) and all(_evidence_complete(summary) for summary in summaries),
+        "reconciliation_evidence_hash_valid": bool(summaries) and all(_evidence_hash_valid(summary) for summary in summaries),
+        "no_reconciliation_mismatch": bool(summaries) and all(summary.get("reconciliation_mismatch") is False for summary in summaries if summary.get("reconciliation_status") != "RECONCILIATION_REJECTED_INVALID_INTENT"),
         "event_sequence_valid": _event_sequence_valid(events),
         "no_duplicate_simulated_order_ids": bool(simulated_order_ids) and len(simulated_order_ids) == len(set(simulated_order_ids)),
         "no_paper_order_execution": payload.get("paper_order_execution_enabled") is False

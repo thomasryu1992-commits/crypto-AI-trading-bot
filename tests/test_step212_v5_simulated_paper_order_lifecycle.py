@@ -8,8 +8,8 @@ from crypto_ai_system.execution.simulated_paper_order_lifecycle import (
 )
 
 
-def test_step212_creates_simulated_lifecycle_events():
-    root = Path(__file__).resolve().parents[1]
+def test_step212_creates_simulated_lifecycle_events(isolated_project_root):
+    root = isolated_project_root
     result = execute_simulated_paper_order_lifecycle(root, write_output=True)
     assert result.status == STEP212_STATUS_OK
     assert result.simulated_paper_order_lifecycle_created is True
@@ -23,8 +23,8 @@ def test_step212_creates_simulated_lifecycle_events():
     assert result.simulated_closed_count > 0
 
 
-def test_step212_keeps_adapter_and_live_boundaries_disabled():
-    root = Path(__file__).resolve().parents[1]
+def test_step212_keeps_adapter_and_live_boundaries_disabled(isolated_project_root):
+    root = isolated_project_root
     result = execute_simulated_paper_order_lifecycle(root, write_output=True)
     assert result.paper_order_execution_enabled is False
     assert result.paper_trade_execution_enabled is False
@@ -43,8 +43,8 @@ def test_step212_keeps_adapter_and_live_boundaries_disabled():
         assert event["live_order_executed"] is False
 
 
-def test_step212_validation_artifacts_and_sequence_are_valid():
-    root = Path(__file__).resolve().parents[1]
+def test_step212_validation_artifacts_and_sequence_are_valid(isolated_project_root):
+    root = isolated_project_root
     execute_simulated_paper_order_lifecycle(root, write_output=True)
     validation = validate_simulated_paper_order_lifecycle(root)
     assert validation.status == STEP212_VALIDATION_OK
